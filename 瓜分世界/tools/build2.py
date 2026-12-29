@@ -1,0 +1,121 @@
+"""drawing, stage 2: lettering of the territories, marks and names of the towns"""
+from paths import repo
+from build1 import *
+# ------------------------------------------------------------------ glyphs
+import fonts
+FONT={}
+def face(w):
+    if w not in FONT:
+        f=fonts.face(w); FONT[w]=(f,f.getBestCmap(),f.getGlyphSet())
+    return FONT[w]
+class SP(BasePen):
+    def __init__(s,gs): super().__init__(gs); s.o=[]
+    def q(s,p): return '%d %d'%(round(p[0]-500),round(381-p[1]))
+    def _moveTo(s,p): s.o.append('M'+s.q(p))
+    def _lineTo(s,p): s.o.append('L'+s.q(p))
+    def _curveToOne(s,a,b,c): s.o.append('C'+s.q(a)+' '+s.q(b)+' '+s.q(c))
+    def _closePath(s): s.o.append('Z')
+CODE={'Medium':'zm','SemiBold':'zs','Bold':'zb2','Regular':'zr2'}; USED={}
+def gl(ch,w):
+    k=(ch,w)
+    if k not in USED:
+        f,cm,gs=face(w); g=gs[cm[ord(ch)]]; p=SP(gs); g.draw(p); USED[k]=('glyph-%s-%d'%(CODE[w],ord(ch)),''.join(p.o),g.width)
+    return USED[k][0]
+def rot_(a): return '' if abs(a)<.05 else ' rotate(%s)'%n2(a)
+def text(t,pos,s,w,fill,halo,hw=89,ho=.47,op=.94,x=0,y=0,th=0,cls='',scale_y=None,now=None):
+    """pos: local glyph centres (u,v,deg)"""
+    us=''.join('<use xlink:href="#%s" transform="translate(%s)%s scale(%s)"/>'%(gl(c,w),fp((u,v)),rot_(r),n2(s,5)) for c,(u,v,r) in zip(t,pos) if c!=' ')
+    e=html.escape(t); ti=e+('（%s）'%html.escape(now) if now else '')
+    return '<g transform="translate(%s)%s" fill="%s" opacity="%s" aria-label="%s"%s><title>%s</title><g fill="none" stroke="%s" opacity="%s" stroke-width="%s" stroke-linejoin="round">%s</g>%s</g>'%(fp((x,y)),rot_(th),fill,n2(op),e,cls,ti,halo,n2(ho),n2(hw,1),us,us)
+def path_pos(n,sp,k,mode,th):
+    out=[]
+    for i in range(n):
+        u=(i-(n-1)/2)*sp; v=k*u*u; r=math.degrees(math.atan(2*k*u)) if mode=='a' else -th
+        out.append((u,v,r))
+    return out
+OWN=lambda x,y: next((o for o,g in G.items() if g.contains(Point(x,y))),None)
+# ------------------------------------------------------------------ territory labels
+LF=json.load(open(repo('data/label_fit.json'),encoding='utf-8')); LAB=[]
+def add(t,o,x,y,th,s,sp,k=0,mode='a',w='SemiBold',pts=None): LAB.append(dict(t=t,o=o,x=x,y=y,th=th,s=s,sp=sp,k=k,mode=mode,w=w,pts=pts))
+DROP={'日属台湾','法属印度支那联邦','南非联邦','美利坚合众国','云南','塞拉利昂','厄立特里亚','英属波斯','英属广西','巴林','瑞士','奥匈帝国','英属也门','科威特','美索不达米亚','西南军政监','中华民国维新政府','华北防共自治政府','大满洲帝国','英属马来亚','汉志','荷兰','意大利','大日本帝国','美属菲律宾','尼亚萨兰','卡塔尔','阿西尔','特鲁西尔诸邦'}
+SHIFT={'日属朝鲜':(.7,0),'新格拉纳达':(8,4.6),'拉普拉塔':(8,-4),'西属几内亚':(-6.6,-1.9),'英属尼日利亚':(.6,1.9),'葡属帝汶':(3.2,4.6),'海地':(-1.2,-4.4),'圣多明各':(1.2,-4.9),'波多黎各':(0,2.5),'北海道':(1.2,.2),'德属西南非':(-1.6,0),'巴拿马':(0,0)}
+SIZE={'北海道':.93}
+OV={'英属印度':'GB','纽芬兰':'GB','巴林':'GB','穆桑代姆':'GB','百慕大':'GB','冈比亚':'GB','塞拉利昂':'GB','古巴':'US','牙买加':'US','巴哈马':'GB','海地':'FR','圣多明各':'FR','波多黎各':'US','西属几内亚':'ES','法属索马里':'FR'}
+for e in LF:
+    if e['t'] in DROP: continue
+    x,y,th,s,sp,k=e['p']; th=round(math.degrees(th)); dx_,dy_=SHIFT.get(e['t'],(0,0)); n=len(e['t']); c=collections.Counter()
+    for u,v,r in path_pos(n,sp,k,e['mode'],th):
+        a=math.radians(th); q=(x+math.cos(a)*u-math.sin(a)*v,y+math.sin(a)*u+math.cos(a)*v); c[OWN(*q)]+=1
+    c.pop(None,None); o=OV.get(e['t']) or (c.most_common(1)[0][0] if c else None)
+    if o is None: o=min(G,key=lambda o:min(p.distance(Point(x,y)) for p in polys(G[o])))
+    x+=dx_; y+=dy_; s*=SIZE.get(e['t'],1); sp*=SIZE.get(e['t'],1)
+    add(e['t'],o,round(x,1),round(y,1),th,round(s,5),round(sp,2),round(k,5),e['mode'],e['w'] if e['w']!='Medium' else 'SemiBold')
+GLP=lambda t,o,pts,s,w='SemiBold',mode='u': add(t,o,0,0,0,s,0,0,mode,w,pts)
+exec(open(repo('tools/labels.py')).read())
+from oldnames import tr,plain,note
+def respace(l):
+    '''old name in, same line, same length'''
+    o,n=l['t'],tr(l['t']); l['sid']=o; l['t']=n; a,b_=len(o),len(n)
+    if a==b_: return
+    if l['pts']:
+        P=[p[:2] for p in l['pts']]; Q=[]
+        for i in range(b_):
+            u=i/(b_-1)*(a-1); k=min(int(u),a-2); f=u-k; Q.append((round(P[k][0]*(1-f)+P[k+1][0]*f,2),round(P[k][1]*(1-f)+P[k+1][1]*f,2)))
+        l['pts']=Q
+    elif b_>a: l['sp']=max(l['sp']*(a-1)/(b_-1),l['s']*1030)
+for l in LAB: respace(l)
+LABG=[]
+order=sorted(LAB,key=lambda l:-l['s'])
+for l in order:
+    pts_=[(a_,b_) for a_,b_,*c_ in l['pts']] if l['pts'] else [(l['x']+u*math.cos(math.radians(l['th']))-v*math.sin(math.radians(l['th'])),l['y']+u*math.sin(math.radians(l['th']))+v*math.cos(math.radians(l['th']))) for u,v,r in path_pos(len(l['t']),l['sp'],l['k'],l['mode'],l['th'])]
+    onland=sum(G[l['o']].distance(Point(p_))<.35 for p_ in pts_)/len(pts_); LC,HC=(LABC[l['o']],HALC[l['o']]) if onland>=.5 else (hx(mul(PAL[l['o']]['duo'],.62 if PAL[l['o']]['dark'] else .34)),'#f4f2e2')
+    if l['pts']: LABG.append(text(l['t'],[(a,b,(c[0] if c else 0)) for a,b,*c in l['pts']],l['s'],l['w'],LC,HC,now=note(l['sid'])))
+    else: LABG.append(text(l['t'],path_pos(len(l['t']),l['sp'],l['k'],l['mode'],l['th']),l['s'],l['w'],LC,HC,x=l['x'],y=l['y'],th=l['th'],now=note(l['sid'])))
+LABELS='<g id="territory-labels" inkscape:groupmode="layer" inkscape:label="国名与属地" >\n<title>国名与属地</title>\n'+'\n'.join(LABG)+'</g>\n'
+# ------------------------------------------------------------------ cities
+CREAM='#fdf1d3'; INK='#41261f'; PLUM='#4a1a26'
+def star(R,r=None,rot=-90):
+    r=r or R*.4; P=[]
+    for i in range(10): a=math.radians(rot+36*i); q=R if i%2==0 else r; P.append((q*math.cos(a),q*math.sin(a)))
+    return 'M'+'L'.join(fp(p,3) for p in P)+'Z'
+MD=[]
+MD.append('<g id="mark-capital"><circle r="1" fill="%s" stroke="#fff6dd" stroke-width=".3" stroke-opacity=".6"/><circle r="1" fill="%s" stroke="%s" stroke-width=".105"/><path d="%s" fill="%s"/><circle r=".14" fill="#e9b455"/></g>'%(CREAM,CREAM,INK,star(.93),PLUM))
+MD.append('<g id="mark-puppet"><circle r="1" fill="%s" stroke="#fff6dd" stroke-width=".34" stroke-opacity=".6"/><circle r="1" fill="%s" stroke="%s" stroke-width=".13"/><path d="%s" fill="%s"/></g>'%(CREAM,CREAM,INK,star(.84,.36),PLUM))
+MD.append('<g id="mark-seat"><circle r="1.06" fill="%s"/><circle r=".83" fill="%s" stroke="#2a1b1a" stroke-width=".155"/><circle r=".43" fill="#241419"/></g>'%(CREAM,CREAM))
+DUO={o:hx(p['duo']) for o,p in PAL.items()}
+def duo(a,b,v=''): 
+    # v='v': split left/right (west/east bank), otherwise top/bottom
+    i='mark-duo-%s-%s'%(a,b)+('-v' if v else ''); m=('<g id="%s"'+(' transform="rotate(-90)"' if v else '')+'><circle r="1.02" fill="%s" stroke="%s" stroke-width=".12"/><path d="M-.8 0A.8 .8 0 0 1 .8 0Z" fill="%s"/><path d="M-.8 0A.8 .8 0 0 0 .8 0Z" fill="%s"/><path d="M-.84 0H.84" stroke="#2f1d1c" stroke-width=".105"/></g>')%(i,CREAM,INK,DUO[a],DUO[b])
+    if m not in MD: MD.append(m)
+    return i
+CF=json.load(open(repo('data/town_fit.json'),encoding='utf-8')); CITY=[]
+from seanames import MV
+def HYDBOX(S):
+    '''boxes of the sea names (after the moves in build3)'''
+    h=S.index('<g id="hydronyms"'); e=S.index('<g id="territory-labels"'); H=S[h:e]; out=[]
+    for m in re.finditer(r'<g transform="translate\(([-\d.]+) ([-\d.]+)\)(?: rotate\(([-\d.]+)\))?"[^>]*aria-label="([^"]*)"[^>]*>(.*?)</g>\s*(?=<g transform|</g>|$)',H,re.S):
+        x,y,th,t,body=float(m.group(1)),float(m.group(2)),math.radians(float(m.group(3) or 0)),m.group(4),m.group(5)
+        if t in MV: x,y=MV[t]
+        for u in re.finditer(r'<use [^>]*transform="translate\(([-\d.]+) ([-\d.]+)\)(?: rotate\([-\d.]+\))? scale\(([\d.]+)\)',body):
+            a,b_,s=float(u.group(1)),float(u.group(2)),float(u.group(3))*1000*.42; X=x+a*math.cos(th)-b_*math.sin(th); Y=y+a*math.sin(th)+b_*math.cos(th); out.append((X-s,Y-s,X+s,Y+s))
+    return out
+def city(t,kind,mx,my,r,tx,ty,s=.0025,sp=2.5,sub=None,duo_=None,leader=True,w='Bold',at=None,now=None): CITY.append(dict(now=now,t=t,kind=kind,m=(mx,my,r),x=tx,y=ty,s=s,sp=sp,sub=sub,duo=duo_,leader=leader,w=w,at=at))
+exec(open(repo('tools/townmarks.py')).read())
+def mark(c):
+    i={'C':'mark-capital','P':'mark-puppet','S':'mark-seat'}.get(c['kind']) or duo(*c['duo']); x,y,r=c['m']; return '<use xlink:href="#%s" transform="translate(%s) scale(%s)"/>'%(i,fp((x,y)),n2(r,3))
+CG=[]; LD=[]; SEEN={}
+for c in CITY:
+    n=len(c['t']); x,y,r=c['m']; pos=[((i-(n-1)/2)*c['sp'],0,0) for i in range(n)]; hw=(n-1)/2*c['sp']+c['s']*1000*.5; hh=c['s']*1000*.5
+    if c['leader']:
+        # from the marker's rim to the nearest side of the lettering
+        bx0,bx1,by0,by1=c['x']-hw-.25,c['x']+hw+.25,c['y']-hh*.92,c['y']+hh*.92+(c['s']*1000*.95 if c['sub'] else 0)
+        px=min(max(x,bx0),bx1); py=min(max(y,by0),by1)
+        if px in(bx0,bx1): py=min(max(y,c['y']-hh*.35),c['y']+hh*.35)
+        a,b=c['at'] or (x,y); d=math.dist((px,py),(a,b)); gap=(r if not c['at'] else .1)
+        if d>gap+.55:
+            q=(a+(px-a)*gap/d,b+(py-b)*gap/d); LD.append('M%sL%s'%(fp(q),fp((px,py))))
+    g=mark(c)+text(c['t'],pos,c['s'],c['w'],'#2b1719','#fdf3d8',hw=215,ho=.8,op=1,x=c['x'],y=c['y'],now=c['now'])
+    if c['sub']:
+        m=len(c['sub']); ss=c['s']*.76; g+=text(c['sub'],[((i-(m-1)/2)*c['sp']*.8,0,0) for i in range(m)],ss,'SemiBold','#3a2224','#fdf3d8',hw=215,ho=.75,op=1,x=c['x'],y=c['y']+c['s']*1000*.98)
+    SEEN[c['t']]=SEEN.get(c['t'],0)+1; CG.append('<g id="city-%s" inkscape:label="%s">%s</g>'%(c['t']+('-%d'%SEEN[c['t']] if SEEN[c['t']]>1 else ''),c['t']+('（%s）'%c['sub'] if c['sub'] else ''),g))
+CITIES='<g id="cities" inkscape:groupmode="layer" inkscape:label="首都、附属国首都与一级行政中心">\n<title>首都、附属国首都与一级行政中心</title>\n<path id="city-leaders" d="%s" fill="none" stroke="#fdf0cf" stroke-width=".34" stroke-opacity=".8"/><path d="%s" fill="none" stroke="#4d3429" stroke-width=".115" stroke-opacity=".9"/>\n%s</g>\n'%(''.join(LD),''.join(LD),'\n'.join(CG))

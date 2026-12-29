@@ -1,0 +1,42 @@
+"""lon/lat -> map position for the whole world, with local corrections where the base map moves land about"""
+from paths import repo
+import json,numpy as np
+PJ=json.load(open(repo('data/projection.json'),encoding='utf-8'))
+def mil(la): p=np.radians(np.asarray(la,float)); return 1.25*np.log(np.tan(np.pi/4+0.4*p))
+def base(P,lo,la):
+    m=mil(la); q=P[6] if len(P)>6 else 0; lo=np.asarray(lo,float)
+    return np.c_[P[0]+P[1]*lo+q*lo**2*1e-4, P[2]-P[3]*m+P[4]*m**2+P[5]*m**3]
+def apply(name,lo,la):
+    reg,c0,W,deg=AFF[name]; X=base(PJ[reg],[lo],[la]); u=(X-np.array(c0))/20; f=[np.ones(1),u[:,0],u[:,1]]
+    if deg>1: f+=[u[:,0]**2,u[:,0]*u[:,1],u[:,1]**2]
+    return tuple((np.c_[tuple(f)]@np.array(W))[0])
+AFF=json.load(open(repo('data/projection_local.json'),encoding='utf-8'))
+# southern cone and north-east Asia: a few control points (lon,lat -> correction in map units)
+CTRL={'SAmerica':[(-71,-18,0,0),(-48,-24,0,0),(-58,-20,0,0),(-70.6,-27,.3,.2),(-71.5,-33,1.1,0),(-49,-28.5,-1.6,.2),(-52,-32,-1.5,.6),(-58.4,-34.2,-1.7,2.6),(-55,-34.9,0,1.5),(-57.5,-38,-1.2,0),(-62,-39,0,-1),(-73.5,-37,5.8,0),(-73.8,-41.8,6.5,-1.5),(-65,-41,1,-2),(-67.5,-46,-2,-3),(-75,-46,11,-8),(-70,-50,7,-14),(-68.5,-54.5,10,-27)],
+ 'Siberia':[(135,55,0,0),(142,47,0,0),(150,59.5,0,0),(156.7,51,-3,1),(156,57,-4.3,-1.5),(163,58,-3,-3.5),(163,62.4,-1.5,-9),(170,60,1,-12),(177,65,3,-24)]}
+def rbf(reg,lo,la):
+    if reg not in CTRL: return 0,0
+    K=np.array(CTRL[reg]); d=np.hypot((K[:,0]-lo),(K[:,1]-la)*1.25); w=1/(d**3+.4); return float((K[:,2]*w).sum()/w.sum()),float((K[:,3]*w).sum()/w.sum())
+def region(lo,la):
+    if lo<-30:
+        if la>59 and lo>-60: return 'Greenland'
+        if la<13: return 'SAmerica'
+        if la>54 and lo<-115: return 'NWest'
+        return 'NAmerica'
+    if -25<lo<-13 and 63<la<67: return 'Iceland'
+    if -8.3<lo<2 and 49.8<la<59 and not (lo>1.2 and la<51.1): return 'Ireland' if lo<-5.4 and la<55.4 else 'Britain'
+    if la<-10 and 112<lo<155: return 'Tasmania' if la<-39.5 else 'Australia'
+    if lo>165 and la<-34: return 'NZS' if la<-40.4 and lo<174.4 else 'NZN'
+    if la>=52 and lo<100: return 'North'
+    if lo>=100 and la>42 or (lo>=130 and la>30): return 'Siberia'
+    if la>34 and lo<44.5: return 'Europe'
+    if lo>=88 and la>-11.5: return 'EAsia'
+    if lo>=55 and la>42 : return 'North'
+    if lo>32 and la>12 or lo>52 and la>0: return 'SAsia_Arabia'
+    if lo>110: return 'Oceania'
+    return 'Africa'
+def geo(lo,la,reg=None):
+    r=reg or region(lo,la)
+    if r in AFF: return tuple(round(v,2) for v in apply(r,lo,la))
+    if r=='Greenland': r='NAmerica'
+    p=base(PJ[r],[lo],[la])[0]; dx,dy=rbf(r,lo,la); return round(float(p[0]+dx),2),round(float(p[1]+dy),2)

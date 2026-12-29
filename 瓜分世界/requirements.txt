@@ -1,0 +1,7 @@
+numpy==2.5.3
+scipy==1.18.1
+shapely==2.2.0
+fonttools==4.67.0
+opencc-python-reimplemented==0.1.7
+pillow==13.0.0
+pyoxipng==9.1.1

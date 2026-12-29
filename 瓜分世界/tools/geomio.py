@@ -1,0 +1,38 @@
+"""data/geometry.json <-> shapely.
+One ring or line per row, "x,y x,y ..." in map units, so that a changed border shows up as a few changed rows.
+  G      owner -> polygons (first ring: outline, further rings: holes)
+  dep    lines round dependencies: (names of both sides, owner, points)
+  riv    borders that follow a river: (name, owner or None, points)
+  zone, canal   Panama Canal Zone and the canal
+  EA     named points used by townmarks.py"""
+import json
+from shapely.geometry import Polygon,MultiPolygon
+from paths import repo
+FILE=repo('data/geometry.json'); ND=6
+SOURCES='Country outlines: MapChart (mapchart.net), CC BY-SA 4.0. Corrected frontiers: Natural Earth 1:10m (public domain).'
+polys=lambda g:[g] if g.geom_type=='Polygon' else [p for p in g.geoms if p.geom_type=='Polygon']
+def num(v): t=('%.*f'%(ND,v)).rstrip('0').rstrip('.'); return '0' if t=='-0' else t
+def pack(L): return ' '.join(num(p[0])+','+num(p[1]) for p in L)
+def unpack(s): return [tuple(float(v) for v in p.split(',')) for p in s.split()]
+def save(F,f=FILE):
+    J=lambda v:json.dumps(v,ensure_ascii=False); o=['{','"sources": %s,'%J(SOURCES),'"owners": {']; keys=list(F['G'])
+    for k in keys:
+        o.append('%s: ['%J(k)); P=polys(F['G'][k])
+        for i,p in enumerate(P):
+            R=[pack(list(r.coords)[:-1]) for r in [p.exterior]+list(p.interiors)]
+            o.append(' ['+',\n  '.join(J(r) for r in R)+']'+(',' if i<len(P)-1 else ''))
+        o.append(']'+(',' if k!=keys[-1] else ''))
+    o.append('},')
+    for name,key in(('dependency_lines','dep'),('river_lines','riv')):
+        o.append('"%s": ['%name); o.append(',\n'.join(' [%s, %s, %s]'%(J(n),J(w),J(pack(L))) for n,w,L in F[key])); o.append('],')
+    o.append('"canal_zone": %s,'%J(pack(list(F['zone'].exterior.coords)[:-1]))); o.append('"canal": %s,'%J(pack(F['canal'])))
+    E={k:v for k,v in F['EA'].items() if isinstance(v,(tuple,list)) and len(v)==2 and all(isinstance(q,(int,float)) for q in v)}
+    o.append('"points": {'+', '.join('%s: %s'%(J(k),J(pack([v]))) for k,v in E.items())+'}'); o.append('}')
+    with open(f,'w',encoding='utf-8',newline='\n') as h: h.write('\n'.join(o)+'\n')
+def load(f=FILE):
+    with open(f,encoding='utf-8') as h: D=json.load(h)
+    G={}
+    for k,P in D['owners'].items():
+        P=[Polygon(unpack(r[0]),[unpack(q) for q in r[1:]]) for r in P]; G[k]=P[0] if len(P)==1 else MultiPolygon(P)
+    return dict(G=G,dep=[(n,o,unpack(L)) for n,o,L in D['dependency_lines']],riv=[(n,o,unpack(L)) for n,o,L in D['river_lines']],
+                zone=Polygon(unpack(D['canal_zone'])),canal=unpack(D['canal']),EA={k:unpack(v)[0] for k,v in D['points'].items()})

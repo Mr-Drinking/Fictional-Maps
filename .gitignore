@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+# 每张地图目录下可重新生成的东西
+work/
+out/

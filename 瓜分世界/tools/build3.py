@@ -1,0 +1,79 @@
+"""drawing, stage 3: legend, year, sea names, shipping lanes, description; writes the SVG"""
+from paths import repo
+from build2 import *
+OUT=repo('瓜分世界.svg')
+# ------------------------------------------------------------------ legend
+a=S.index('<g id="key"'); b=S.index('<g id="colophon"'); K=S[a:b]
+# legend swatches take the new fill and rim
+for o_,p_ in PAL.items():
+    K=K.replace('fill="%s" stroke="%s"'%(p_['oldfill'],KEYC[o_]),'fill="%s" stroke="%s"'%(hx(p_['duo']),KEYC[o_])).replace('fill="none" stroke="%s" stroke-width=".75"'%p_['oldglow'],'fill="none" stroke="%s" stroke-width=".75"'%hx(p_['glow']))
+KT={'奥匈帝国':'奥地利帝国','瑞士':'瑞士联邦'}
+def kt(m):
+    x,y,t=float(m.group(1)),float(m.group(2)),m.group(3); nt=tr(KT.get(t,t)); sp=5.59
+    x0=x-(len(t)-1)/2*sp                                   # keep the left edge
+    return text(nt,path_pos(len(nt),sp,0,'a',0),.00525,'SemiBold','#1b2f33','#f6edcc',hw=60,ho=.5,op=1,x=x0+(len(nt)-1)/2*sp,y=y)
+K=re.sub(r'<g transform="translate\(([\d.]+) ([\d.]+)\)" fill="#203438" opacity="1" aria-label="([^"]+)" >.*?</g><use.*?</g>',kt,K,flags=re.S)
+for o_,n_ in KT.items(): K=K.replace('<title>%s</title>'%o_,'<title>%s</title>'%n_)
+K=re.sub(r'<title>([^<]*国[^<]*|[^<]*联邦)</title>',lambda m:'<title>%s</title>'%tr(m.group(1)),K)
+Y=531.6; SPC=4.95
+def ktx(t,x): t=tr(t); return text(t,path_pos(len(t),SPC,0,'a',0),.0047,'SemiBold','#1b2f33','#f6edcc',hw=70,ho=.55,op=1,x=x,y=Y)
+# items are spread evenly over the width of the rule above
+g_=9.4; X_=72.6; row=['<g id="key-symbols" inkscape:label="符号图例"><title>符号图例</title>']
+def item(use,r,t,gap):
+    global X_
+    x=X_+r; w=len(t)*SPC; row.append('<g inkscape:label="%s"><use xlink:href="#%s" transform="translate(%s) scale(%s)"/>%s</g>'%(t,use,fp((x,Y)),n2(r),ktx(t,x+r+gap+w/2))); X_=x+r+gap+w+g_
+item('mark-capital',3,'首都',2.6); item('mark-puppet',2.3,'附属国首都',2.5); item('mark-seat',1.9,'一级行政中心',2.5); item(duo('RU','JP'),2.75,'分治、共管',2.6); X_-=1.2
+row.append('<g inkscape:label="属地界"><path d="M%s %sh13.4" fill="none" stroke="%s" stroke-width="2.95" stroke-opacity=".85"/><path d="M%s %sh13.4" fill="none" stroke="#ffe3bd" stroke-width="2.2"/><path d="M%s %sh12.6" fill="none" stroke="%s" stroke-width=".88"/>%s</g>'%(n2(X_),n2(Y),GLOW['GB'],n2(X_),n2(Y),n2(X_+.4),n2(Y),KEYC['GB'],ktx('属地界',X_+13.4+3.4+SPC*1.5))); X_+=13.4+3.4+SPC*3+g_
+wv='M%s %sc2.4 -2.6 5 -2.2 7.1 -.4s4.3 2.4 6.7 -.4'%(n2(X_),n2(Y+.3))
+row.append('<g inkscape:label="河界"><path d="%s" fill="none" stroke="#ffe3bd" stroke-width="2.5"/><path d="%s" fill="none" stroke="#1f6d72" stroke-width="1.05"/>%s</g></g>'%(wv,wv,ktx('河界',X_+13.7+3.2+SPC))); print('legend row ends at',round(X_+13.7+3.2+SPC*2,1))
+i=K.rindex('</g>'); K=K[:i]+''.join(row)+K[i:]
+S2=S[:a]+K+S[b:]
+# ------------------------------------------------------------------ labels, cities
+a=S2.index('<g id="territory-labels"'); b=S2.index('<g id="cartouche"'); S2=S2[:a]+LABELS+'\n'+CITIES+'\n'+S2[b:]
+# ------------------------------------------------------------------ lines above the keyline
+a=S2.index('<g id="grid"'); S2=S2[:a]+DEP+'\n'+RIV+'\n'+CAN+'\n\n'+S2[a:]
+# ------------------------------------------------------------------ sea names moved clear of the new lettering
+from seanames import MV
+h=S2.index('<g id="hydronyms"'); e=S2.index('<g id="territory-labels"'); H=S2[h:e]
+for t,p in MV.items():
+    H,k=re.subn(r'<g transform="translate\([-\d.]+ [-\d.]+\)([^>]*aria-label="%s")'%re.escape(t),lambda m:'<g transform="translate(%s)%s'%(fp(p),m.group(1)),H); assert k==1,(t,k)
+SEAW='Regular'
+def seaglyph(ch):
+    k='glyph-zh-%d'%ord(ch)
+    if k+'"' not in S2 and k not in NEWG:
+        f,cm,gs=face(SEAW); g=gs[cm[ord(ch)]]; p=SP(gs); g.draw(p); NEWG[k]=''.join(p.o)
+    return k
+NEWG={}
+def seaswap(m):
+    t=m.group(2); n=tr(html.unescape(t))
+    if not re.search('[\u4e00-\u9fff]',t) or n==t: return m.group(0)
+    assert len(n)==len(t),(t,n); body=m.group(0).replace('aria-label="%s"'%t,'aria-label="%s"'%n).replace('<title>%s</title>'%t,'<title>%s</title>'%(n+('（%s）'%note(t) if note(t) else '')))
+    it=iter(list(n)*2); return re.sub(r'xlink:href="#glyph-zh-\d+"',lambda _:'xlink:href="#%s"'%seaglyph(next(it)),body)
+H=re.sub(r'(<g transform="[^"]*"[^>]*aria-label="([^"]*)"[^>]*>.*?</g>(?:<use [^>]*/>)*</g>)',seaswap,H,flags=re.S)
+S2=S2[:h]+H+S2[e:]; print('new sea glyphs',len(NEWG))
+# ------------------------------------------------------------------ lanes: smaller nodes, Panama passage through the canal itself
+h=S2.index('<g id="lanes"'); e=S2.index('<g id="political"'); L_=S2[h:e]
+L_=re.sub(r'(<circle [^>]*?)r="1\.39"',r'\1r=".97"',L_); L_=re.sub(r'(<circle [^>]*?)r="\.5"',r'\1r=".36"',L_)
+p1='395.11 253L394.39 253Q392.5 253 391.35 254.16L390.9 254.59Q389.75 255.75 389.66 258.75L389.5 264.5'; assert p1 in L_
+L_=L_.replace(p1,'394 253L390.6 253Q387.8 253 386.7 254.4L386.3 254.95Q385.8 255.7 386.05 256.7L386.4 257.35L387.35 258.35L387.8 259.3L389.5 264.5')
+p2='M389.5 264.5L389.72 241Q389.75 238 388 235.56'; assert p2 in L_
+L_=L_.replace(p2,'M389.5 264.5L387.8 259.3L387.35 258.35L386.4 257.35L386.05 256.7L386.6 252.9L388.95 243.4Q389.75 240.4 388.5 236.6Q388.3 236 388 235.56')
+S2=S2[:h]+L_+S2[e:]
+# ------------------------------------------------------------------ defs
+G_='\n'.join('<path id="%s" d="%s"/>'%(i,d) for i,d,w in USED.values())
+S2=S2.replace('</defs>','\n'.join('<path id="%s" d="%s"/>'%kv for kv in NEWG.items())+'\n'+'\n'.join(DEFS)+'\n'+'\n'.join(MD)+'\n'+G_+'\n</defs>',1)
+# drop glyph definitions nobody uses any more
+ref=set(re.findall(r'xlink:href="#([^"]+)"',S2))
+dead=[m for m in re.finditer(r'<path[^>]*?id="(glyph-[^"]+)"[^>]*?/>\s?',S2) if m.group(1) not in ref]
+for m in reversed(dead): S2=S2[:m.start()]+S2[m.end():]
+print('glyph defs removed',len(dead))
+# ------------------------------------------------------------------ description
+S2=re.sub(r'<desc id="description">.*?</desc>','<desc id="description">架空世界。以 MapChart 存档的 10159 块陆地省份为底，按 15 个国家合并。东亚与东南亚的国界、属地界依作者手绘图修订；阿拉伯依参考图（第一次世界大战前形势）分界，北也门、卡塔尔、巴林归奥斯曼，南也门、科威特归英国；苏伊士运河为英奥界，西岸归英国，东岸归奥斯曼；赤道非洲依 1911—1914 年界线修订；阿富汗东界取杜兰线。法属印度支那联邦为一整块，首都河内。小星为附属国首都，圆点为一级行政中心，城镇按真实经纬度落点。国家配色取自《维多利亚 3》各国地图色。地名用繁体与民国时期旧译，今名写在各题字的 title 里。属地界、河界、城镇、运河区均有独立图层。</desc>',S2,count=1,flags=re.S)
+S2=S2.replace('Borders consolidated and amended, map recoloured and relettered.','Borders consolidated and amended, map recoloured and relettered. Corrected frontiers follow Natural Earth 1:10m data (public domain).',1)
+# the base map draws the Americas about 14 degrees too far north, so the equator is drawn there separately
+EQ=lambda d,dd:('<path d="%s" fill="none" stroke="#fcf1ce" stroke-width="1.14" opacity=".55"/><path d="%s" fill="none" stroke="#8b6033" stroke-width=".65" stroke-dasharray="6 6" opacity=".54"/><path d="%s" opacity=".54" stroke="#886644" stroke-width=".11"/>'%(d,d,dd))
+old_=EQ('M0 350H1400','M0 349.45H1400M0 350.55H1400'); assert old_ in S2
+S2=S2.replace(old_,EQ('M0 349H318M604 349H1400M352 294.2H548','M0 348.45H318M0 349.55H318M604 348.45H1400M604 349.55H1400M352 293.65H548M352 294.75H548'),1)
+open(OUT,'w',encoding='utf-8').write(S2); print(OUT,len(S2.encode())/1e6,'MB')
+import xml.dom.minidom,xml.etree.ElementTree as ET
+T=ET.parse(OUT); ids=[e.get('id') for e in T.iter() if e.get('id')]; dup=[i for i,c in collections.Counter(ids).items() if c>1]; ref=set(re.findall(r'xlink:href="#([^"]+)"',S2))|set(re.findall(r'url\(#([^)]+)\)',S2)); print('duplicate ids',dup,'missing refs',[r for r in ref if r not in set(ids)])

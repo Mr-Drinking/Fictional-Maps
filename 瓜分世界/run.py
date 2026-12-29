@@ -1,0 +1,31 @@
+"""瓜分世界：由 source/ 与 data/ 生成地图。
+
+  pip install -r requirements.txt
+  python3 run.py svg              生成 瓜分世界.svg
+  python3 run.py check            查每个附属国是否都有带星的首都
+  python3 run.py png [全图|美洲|欧洲非洲|亚洲大洋洲]
+                                  导出 PNG 到 out/（要装 rsvg-convert；四张一起约十五分钟）
+  python3 run.py preview 1060 150 1200 270 10
+                                  快速看一块国界：左、上、右、下（地图坐标）与放大倍数
+  python3 run.py fetch [geo] [fonts]
+                                  下载底图资料；没有 Noto Serif CJK 字体时加 fonts
+  python3 run.py geometry         从头重算国界，写回 data/geometry.json（先 fetch）
+
+要改什么，去哪里改：
+  国名、附属国标注的位置和字号    tools/labels.py（新加、挪过的），data/label_fit.json（其余）
+  译名                            tools/oldnames.py
+  城市：增减、坐标、星或圆点      tools/towns.py；共管城市在 tools/townmarks.py
+  海洋名称的位置                  tools/seanames.py
+  国家颜色                        tools/colors.py
+  图例、航线、说明文字            tools/build3.py
+  国界、附属界、河界              data/geometry.json 直接改点；或改 tools/geom1.py 到 geom4.py 后跑 geometry
+城市名的摆放是自动排的（tools/place.py），改了标注或城市之后，附近的字可能跟着挪。
+"""
+import sys,os,subprocess
+HERE=os.path.dirname(os.path.abspath(__file__)); T=os.path.join(HERE,'tools')
+def do(name,*a):
+    print('---',name,*a,flush=True); subprocess.run([sys.executable,os.path.join(T,name+'.py'),*a],check=True)
+STEPS=dict(svg=['build3'],check=['check'],png=['png'],preview=['preview'],fetch=['fetch'],geometry=['east2','geom4'])
+if __name__=='__main__':
+    if len(sys.argv)<2 or sys.argv[1] not in STEPS: print(__doc__); sys.exit(0 if len(sys.argv)<2 else 2)
+    for s in STEPS[sys.argv[1]]: do(s,*sys.argv[2:])
