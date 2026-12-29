@@ -112,7 +112,7 @@ FILLC={o:re.search(r'<linearGradient id="tint-%s".*?stop-color="[^"]*".*?stop-co
 DEFS=[]; DEPG=[]
 by=collections.defaultdict(list)
 for n,o,L in F['dep']: by[o].append((n,L))
-NAMEZ=dict(GB='英国',JP='日本',FR='法国',RU='俄国',AH='奥地利',ES='西班牙',IT='意大利')
+NAMEZ=dict(GB='英国',JP='日本',FR='法国',RU='俄国',AH='奥地利',ES='西班牙',IT='意大利',OT='奥斯曼',DE='德国')
 for o,LL in by.items():
     d=''.join(linepath(L) for n,L in LL); DEFS.append('<path id="dependency-%s" d="%s"/>'%(o,d))
     u='<use xlink:href="#dependency-%s"'%o
@@ -121,8 +121,13 @@ RIVG=[]
 land=shapely.union_all([g.buffer(.01) for g in G.values()]) if 'shapely' in globals() else None
 rd=[]
 for n,o,L in F['riv']: rd.append((n,o,linepath(L,r=.3)))
-DEFS.append('<path id="river-lines" d="%s"/>'%''.join(d for n,o,d in rd)); DEFS.append('<path id="river-lines-internal" d="%s"/>'%''.join(d for n,o,d in rd if o))
-RIV='<g id="river-borders" inkscape:groupmode="layer" inkscape:label="河界" fill="none"><title>河界</title><desc>%s</desc><g clip-path="url(#clip-JP)" stroke="%s"><use xlink:href="#river-lines-internal" stroke-width="3.6" stroke-opacity=".07"/><use xlink:href="#river-lines-internal" stroke-width="2.5" stroke-opacity=".09"/><use xlink:href="#river-lines-internal" stroke-width="1.7" stroke-opacity=".12"/></g><use xlink:href="#river-lines" stroke="#ffe9c4" stroke-width=".8" stroke-opacity=".88"/><use xlink:href="#river-lines" stroke="#1f6d72" stroke-width=".345" stroke-opacity=".96"/></g>'%('、'.join(dict.fromkeys(n for n,o,d in rd)),GLOW['JP'])
+DEFS.append('<path id="river-lines" d="%s"/>'%''.join(d for n,o,d in rd)); rin=collections.OrderedDict()
+for n,o,d in rd:
+    if o: rin.setdefault(o,[]).append(d)
+for o,d in rin.items(): DEFS.append('<path id="river-lines-%s" d="%s"/>'%(o,''.join(d)))
+RGL=''.join('<g clip-path="url(#clip-%s)" stroke="%s">'%(o,GLOW[o])+''.join('<use xlink:href="#river-lines-%s" stroke-width="%s" stroke-opacity="%s"/>'%(o,w,a) for w,a in(('3.6','.07'),('2.5','.09'),('1.7','.12')))+'</g>' for o in rin)
+from oldnames import RNAME
+RIV='<g id="river-borders" inkscape:groupmode="layer" inkscape:label="河界" fill="none"><title>河界</title><desc>%s</desc>%s<use xlink:href="#river-lines" stroke="#ffe9c4" stroke-width=".8" stroke-opacity=".88"/><use xlink:href="#river-lines" stroke="#1f6d72" stroke-width=".345" stroke-opacity=".96"/></g>'%('、'.join(dict.fromkeys(RNAME.get(n,n) for n,o,d in rd)),RGL)
 DEP='<g id="dependencies" inkscape:groupmode="layer" inkscape:label="属地界" fill="none"><title>属地界</title>'+''.join(DEPG)+'</g>'
 # Panama Canal Zone: US-blue / Spanish-orange stripes, canal in the middle
 z=F['zone']; zp=ringpath(list(z.exterior.coords)[:-1],r=.05); cn=linepath(F['canal'],r=.1)

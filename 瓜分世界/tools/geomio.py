@@ -9,7 +9,7 @@ import json
 from shapely.geometry import Polygon,MultiPolygon
 from paths import repo
 FILE=repo('data/geometry.json'); ND=6
-SOURCES='Country outlines: MapChart (mapchart.net), CC BY-SA 4.0. Corrected frontiers: Natural Earth 1:10m (public domain).'
+SOURCES='Country outlines: MapChart (mapchart.net), CC BY-SA 4.0. Corrected frontiers: Natural Earth 1:10m (public domain). Chinese provinces of 1911: CHGIS V5 (Harvard and Fudan), academic and non-commercial use.'
 polys=lambda g:[g] if g.geom_type=='Polygon' else [p for p in g.geoms if p.geom_type=='Polygon']
 def num(v): t=('%.*f'%(ND,v)).rstrip('0').rstrip('.'); return '0' if t=='-0' else t
 def pack(L): return ' '.join(num(p[0])+','+num(p[1]) for p in L)

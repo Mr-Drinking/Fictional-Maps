@@ -7,7 +7,7 @@
                                   导出 PNG 到 out/（要装 rsvg-convert；四张一起约十五分钟）
   python3 run.py preview 1060 150 1200 270 10
                                   快速看一块国界：左、上、右、下（地图坐标）与放大倍数
-  python3 run.py fetch [geo] [fonts]
+  python3 run.py fetch [geo] [chgis] [fonts]
                                   下载底图资料；没有 Noto Serif CJK 字体时加 fonts
   python3 run.py geometry         从头重算国界，写回 data/geometry.json（先 fetch）
 
@@ -17,15 +17,16 @@
   城市：增减、坐标、星或圆点      tools/towns.py；共管城市在 tools/townmarks.py
   海洋名称的位置                  tools/seanames.py
   国家颜色                        tools/colors.py
-  图例、航线、说明文字            tools/build3.py
-  国界、附属界、河界              data/geometry.json 直接改点；或改 tools/geom1.py 到 geom4.py 后跑 geometry
+  图例、年份、航线、说明文字      tools/build3.py
+  国界、附属界、河界              data/geometry.json 直接改点；或改 tools/geom5.py（1938 年版的改动）、
+                                  tools/china.py（中国）、tools/balkans.py（巴尔干）后跑 geometry
 城市名的摆放是自动排的（tools/place.py），改了标注或城市之后，附近的字可能跟着挪。
 """
 import sys,os,subprocess
 HERE=os.path.dirname(os.path.abspath(__file__)); T=os.path.join(HERE,'tools')
 def do(name,*a):
     print('---',name,*a,flush=True); subprocess.run([sys.executable,os.path.join(T,name+'.py'),*a],check=True)
-STEPS=dict(svg=['build3'],check=['check'],png=['png'],preview=['preview'],fetch=['fetch'],geometry=['east2','geom4'])
+STEPS=dict(svg=['build3'],check=['check'],png=['png'],preview=['preview'],fetch=['fetch'],geometry=['east2','geom4','china','geom5'])
 if __name__=='__main__':
     if len(sys.argv)<2 or sys.argv[1] not in STEPS: print(__doc__); sys.exit(0 if len(sys.argv)<2 else 2)
     for s in STEPS[sys.argv[1]]: do(s,*sys.argv[2:])

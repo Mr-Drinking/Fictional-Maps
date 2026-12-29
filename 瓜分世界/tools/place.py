@@ -20,7 +20,7 @@ def run(G,F,LAB,CF,HYD,special,path_pos,extra=[],nodes=[],out=repo('work/place.j
             q=nearest_points(G[o],Point(p))[0]; v=(q.x-p[0],q.y-p[1]); n=math.hypot(*v) or 1; p=(q.x+v[0]/n*.12,q.y+v[1]/n*.12)
         return (round(p[0],2),round(p[1],2)),d,o
     for t,(lo,la) in LL.items():
-        e=CFd.get(t); kind='C' if t in CAPS else 'S' if t in HOME else 'P'
+        e=CFd.get(t); kind='C' if t in CAPS else 'S' if t in HOME or t in KIND_S else 'P'
         p=geo(lo,la); (q,d,o)=snap(t,p)
         if e:
             m=e['m']; dm,om=own(m[:2]); off=math.dist(q,m[:2])
@@ -37,7 +37,9 @@ def run(G,F,LAB,CF,HYD,special,path_pos,extra=[],nodes=[],out=repo('work/place.j
         q,d,o=snap(t,geo(lo,la)); q=(round(q[0]+ADJ.get(t,(0,0))[0],2),round(q[1]+ADJ.get(t,(0,0))[1],2)); X.append(dict(t=t,k='P',m=(*q,.94),s=.0021,w='Bold'))
     for L in(HAND,WORLD):
         for t,lo,la in L:
-            q,d,o=snap(t,geo(lo,la)); q=(round(q[0]+ADJ.get(t,(0,0))[0],2),round(q[1]+ADJ.get(t,(0,0))[1],2)); X.append(dict(t=t,k='S',m=(*q,.6),s=.00192 if L is HAND else .0019,w='SemiBold'))
+            q,d,o=snap(t,geo(lo,la)); q=(round(q[0]+ADJ.get(t,(0,0))[0],2),round(q[1]+ADJ.get(t,(0,0))[1],2)); X.append(dict(t=t,k='P',m=(*q,.94),s=.0021,w='Bold') if t in KIND_P else dict(t=t,k='S',m=(*q,.6),s=.00192 if L is HAND else .0019,w='SemiBold'))
+    for t,lo,la,o_ in LEASE: q,d,o=snap(t,geo(lo,la)); X.append(dict(t=t,k='L',lo=o_,m=(round(q[0]+ADJ.get(t,(0,0))[0],2),round(q[1]+ADJ.get(t,(0,0))[1],2),.8),s=.0020,w='SemiBold'))
+    for t,lo,la,o_ in ENCLAVE: q,d,o=snap(t,geo(lo,la)); X.append(dict(t=t,k='E',lo=o_,m=(round(q[0]+ADJ.get(t,(0,0))[0],2),round(q[1]+ADJ.get(t,(0,0))[1],2),.94),s=.0021,w='Bold'))
     for c in special: X.append(dict(c,k='D'))
     for c in X:
         c['sid']=c['t']; c['t']=tr(c['t']); c['now']=note(c['sid'])
@@ -95,8 +97,13 @@ def run(G,F,LAB,CF,HYD,special,path_pos,extra=[],nodes=[],out=repo('work/place.j
                 for j in TH.query(g): co+=1.6+1.6*HB[j].intersection(g).area
                 for j in TM.query(g):
                     if j!=i: A=MK[j].intersection(g).area; co+= 4+8*A if A>.02 else 0
+                gw=Box(b[0]-.4,b[1]-.25,b[2]+.4,b[3]+.25)
+                for j in TM.query(gw):
+                    if j!=i and MK[j].intersection(gw).area>.02 and MK[j].intersection(g).area<=.02: co+=.9
                 co+=.17*nin(kB,b,BP)+.055*nin(kC,b,CO)
                 L.append((co,g,(round(bx,2),round(by-(hh-h)/2,2)),ring,a))
+        if c.get('fix'):
+            bx,by=c['fix']; L=[(0,Box(bx-w/2,by-h/2,bx+w/2,by-h/2+hh),(bx,by),0,0)]
         L.sort(key=lambda q:q[0]); CA.append(L[:26])
     # pairwise
     allc=[(i,j) for i,L in enumerate(CA) for j in range(len(L))]; gg=[CA[i][j][1].buffer(.12,cap_style=3,join_style=2) for i,j in allc]; T=STRtree(gg); idx={v:k for k,v in enumerate(allc)}; NB=[[] for _ in allc]

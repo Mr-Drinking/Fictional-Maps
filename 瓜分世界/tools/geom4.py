@@ -1,4 +1,4 @@
-"""geometry, stage 4: the remaining dependency and river lines, Panama Canal Zone -> data/geometry.json"""
+"""geometry, stage 4: the remaining dependency and river lines, Panama Canal Zone -> work/geom4.pkl"""
 from paths import repo
 from geom3 import *
 rE='EAsia'
@@ -108,4 +108,4 @@ city=Point(pm(-79.52,8.975)).buffer(.13).union(Point(pm(-79.895,9.362)).buffer(.
 canal=[c for c in axis.intersection(zone.buffer(.02)).coords] if axis.intersection(zone.buffer(.02)).geom_type=='LineString' else list(max(lines(axis.intersection(zone.buffer(.02))),key=lambda l:l.length).coords)
 print('zone area',zone.area,'half',half,zone.bounds)
 OUT=dict(G=G,dep=D2,riv=R2,zone=zone,canal=canal,EA=EA,L_OT=L_OT,MB=MB)
-import geomio; geomio.save(OUT); print(len(D2),len(R2))
+pickle.dump(OUT,open(repo('work/geom4.pkl'),'wb')); print(len(D2),len(R2))

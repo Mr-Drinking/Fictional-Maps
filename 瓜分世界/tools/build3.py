@@ -15,14 +15,14 @@ def kt(m):
 K=re.sub(r'<g transform="translate\(([\d.]+) ([\d.]+)\)" fill="#203438" opacity="1" aria-label="([^"]+)" >.*?</g><use.*?</g>',kt,K,flags=re.S)
 for o_,n_ in KT.items(): K=K.replace('<title>%s</title>'%o_,'<title>%s</title>'%n_)
 K=re.sub(r'<title>([^<]*国[^<]*|[^<]*联邦)</title>',lambda m:'<title>%s</title>'%tr(m.group(1)),K)
-Y=531.6; SPC=4.95
-def ktx(t,x): t=tr(t); return text(t,path_pos(len(t),SPC,0,'a',0),.0047,'SemiBold','#1b2f33','#f6edcc',hw=70,ho=.55,op=1,x=x,y=Y)
+Y=531.6; SPC=4.42
+def ktx(t,x): t=tr(t); return text(t,path_pos(len(t),SPC,0,'a',0),.0043,'SemiBold','#1b2f33','#f6edcc',hw=70,ho=.55,op=1,x=x,y=Y)
 # items are spread evenly over the width of the rule above
-g_=9.4; X_=72.6; row=['<g id="key-symbols" inkscape:label="符号图例"><title>符号图例</title>']
+g_=7.1; X_=72.0; row=['<g id="key-symbols" inkscape:label="符号图例"><title>符号图例</title>']
 def item(use,r,t,gap):
     global X_
     x=X_+r; w=len(t)*SPC; row.append('<g inkscape:label="%s"><use xlink:href="#%s" transform="translate(%s) scale(%s)"/>%s</g>'%(t,use,fp((x,Y)),n2(r),ktx(t,x+r+gap+w/2))); X_=x+r+gap+w+g_
-item('mark-capital',3,'首都',2.6); item('mark-puppet',2.3,'附属国首都',2.5); item('mark-seat',1.9,'一级行政中心',2.5); item(duo('RU','JP'),2.75,'分治、共管',2.6); X_-=1.2
+item('mark-capital',2.85,'首都',2.4); item('mark-puppet',2.25,'附属国首都',2.3); item('mark-seat',1.85,'一级行政中心',2.3); item(duo('GB','FR'),2.6,'分治、共管',2.4); X_-=1.1; item(lease('DE'),1.95,'租借地',2.3)
 row.append('<g inkscape:label="属地界"><path d="M%s %sh13.4" fill="none" stroke="%s" stroke-width="2.95" stroke-opacity=".85"/><path d="M%s %sh13.4" fill="none" stroke="#ffe3bd" stroke-width="2.2"/><path d="M%s %sh12.6" fill="none" stroke="%s" stroke-width=".88"/>%s</g>'%(n2(X_),n2(Y),GLOW['GB'],n2(X_),n2(Y),n2(X_+.4),n2(Y),KEYC['GB'],ktx('属地界',X_+13.4+3.4+SPC*1.5))); X_+=13.4+3.4+SPC*3+g_
 wv='M%s %sc2.4 -2.6 5 -2.2 7.1 -.4s4.3 2.4 6.7 -.4'%(n2(X_),n2(Y+.3))
 row.append('<g inkscape:label="河界"><path d="%s" fill="none" stroke="#ffe3bd" stroke-width="2.5"/><path d="%s" fill="none" stroke="#1f6d72" stroke-width="1.05"/>%s</g></g>'%(wv,wv,ktx('河界',X_+13.7+3.2+SPC))); print('legend row ends at',round(X_+13.7+3.2+SPC*2,1))
@@ -30,6 +30,9 @@ i=K.rindex('</g>'); K=K[:i]+''.join(row)+K[i:]
 S2=S[:a]+K+S[b:]
 # ------------------------------------------------------------------ labels, cities
 a=S2.index('<g id="territory-labels"'); b=S2.index('<g id="cartouche"'); S2=S2[:a]+LABELS+'\n'+CITIES+'\n'+S2[b:]
+# the year, set as a column beside the title
+YEAR=text('一九三八年',[(0,-10,0),(0,-5,0),(0,0,0),(0,5,0),(0,10,0)],.0044,'SemiBold','#273939','#fff3ce',hw=60,ho=.5,op=1,x=252.9,y=430.4)
+i_=S2.index('aria-label="THE PARTITION OF THE WORLD"'); i_=S2.rindex('<g ',0,i_); S2=S2[:i_]+'<g id="year" inkscape:label="年份 1938">'+YEAR+'</g>\n'+S2[i_:]
 # ------------------------------------------------------------------ lines above the keyline
 a=S2.index('<g id="grid"'); S2=S2[:a]+DEP+'\n'+RIV+'\n'+CAN+'\n\n'+S2[a:]
 # ------------------------------------------------------------------ sea names moved clear of the new lettering
@@ -68,8 +71,8 @@ dead=[m for m in re.finditer(r'<path[^>]*?id="(glyph-[^"]+)"[^>]*?/>\s?',S2) if 
 for m in reversed(dead): S2=S2[:m.start()]+S2[m.end():]
 print('glyph defs removed',len(dead))
 # ------------------------------------------------------------------ description
-S2=re.sub(r'<desc id="description">.*?</desc>','<desc id="description">架空世界。以 MapChart 存档的 10159 块陆地省份为底，按 15 个国家合并。东亚与东南亚的国界、属地界依作者手绘图修订；阿拉伯依参考图（第一次世界大战前形势）分界，北也门、卡塔尔、巴林归奥斯曼，南也门、科威特归英国；苏伊士运河为英奥界，西岸归英国，东岸归奥斯曼；赤道非洲依 1911—1914 年界线修订；阿富汗东界取杜兰线。法属印度支那联邦为一整块，首都河内。小星为附属国首都，圆点为一级行政中心，城镇按真实经纬度落点。国家配色取自《维多利亚 3》各国地图色。地名用繁体与民国时期旧译，今名写在各题字的 title 里。属地界、河界、城镇、运河区均有独立图层。</desc>',S2,count=1,flags=re.S)
-S2=S2.replace('Borders consolidated and amended, map recoloured and relettered.','Borders consolidated and amended, map recoloured and relettered. Corrected frontiers follow Natural Earth 1:10m data (public domain).',1)
+S2=re.sub(r'<desc id="description">.*?</desc>','<desc id="description">架空世界，一九三八年。以 MapChart 存档的 10159 块陆地省份为底，按 15 个国家合并。中国部分依作者 2026 年 12 月 30 日的图重画：省界取宣统三年（1911），俄日界取外长城、北京经线、大兴安岭与 1907、1912 年日俄密约线，英俄界取昆仑山、阿尔金山、祁连山与青甘旧界，英法界取红河、金沙江、牛栏江、南盘江、红水河与西江；北京五国共管，上海英日分治，广州英法分治，威海卫、青岛、大连、三门湾为租借地。奥斯曼欧洲部分依 1829 年《亚得里亚堡条约》：希腊（阿尔塔至沃洛斯）、塞尔维亚、瓦拉几亚、摩尔达维亚为附属国。芬兰东界为 1743 年界线，南端走屈米河。阿拉伯依参考图（第一次世界大战前形势）分界；苏伊士运河为英奥界；赤道非洲依 1911—1914 年界线；阿富汗东界取杜兰线。小星为附属国首都，圆点为一级行政中心，色盘为租借地，城镇按真实经纬度落点。国家配色取自《维多利亚 3》各国地图色。地名用繁体与民国时期旧译，今名写在各题字的 title 里。1911 年省界数据：CHGIS V5，哈佛大学与复旦大学，限学术与非商业用途。</desc>',S2,count=1,flags=re.S)
+S2=S2.replace('Borders consolidated and amended, map recoloured and relettered.','Borders consolidated and amended, map recoloured and relettered. Corrected frontiers follow Natural Earth 1:10m data (public domain); Chinese provinces of 1911 after CHGIS V5 (Harvard and Fudan, academic and non-commercial use).',1)
 # the base map draws the Americas about 14 degrees too far north, so the equator is drawn there separately
 EQ=lambda d,dd:('<path d="%s" fill="none" stroke="#fcf1ce" stroke-width="1.14" opacity=".55"/><path d="%s" fill="none" stroke="#8b6033" stroke-width=".65" stroke-dasharray="6 6" opacity=".54"/><path d="%s" opacity=".54" stroke="#886644" stroke-width=".11"/>'%(d,d,dd))
 old_=EQ('M0 350H1400','M0 349.45H1400M0 350.55H1400'); assert old_ in S2

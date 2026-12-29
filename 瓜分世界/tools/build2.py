@@ -37,10 +37,10 @@ OWN=lambda x,y: next((o for o,g in G.items() if g.contains(Point(x,y))),None)
 # ------------------------------------------------------------------ territory labels
 LF=json.load(open(repo('data/label_fit.json'),encoding='utf-8')); LAB=[]
 def add(t,o,x,y,th,s,sp,k=0,mode='a',w='SemiBold',pts=None): LAB.append(dict(t=t,o=o,x=x,y=y,th=th,s=s,sp=sp,k=k,mode=mode,w=w,pts=pts))
-DROP={'日属台湾','法属印度支那联邦','南非联邦','美利坚合众国','云南','塞拉利昂','厄立特里亚','英属波斯','英属广西','巴林','瑞士','奥匈帝国','英属也门','科威特','美索不达米亚','西南军政监','中华民国维新政府','华北防共自治政府','大满洲帝国','英属马来亚','汉志','荷兰','意大利','大日本帝国','美属菲律宾','尼亚萨兰','卡塔尔','阿西尔','特鲁西尔诸邦'}
-SHIFT={'日属朝鲜':(.7,0),'新格拉纳达':(8,4.6),'拉普拉塔':(8,-4),'西属几内亚':(-6.6,-1.9),'英属尼日利亚':(.6,1.9),'葡属帝汶':(3.2,4.6),'海地':(-1.2,-4.4),'圣多明各':(1.2,-4.9),'波多黎各':(0,2.5),'北海道':(1.2,.2),'德属西南非':(-1.6,0),'巴拿马':(0,0)}
+DROP={'日属台湾','法属印度支那联邦','南非联邦','美利坚合众国','云南','塞拉利昂','厄立特里亚','英属波斯','英属广西','巴林','瑞士','奥匈帝国','英属也门','科威特','美索不达米亚','西南军政监','中华民国维新政府','华北防共自治政府','大满洲帝国','英属马来亚','汉志','荷兰','意大利','大日本帝国','美属菲律宾','尼亚萨兰','卡塔尔','阿西尔','特鲁西尔诸邦','贵州','英属广东','巴尔干','斯堪的纳维亚联邦','罗德西亚'}
+SHIFT={'英属印度支那':(-2.6,.2),'日属朝鲜':(.7,0),'新格拉纳达':(8,4.6),'拉普拉塔':(8,-4),'西属几内亚':(-6.6,-1.9),'英属尼日利亚':(.6,1.9),'葡属帝汶':(3.2,4.6),'海地':(-1.2,-4.4),'圣多明各':(1.2,-4.9),'波多黎各':(0,2.5),'北海道':(1.2,.2),'德属西南非':(-1.6,0),'巴拿马':(0,0)}
 SIZE={'北海道':.93}
-OV={'英属印度':'GB','纽芬兰':'GB','巴林':'GB','穆桑代姆':'GB','百慕大':'GB','冈比亚':'GB','塞拉利昂':'GB','古巴':'US','牙买加':'US','巴哈马':'GB','海地':'FR','圣多明各':'FR','波多黎各':'US','西属几内亚':'ES','法属索马里':'FR'}
+OV={'英属印度':'GB','纽芬兰':'GB','巴林':'GB','穆桑代姆':'GB','百慕大':'GB','冈比亚':'GB','塞拉利昂':'GB','古巴':'US','牙买加':'GB','巴哈马':'GB','海地':'FR','圣多明各':'FR','波多黎各':'US','西属几内亚':'ES','法属索马里':'FR'}
 for e in LF:
     if e['t'] in DROP: continue
     x,y,th,s,sp,k=e['p']; th=round(math.degrees(th)); dx_,dy_=SHIFT.get(e['t'],(0,0)); n=len(e['t']); c=collections.Counter()
@@ -55,7 +55,7 @@ exec(open(repo('tools/labels.py')).read())
 from oldnames import tr,plain,note
 def respace(l):
     '''old name in, same line, same length'''
-    o,n=l['t'],tr(l['t']); l['sid']=o; l['t']=n; a,b_=len(o),len(n)
+    o=l['t'].split(' ')[0]; l['key']=l['t'].replace(' ','-'); n=tr(o); l['sid']=o; l['t']=n; a,b_=len(o),len(n)
     if a==b_: return
     if l['pts']:
         P=[p[:2] for p in l['pts']]; Q=[]
@@ -99,10 +99,25 @@ def HYDBOX(S):
         for u in re.finditer(r'<use [^>]*transform="translate\(([-\d.]+) ([-\d.]+)\)(?: rotate\([-\d.]+\))? scale\(([\d.]+)\)',body):
             a,b_,s=float(u.group(1)),float(u.group(2)),float(u.group(3))*1000*.42; X=x+a*math.cos(th)-b_*math.sin(th); Y=y+a*math.sin(th)+b_*math.cos(th); out.append((X-s,Y-s,X+s,Y+s))
     return out
-def city(t,kind,mx,my,r,tx,ty,s=.0025,sp=2.5,sub=None,duo_=None,leader=True,w='Bold',at=None,now=None): CITY.append(dict(now=now,t=t,kind=kind,m=(mx,my,r),x=tx,y=ty,s=s,sp=sp,sub=sub,duo=duo_,leader=leader,w=w,at=at))
+def lease(o):
+    i='mark-lease-'+o; m='<g id="%s"><circle r="1.22" fill="%s"/><circle r=".98" fill="%s" stroke="%s" stroke-width=".15"/></g>'%(i,CREAM,DUO[o],INK)
+    if m not in MD: MD.append(m)
+    return i
+def enclave(o):
+    i='mark-enclave-'+o; m='<g id="%s"><circle r="1.16" fill="%s"/><circle r="1" fill="%s" stroke="%s" stroke-width=".13"/><path d="%s" fill="%s"/></g>'%(i,CREAM,DUO[o],INK,star(.84,.36),CREAM)
+    if m not in MD: MD.append(m)
+    return i
+def pie(os):
+    i='mark-joint-'+'-'.join(os); n=len(os); P='<circle r="1.02" fill="%s" stroke="%s" stroke-width=".12"/>'%(CREAM,INK); C=''
+    for k,o in enumerate(os):
+        a,b=[math.radians(-90+360/n*q) for q in(k,k+1)]; P+='<path d="M0 0L%sA.8 .8 0 0 1 %sZ" fill="%s"/>'%(fp((.8*math.cos(a),.8*math.sin(a)),3),fp((.8*math.cos(b),.8*math.sin(b)),3),DUO[o]); C+='M0 0L'+fp((.8*math.cos(a),.8*math.sin(a)),3)
+    m='<g id="%s">%s<path d="%s" stroke="%s" stroke-width=".07" fill="none"/></g>'%(i,P,C,CREAM)
+    if m not in MD: MD.append(m)
+    return i
+def city(t,kind,mx,my,r,tx,ty,s=.0025,sp=2.5,sub=None,duo_=None,leader=True,w='Bold',at=None,now=None,lo=None,five=None): CITY.append(dict(lo=lo,five=five,now=now,t=t,kind=kind,m=(mx,my,r),x=tx,y=ty,s=s,sp=sp,sub=sub,duo=duo_,leader=leader,w=w,at=at))
 exec(open(repo('tools/townmarks.py')).read())
 def mark(c):
-    i={'C':'mark-capital','P':'mark-puppet','S':'mark-seat'}.get(c['kind']) or duo(*c['duo']); x,y,r=c['m']; return '<use xlink:href="#%s" transform="translate(%s) scale(%s)"/>'%(i,fp((x,y)),n2(r,3))
+    i={'C':'mark-capital','P':'mark-puppet','S':'mark-seat'}.get(c['kind']) or (lease(c['lo']) if c['kind']=='L' else enclave(c['lo']) if c['kind']=='E' else pie(c['five']) if c['five'] else duo(*c['duo'])); x,y,r=c['m']; return '<use xlink:href="#%s" transform="translate(%s) scale(%s)"/>'%(i,fp((x,y)),n2(r,3))
 CG=[]; LD=[]; SEEN={}
 for c in CITY:
     n=len(c['t']); x,y,r=c['m']; pos=[((i-(n-1)/2)*c['sp'],0,0) for i in range(n)]; hw=(n-1)/2*c['sp']+c['s']*1000*.5; hh=c['s']*1000*.5
