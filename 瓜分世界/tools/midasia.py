@@ -1,4 +1,4 @@
-"""geometry, last stage: Persia, Khiva and Bukhara (run.py midasia). Works on data/geometry.json itself and may be run again and again: every line named below is drawn anew.
+"""geometry, last stage: Persia, Khiva, Bukhara and Kalat (run.py midasia). Works on data/geometry.json itself and may be run again and again: every line named below is drawn anew.
 Lines are in lon/lat. Rivers and mapped frontiers are thinned out from Natural Earth 1:10m (public domain); a hand-set stretch gets a little natural irregularity (wig)."""
 from gt import *
 import geomio
@@ -38,6 +38,16 @@ HISSAR=[(66.41,39.43),(66.85,39.4),(66.94,39.285),(67.18,39.33),(67.35,39.29),(6
 PAMIR=[(71.566,39.574),(71.61,39.455),(71.775,39.43),(71.78,39.3),(71.91,39.22),(71.95,39.09),(72.05,39.0),(72.04,38.85),(72.19,38.77),(72.25,38.57),(72.27,38.35),(72.37,38.22),(72.46,38.09),(72.52,37.97),(72.38,37.82),(72.34,37.62),(72.47,37.51),(72.65,37.45),(72.65,37.27),(72.61,37.15),(72.67,37.02),(72.66,36.5)]
 # the left bank is Bukharan too, a strip with Charjui, Burdalik and Kerki as far as Bosaga
 SANDS=[SANDY,(62.36,39.9),(62.47,39.74),(62.7,39.58),(62.85,39.42),(63.05,39.22),(63.27,39.14),(63.51,38.99),(63.74,38.83),(63.91,38.62),(64.16,38.37),(64.58,38.08),(64.84,38.01),(65.12,37.78),(65.41,37.61),(65.68,37.5),(65.72,36.7)]
+# ------------------------------------------------------------------ Kalat
+# The khanate has all Baluchistan. Nadir Shah made Nasir Khan I beglerbeg of the whole of it (1739), and the Khans of Kalat held it as far as Kasarkand and Dizak until Persia came east in the 1840s; the British province with its leased districts, tribal areas and states is all in, and so is Gwadar, which the Khans never gave up.
+# MALIK is the corner of Persia, Afghanistan and Baluchistan at the Kuh-i Malik Siah as the map has it.
+MALIK=(935.735,226.676)
+# Persian Baluchistan as it was governed from Bampur (1890-1930): south of Sistan and of the fort of Nasratabad-Sipi, which was Kerman's; the western foot of the Sarhad and of Bazman; the pass of Saif-ud-Din between Rigan and Bampur;
+# the Jaz Murian east of Zeh Kalut; between Ramishk (Bashakird) and Kutich; the river Sadaich, limit of the district of Jask, to the sea. Goldsmid 1876, Sykes 1902, Lorimer 1908; from the pass to Kutich today's line of the province of Kerman
+BALUCH_WEST=[(60.55,29.84),(60.28,29.82),(60.04,29.8),(59.93,29.7),(59.9,29.5),(59.95,29.28),(59.98,29.05),(60.07,28.8),(60.1,28.58),(59.86,28.45),(59.63,28.39),(59.38,28.28),(59.17,28.17),(58.92,28.08),(58.89,27.63),(58.77,27.23),(58.82,26.88),(59.03,26.71),(58.89,26.58),(58.94,26.5),(58.88,26.32),(59.04,26.13),(59.085,26.006),(58.91,25.944),(58.81,25.86),(58.709,25.702),(58.697,25.57),(58.69,25.3)]
+# towards Sind, the Punjab and the North-West Frontier, unchanged since 1903: the Hab, the Kirthar range, the plain of Kachhi north-west of Jacobabad, the foot of the Bugti hills, the Sulaiman range, the Gomal; then up to the Durand line
+BALUCH_EAST=[(66.66,24.7),(66.704,24.896),(66.991,25.067),(67.138,25.276),(67.221,25.501),(67.374,25.673),(67.435,25.831),(67.437,26.111),(67.291,26.355),(67.162,26.605),(67.15,26.929),(67.135,27.253),(67.193,27.532),(67.301,27.696),(67.402,27.864),(67.671,27.923),(67.925,28.023),(68.185,28.241),(68.382,28.35),(68.473,28.455),(68.775,28.465),(69.08,28.477),(69.385,28.487),(69.332,28.577),(69.471,28.693),(69.531,28.825),(69.52,28.938),
+     (69.707,29.13),(69.743,29.307),(69.662,29.401),(69.57,29.436),(69.6,29.647),(69.839,29.812),(69.94,30.014),(70.029,30.252),(69.93,30.289),(70.073,30.697),(70.238,30.822),(70.232,31.1),(70.258,31.392),(70.22,31.486),(70.025,31.33),(70.004,31.454),(69.915,31.515),(69.932,31.705),(69.944,31.895),(69.844,31.871),(69.822,32.058),(69.662,32.031),(69.536,31.941),(69.3,31.939)]
 # ------------------------------------------------------------------ drawing
 def hand_over(G,a,b,z,home):
     """what country a holds inside z goes to b, whose mainland holds the point home. All other vertices stay as they are"""
@@ -76,19 +86,33 @@ def midasia(F):
     d('希瓦|俄',[ARAL]+line(mp(USTURT))+line(mp(hand(LAILY,75)))[1:]); d('希瓦|布哈拉',mp([SANDY,(62.29,40.22)])+[amu[0]])
     kk=line(mp(KYZYLKUM)); d('布哈拉|俄',[onto(kk[0],river)]+kk[1:]+line(mp(HISSAR))[1:]+line(mp(PAMIR))[1:]); d('布哈拉|俄',line(mp(SANDS)))
     F['dep']=[e for e in F['dep'] if e[0] not in KEEP]; F['dep'][at:at]=dep; F['riv']=[e for e in F['riv'] if e[0] not in KEEPR]+riv
+KALAT=('卡拉特|波斯','卡拉特|印度','阿富汗|卡拉特','阿富汗|印度','印度|波斯')
+def kalat(F):
+    """dependency lines only: the ground is British on every side"""
+    gb=F['G']['GB']; at=min(i for i,e in enumerate(F['dep']) if e[0] in KALAT); dep=[]
+    durand=max(lines(linemerge([ls(l) for n,o,l in F['dep'] if n in('阿富汗|印度','阿富汗|卡拉特')])),key=lambda l:l.length); D=list(durand.coords); D=D if D[0][0]>D[-1][0] else D[::-1]; assert math.dist(D[-1],MALIK)<.01,D[-1]
+    east=line(mp(BALUCH_EAST)); k=min(range(len(D)),key=lambda i:math.dist(D[i],east[-1])); east[-1]=D[k]
+    dep+=[('阿富汗|印度','GB',D[:k+1]),('阿富汗|卡拉特','GB',D[k:])]+[('卡拉特|印度','GB',l) for l in clip(east,gb)]+[('卡拉特|波斯','GB',l) for l in clip([D[-1]]+line(mp(BALUCH_WEST)),gb)]
+    F['dep']=[e for e in F['dep'] if e[0] not in KALAT]; F['dep'][at:at]=dep
 # towns that must lie where history puts them: run.py check
 TOWNS={'俄属波斯':'德黑兰 51.39 35.69;大不里士 46.29 38.08;阿尔达比勒 48.29 38.25;加兹温 50 36.27;哈马丹 48.52 34.8;苏丹阿巴德 49.69 34.09;库姆 50.88 34.64;卡尚 51.44 33.98;伊斯法罕 51.67 32.65;库姆谢 51.87 32.01;亚兹德 54.37 31.9;塞姆南 53.39 35.57;达姆甘 54.35 36.17;沙赫鲁德 54.97 36.42;马什哈德 59.6 36.3;博季努尔德 57.33 37.47;塔巴斯 56.93 33.6;托尔巴特贾姆 60.62 35.24',
        '俄国本土':'拉什特 49.59 37.28;恩泽利 49.47 37.47;拉希詹 50 37.2;通卡邦 50.87 36.82;阿莫勒 52.35 36.47;巴尔福鲁什 52.68 36.55;萨里 53.06 36.57;阿斯特拉巴德 54.44 36.84;贡巴德 55.17 37.25;连科兰 48.85 38.75;巴库 49.87 40.4;阿什哈巴德 58.38 37.95;撒马尔罕 66.96 39.65;卡塔库尔干 66.26 39.9;彭吉肯特 67.61 39.5;苦盏 69.62 40.28;乌拉秋别 69 39.91;吉扎克 67.84 40.12;穆尔加布 73.97 38.17;彼得罗亚历山德罗夫斯克 61.1 41.55;梅尔夫 61.83 37.6',
        '希瓦汗国':'希瓦 60.36 41.38;塔沙乌兹 59.97 41.83;库尼亚乌尔根奇 59.15 42.33;昆格勒 58.8 43.05;哈扎拉斯普 61.05 41.3',
        '布哈拉埃米尔国':'布哈拉 64.42 39.77;卡尔希 65.8 38.86;沙赫里萨布兹 66.83 39.06;克尔米涅 65.36 40.1;努拉塔 65.69 40.56;查尔朱 63.57 39.08;克尔基 65.22 37.83;希萨尔 68.55 38.52;库利亚布 69.78 37.91;加尔姆 70.37 39.03;卡拉伊胡姆 70.78 38.45;巴尔堂 72.0 38.06'}
 OTHERS={'GB':'设拉子 52.53 29.59;布什尔 50.84 28.97;阿巴代 52.65 31.16;克尔曼 57.08 30.28;比尔詹德 59.22 32.87','OT':'乌尔米耶 45.07 37.55;萨南达季 46.99 35.31;克尔曼沙赫 47.06 34.31;霍拉马巴德 48.36 33.49;阿瓦士 48.67 31.32;穆罕默拉 48.17 30.44'}
+BRITISH={'卡拉特汗国':'卡拉特 66.59 29.03;奎达 67.0 30.18;锡比 67.88 29.54;洛拉莱 68.6 30.37;佐布 69.45 31.34;哈兰 65.42 28.58;贝拉 66.31 26.23;图尔伯德 63.04 26.0;本杰古尔 64.09 26.97;瓜达尔 62.35 25.25;班普尔 60.46 27.2;哈什 61.22 28.22;拉迪兹 61.32 28.93;巴兹曼 60.18 27.86;法努季 59.64 26.58;卡斯尔甘德 60.75 26.25;杜兹达布 60.86 29.4;恰赫巴哈尔 60.65 25.45;尼赫沙赫尔 60.21 26.23;萨拉万 62.33 27.37',
+         '英属波斯':'设拉子 52.53 29.59;布什尔 50.95 29.05;克尔曼 57.08 30.28;巴姆 58.36 29.11;里甘 59.02 28.65;比尔詹德 59.22 32.87;扎博勒 61.45 31.0;米纳卜 57.08 27.15;贾斯克 57.8 25.75','阿富汗王国':'喀布尔 69.17 34.53;坎大哈 65.7 31.61;赫拉特 62.2 34.35;拉什卡尔加 64.36 31.58',
+         '英属印度':'德里 77.2 28.6;卡拉奇 67.1 24.95;雅各布阿巴德 68.44 28.28;木尔坦 71.47 30.2;德拉加济汗 70.64 30.05;德拉伊斯梅尔汗 70.9 31.83;拉尔卡纳 68.2 27.56'}
 def _t(s): return [(n,Point(geo(float(lo),float(la)))) for n,lo,la in(e.split() for e in s.split(';'))]
 def check(F):
     """every town on its own side of the lines"""
     G=F['G']; W=box(866,150,1002,222); ru=G['RU'].intersection(W); L=[ls(l) for n,o,l in F['dep']+F['riv'] if o=='RU']
     faces=[f for f in polygonize(shapely.union_all([ru.boundary]+L,grid_size=.001)) if ru.contains(f.representative_point())]; seat={k:next(f for f in faces if f.contains(_t(v)[0][1])) for k,v in TOWNS.items() if k!='俄国本土'}
     bad=[(n,k) for k,v in TOWNS.items() for n,p in _t(v) if not(seat[k].contains(p) if k in seat else ru.contains(p) and not any(f.contains(p) for f in seat.values()))]
-    bad+=[(n,o) for o,v in OTHERS.items() for n,p in _t(v) if G[o].distance(p)>.05]; assert not bad,('城镇落在界线的另一侧',bad)
-    return {k:round(f.area,1) for k,f in seat.items()}
+    bad+=[(n,o) for o,v in OTHERS.items() for n,p in _t(v) if G[o].distance(p)>.05]
+    # the British side: Kalat against Persia, Afghanistan and India
+    gb=G['GB'].intersection(box(885,190,1002,262)); L=[ls(l) for n,o,l in F['dep'] if o=='GB']; faces=[f for f in polygonize(shapely.union_all([gb.boundary]+L,grid_size=.001)) if gb.contains(f.representative_point())]
+    mine={k:next((f for f in faces if f.contains(_t(v)[0][1])),None) for k,v in BRITISH.items()}; bad+=[(n,k) for k,v in BRITISH.items() for n,p in _t(v) if mine[k] is None or not mine[k].contains(p)]; assert len({id(f) for f in mine.values()})==len(mine),'两国之间没有界线'
+    assert not bad,('城镇落在界线的另一侧',bad); return {k:round(f.area,1) for k,f in [*seat.items(),('卡拉特汗国',mine['卡拉特汗国'])]}
 if __name__=='__main__':
-    F=geomio.load(); midasia(F); print(check(F)); geomio.save(F); print('written')
+    F=geomio.load(); midasia(F); kalat(F); print(check(F)); geomio.save(F); print('written')

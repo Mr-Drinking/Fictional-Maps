@@ -12,7 +12,8 @@
   python3 run.py geometry         从头重算国界，写回 data/geometry.json（先 fetch）
   python3 run.py jingjin          只重划京津五国共管区，写回 data/geometry.json
   python3 run.py islands          只重划各处小岛、西属南美洲的分界、非洲的战前界线与美墨河界，写回 data/geometry.json
-  python3 run.py midasia          只重划波斯、希瓦、布哈拉的分界，写回 data/geometry.json
+  python3 run.py midasia          只重划波斯、希瓦、布哈拉、卡拉特的分界，写回 data/geometry.json
+  python3 run.py arabia           只重划阿拉伯各国的分界，写回 data/geometry.json
 
 要改什么，去哪里改：
   标注体例：哪些地方上图、哪里是首府、什么时候写“某属”    tools/polities.py
@@ -23,7 +24,8 @@
   京津五国共管区：走向、宽度      tools/jingjin.py（改后跑 jingjin）
   填空的省会与普通城市            tools/towns.py 的 MORE（按次序找空位，放不下的在 run.py svg 时列出）；规则在 tools/fill.py
   加勒比、小巽他各岛的归属，西属南美洲的分界，非洲几处没有大战就不会改的界线，苏伊士运河，美国与墨西哥之间的格兰德河、科罗拉多河  tools/islands.py（改后跑 islands）；小岛的符号与题字在 tools/towns.py 的 HANDSET
-  波斯三家的分界、希瓦与布哈拉    tools/midasia.py（改后跑 midasia）
+  波斯三家的分界、希瓦、布哈拉、卡拉特  tools/midasia.py（改后跑 midasia）
+  英奥在阿拉伯的分界，科威特、哈伊勒、内志、也门、卡塔尔  tools/arabia.py（改后跑 arabia）
   海洋名称的位置                  tools/seanames.py
   国家颜色                        tools/colors.py
   图例、年份、航线、说明文字      tools/build3.py
@@ -35,7 +37,7 @@ import sys,os,subprocess
 HERE=os.path.dirname(os.path.abspath(__file__)); T=os.path.join(HERE,'tools')
 def do(name,*a):
     print('---',name,*a,flush=True); subprocess.run([sys.executable,os.path.join(T,name+'.py'),*a],check=True)
-STEPS=dict(svg=['build3'],check=['check'],png=['png'],preview=['preview'],fetch=['fetch'],islands=['islands'],jingjin=['jingjin'],midasia=['midasia'],geometry=['east2','geom4','china','geom5','islands','midasia'])
+STEPS=dict(svg=['build3'],check=['check'],png=['png'],preview=['preview'],fetch=['fetch'],islands=['islands'],jingjin=['jingjin'],midasia=['midasia'],arabia=['arabia'],geometry=['east2','geom4','china','geom5','islands','midasia','arabia'])
 if __name__=='__main__':
     if len(sys.argv)<2 or sys.argv[1] not in STEPS: print(__doc__); sys.exit(0 if len(sys.argv)<2 else 2)
     for s in STEPS[sys.argv[1]]: do(s,*sys.argv[2:])

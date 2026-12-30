@@ -32,7 +32,9 @@ for t,lo,la,o in INDIA:
 import islands
 print('islands checked',islands.check(B.G))
 import midasia
-print('Persia, Khiva, Bukhara checked',midasia.check(B.F))
+print('Persia, Khiva, Bukhara, Kalat checked',midasia.check(B.F))
+import arabia
+print('Arabia checked',arabia.check(B.F))
 for t,k,*_ in HANDSET: assert any(c['sid']==t and c['k']==k for c in R),t
 assert (B.POW['Goa_1'],B.POW['French_India_1'])==('PT','FR')
 # --- the rules of polities.py
