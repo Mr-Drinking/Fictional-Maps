@@ -13,7 +13,7 @@
   python3 run.py islands          只重划西印度与小巽他的小岛，写回 data/geometry.json
 
 要改什么，去哪里改：
-  国名、附属国标注的位置和字号    tools/labels.py（新加、挪过的），data/label_fit.json（其余）
+  国名、附属国标注的位置和字号    tools/labels.py（新加、挪过的，海岛名在文末），data/label_fit.json（其余）
   大奥地利六邦的范围与邦府        tools/austria.py（改范围后需重算国界）
   译名                            tools/oldnames.py
   城市：增减、坐标、星或圆点      tools/towns.py（印度飞地也在这里，改后需重算国界）；共管城市在 tools/townmarks.py

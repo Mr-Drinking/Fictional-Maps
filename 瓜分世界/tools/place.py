@@ -70,7 +70,7 @@ def run(G,F,LAB,CF,HYD,special,path_pos,extra=[],nodes=[],out=repo('work/place.j
     MK=[Point(c['m'][0],c['m'][1]).buffer(c['m'][2]*(1 if c['k']!='S' else .95)) for c in X]+[Point(p).buffer(2.4) for p in nodes]; TM=STRtree(MK); LG=[(o,g) for o,g in G.items()]; TL=STRtree([g for o,g in LG])
     clash=[(c['t'],GN[j],round(GB_[j].intersection(MK[i]).area/MK[i].area,2)) for i,c in enumerate(X) for j in TG.query(MK[i]) if GB_[j].intersection(MK[i]).area>.06*MK[i].area]
     if verbose: print('towns',len(X),'moved',sorted(moved,reverse=True)[:12],len(moved)); print('markers under lettering',clash)
-    for t,k,o_,m,p,*_ in HANDSET: n=len(tr(t)); h=.95; w=n*1.05; GB_.append(Box(p[0]-w,p[1]-h,p[0]+w,p[1]+h+(1.6 if _ else 0))); GN.append(tr(t)); MK.append(Point(m[:2]).buffer(m[2]))          # the hand-set towns keep others away
+    for t,k,o_,m,p,*_ in HANDSET: n=len(tr(t)); h=.95; w=n*1.05; GB_.append(Box(p[0]-w,p[1]-h,p[0]+w,p[1]+h+(1.6 if _ and _[0] else 0))); GN.append(tr(t)); MK.append(Point(m[:2]).buffer(m[2]))          # the hand-set towns keep others away
     TG=STRtree(GB_); TM=STRtree(MK)
     # candidates
     def nin(k,b,pts):
@@ -139,6 +139,6 @@ def run(G,F,LAB,CF,HYD,special,path_pos,extra=[],nodes=[],out=repo('work/place.j
         d=dict(c); d.update(x=p[0],y=p[1],leader=ring>0); res.append(d)
     for t,k,o_,m,p,*v in HANDSET:
         d,o=own(m[:2]); assert o==o_ and d<.9 or k=='D' and G[v[1][0]].distance(Point(m[:2]))<.9>G[v[1][1]].distance(Point(m[:2])),(t,o,d)
-        res.append(dict(t=tr(t),sid=t,k=k,lo=o_,m=m,s=.0019,w='Bold' if k!='N' else 'SemiBold',now=note(t),own=o_,x=p[0],y=p[1],leader=True,**(dict(sub=tr(v[0]),duo=v[1]) if v else {})))
+        res.append(dict(t=tr(t),sid=t,k=k,lo=o_,m=m,s=.0019,w='Bold' if k!='N' else 'SemiBold',now=note(t),own=o_,x=p[0],y=p[1],leader=True,**(dict(sub=v[0] and tr(v[0]),duo=v[1]) if v else {})))
     if verbose: bad.sort(reverse=True,key=lambda b:b[0]+sum(w for _,w in b[3])); print('total cost',round(tot,1),'difficult',len(bad)); print(bad[:70])
     json.dump(res,open(out,'w'),ensure_ascii=False); return res
