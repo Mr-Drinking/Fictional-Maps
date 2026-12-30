@@ -4,6 +4,7 @@ import math
 from shapely.geometry import Point,Polygon,MultiPolygon,LineString,box
 from shapely.ops import unary_union,nearest_points
 import geomio,provinces
+from geoall import geo
 from geomio import polys
 # islands of the base map: a point on each (map units), its owner
 WEST={'圣托马斯与圣约翰':((445.7,220.0),'SC'),'圣克罗伊':((445.2,222.9),'SC'),'英属维尔京群岛':((447.0,220.0),'GB'),
@@ -45,13 +46,16 @@ def islands(G):
     PV=provinces.shapes(); S={k:v for k,v in PV.items() if (dutch(k) or k.startswith('East_Nusa_Tenggara')) and SUNDA.contains(v.centroid)}; DU=unary_union([v for k,v in S.items() if dutch(k)]); FL=unary_union([v for k,v in S.items() if not dutch(k)])
     m=take(G,lambda q:q.area<60 and SUNDA.contains(q) and (q.intersection(DU).area>.5*q.area or q.centroid.y<FLORES and q.intersection(FL).area>.5*q.area),but='NL'); put(G,'NL',m)
     print('Lesser Sundas to the Dutch',[(round(q.centroid.x,1),round(q.centroid.y,1),round(q.area,2)) for q in m])
-# colonies on the coast of Spanish Central America, each a province of the base map: a point in it, dependency line that now ends on its border
-COLONY={'British_Honduras_1':((352.1,224.9),'墨西哥|中美洲'),'Nicaragua_4':((369.8,239.5),None)}
+# colonies on the coast of Spanish Central America, each cut from a province of the base map: a point in it, dependency line that now ends on its border, western limit (degrees).
+# The Miskito Kingdom reaches inland to 84 15 W, the limit of the treaty of Managua (1860). After a change here run geometry, not islands
+COLONY={'British_Honduras_1':((352.1,224.9),'墨西哥|中美洲',None),'Nicaragua_4':((371.0,239.5),None,-84.25)}
 def colony(F,prov):
     """cut a province with its cays out of Spanish Central America and hand it to Britain"""
-    G=F['G']; at,line=COLONY[prov]
+    G=F['G']; at,line,west=COLONY[prov]
     if owner(G,at)=='GB': return
-    z=provinces.shapes()[prov].buffer(.012); main=max(polys(z),key=lambda q:q.area); cays=take(G,lambda q:q.area<3 and q.intersection(z).area>.5*q.area); put(G,'GB',cays)
+    z=provinces.shapes()[prov].buffer(.012)
+    if west: m=[geo(west,la,'NAmerica') for la in(16,11)]; z=z.intersection(Polygon([(p[0],p[1]) for p in m]+[(m[-1][0]+15,m[-1][1]),(m[0][0]+15,m[0][1])]))
+    main=max(polys(z),key=lambda q:q.area); cays=take(G,lambda q:q.area<3 and q.intersection(z).area>.5*q.area); put(G,'GB',cays)
     P=polys(G['ES']); i=next(i for i,p in enumerate(P) if p.contains(Point(at))); cut=max(polys(P[i].intersection(main,grid_size=.001)),key=lambda q:q.area)
     rest=polys(P[i].difference(cut,grid_size=.001)); big=max(rest,key=lambda q:q.area); crumbs=[q for q in rest if q is not big]; assert all(q.area<.3 for q in crumbs),[q.area for q in crumbs]
     cut=unary_union([cut]+[q.buffer(.002) for q in crumbs]).difference(big); cut=max(polys(cut),key=lambda q:q.area); P[i]=big; G['ES']=MultiPolygon(P); put(G,'GB',[cut])
@@ -65,7 +69,7 @@ def check(G):
     """nothing left out, everything with its owner"""
     want=dict(WEST); want.update({n:(outline(c,at,k).representative_point().coords[0],o) for n,(c,at,k,o) in NEW.items()}); want.update({'圣马丁（法）':(MARTIN[0],'FR'),'圣马丁（荷）':(MARTIN[1],'NL')})
     want.update({'龙目':((1151.1,383.0),'NL'),'松巴哇':((1155.4,383.5),'NL'),'松巴':((1165.1,387.2),'NL'),'萨武':((1172.6,390.5),'NL'),'韦塔':((1189.8,379.5),'NL'),'坎格安':((1147.2,376.0),'NL'),
-                 '弗洛勒斯':((1168.0,382.6),'PT'),'阿洛':((1183.7,381.5),'PT'),'西帝汶':((1180.0,388.6),'PT'),'东帝汶':((1187.5,383.8),'PT'),'英属洪都拉斯':((352.1,224.9),'GB'),'米斯基托王国':((369.8,239.5),'GB'),'马那瓜':((362.5,244.6),'ES'),'佩滕':((346.7,226.1),'ES'),'尤卡坦':((353.3,215.7),'ES')})
+                 '弗洛勒斯':((1168.0,382.6),'PT'),'阿洛':((1183.7,381.5),'PT'),'西帝汶':((1180.0,388.6),'PT'),'东帝汶':((1187.5,383.8),'PT'),'英属洪都拉斯':((352.1,224.9),'GB'),'米斯基托王国':((371.0,239.5),'GB'),'米斯基托以西':((367.5,237.5),'ES'),'马那瓜':((362.5,244.6),'ES'),'佩滕':((346.7,226.1),'ES'),'尤卡坦':((353.3,215.7),'ES')})
     for n,(p,o) in want.items(): assert owner(G,p)==o,(n,owner(G,p),o)
     return len(want)
 if __name__=='__main__':
