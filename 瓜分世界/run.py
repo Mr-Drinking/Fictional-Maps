@@ -17,7 +17,7 @@
   大奥地利六邦的范围与邦府        tools/austria.py（改范围后需重算国界）
   译名                            tools/oldnames.py
   城市：增减、坐标、星或圆点      tools/towns.py（印度飞地也在这里，改后需重算国界）；共管城市在 tools/townmarks.py
-  加勒比、小巽他各岛的归属        tools/islands.py（改后跑 islands）；小岛的符号与题字在 tools/towns.py 的 ANTILLES
+  加勒比、小巽他各岛的归属        tools/islands.py（改后跑 islands）；小岛的符号与题字在 tools/towns.py 的 HANDSET
   海洋名称的位置                  tools/seanames.py
   国家颜色                        tools/colors.py
   图例、年份、航线、说明文字      tools/build3.py
