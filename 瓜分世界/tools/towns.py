@@ -115,7 +115,7 @@ HANDSET+=[
  ('安加罗亚','S','ES',(345.13,424.77,0.6),(349.6,422.9)),
 ]
 
-# --- set into the gaps after everything else (fill.py): S seat of a first-level division, T ordinary town, G great city (as T, but may stand closer to others).
+# --- set into the gaps after everything else (fill.py): S seat of a first-level division, T ordinary town, G great city, or a town wanted beside another (as T, but may stand closer to others).
 # The order is the order in which room is given out; a name without room is left out and listed by run.py svg. Towns of about 1938 under the names of today; the old ones are in oldnames.py
 def M(s): return [(l[0],n,lo,la) for l in s.strip().splitlines() for n,lo,la in T(l[2:])]
 MORE=M('''G 哥德堡 11.97 57.71; 利物浦 -2.98 53.41; 吉大港 91.8 22.33; 罗萨里奥 -60.64 -32.95; 纽约 -74 40.71; 芝加哥 -87.63 41.88; 洛杉矶 -118.24 34.05; 新奥尔良 -90.07 29.95; 温哥华 -123.12 49.28; 底特律 -83.05 42.33; 西雅图 -122.33 47.61; 圣路易斯（美国） -90.2 38.63
@@ -168,7 +168,8 @@ T 卡萨马 31.18 -10.21; 多洛 42.07 4.17; 洛基塔翁 35.75 4.26; 加特 10.
 S 凡城 43.38 38.5
 T 焦夫 39.87 29.81; 比尔詹德 59.22 32.87; 恰赫巴哈尔 60.64 25.29; 因弗内斯 -4.22 57.48
 S 法伦 15.63 60.61
-T 博帕尔 77.4 23.26; 贝纳勒斯 83 25.32; 锦州 121.13 41.1''')
+T 博帕尔 77.4 23.26; 贝纳勒斯 83 25.32; 锦州 121.13 41.1
+G 遵义 106.93 27.72''')
 # markers of this list that the projection puts off their coast (Greenland, Patagonia and the far north-east are drawn out of place on the base map), and names set by hand
 NUDGE={'卡科尔托克':(.05,27.11),'帕缪特':(-.2,27.19),'里瓦达维亚':(4.19,-5.09),'里奥格兰德':(-1.19,.27),'伊丽莎白港':(.04,4.65),'阿纳德尔':(-2.13,-10.38),'普兰':(.42,-.97),'丹东':(-.61,-.02),'莱蒂西亚':(-.74,-.4)}; SIDE={}
 TEXT_AT.update({'卡科尔托克':(512.85,43.0),'帕缪特':(509.2,36.8),'巴拿马城':(392.98,257.41),'里瓦达维亚':(431.5,479.4),'里奥格兰德':(497.0,427.1),'伊丽莎白港':(803.4,488.4),'阿纳德尔':(1388.8,18.3),'普兰':(1018.6,222.3),'丹东':(1179.0,179.4),'莱蒂西亚':(419.95,309.85),'伊基托斯':(407.85,308.5),'里韦拉尔塔':(435.25,339.05),'艾森港':(419.56,479.1)})
