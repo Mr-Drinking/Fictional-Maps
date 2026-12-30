@@ -19,7 +19,7 @@
   译名                            tools/oldnames.py
   城市：增减、坐标、星或圆点      tools/towns.py（印度飞地也在这里，改后需重算国界）；共管城市在 tools/townmarks.py
   填空的省会与普通城市            tools/towns.py 的 MORE（按次序找空位，放不下的在 run.py svg 时列出）；规则在 tools/fill.py
-  加勒比、小巽他各岛的归属，西属南美洲的分界，非洲几处没有大战就不会改的界线  tools/islands.py（改后跑 islands）；小岛的符号与题字在 tools/towns.py 的 HANDSET
+  加勒比、小巽他各岛的归属，西属南美洲的分界，非洲几处没有大战就不会改的界线，苏伊士运河  tools/islands.py（改后跑 islands）；小岛的符号与题字在 tools/towns.py 的 HANDSET
   海洋名称的位置                  tools/seanames.py
   国家颜色                        tools/colors.py
   图例、年份、航线、说明文字      tools/build3.py

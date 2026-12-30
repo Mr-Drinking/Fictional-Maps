@@ -1,4 +1,4 @@
-"""geometry, last stage: small islands of the West Indies, the Lesser Sundas and the oceans, British Honduras and the Miskito Kingdom, the divisions of Spanish South America, and the African frontiers that only the Great War moved. Works on data/geometry.json itself and may be run again and again
+"""geometry, last stage: small islands of the West Indies, the Lesser Sundas and the oceans, British Honduras and the Miskito Kingdom, the divisions of Spanish South America, the African frontiers that only the Great War moved, and the border along the Suez canal. Works on data/geometry.json itself and may be run again and again
 (run.py islands); whoever holds an island before, it ends up with the owner named here."""
 import math
 from shapely.geometry import Point,Polygon,MultiPolygon,LineString,box
@@ -83,9 +83,10 @@ def check(G):
     want=dict(WEST); want.update({n:(outline(c,at,k).representative_point().coords[0],o) for n,(c,at,k,o) in NEW.items()}); want.update({'圣马丁（法）':(MARTIN[0],'FR'),'圣马丁（荷）':(MARTIN[1],'NL')})
     want.update({'龙目':((1151.1,383.0),'NL'),'松巴哇':((1155.4,383.5),'NL'),'松巴':((1165.1,387.2),'NL'),'萨武':((1172.6,390.5),'NL'),'韦塔':((1189.8,379.5),'NL'),'坎格安':((1147.2,376.0),'NL'),
                  '弗洛勒斯':((1168.0,382.6),'PT'),'阿洛':((1183.7,381.5),'PT'),'西帝汶':((1180.0,388.6),'PT'),'东帝汶':((1187.5,383.8),'PT'),'洪都拉斯':((352.1,224.9),'GB'),'米斯基托王国':((371.0,239.5),'GB'),'葡属几内亚':((638.0,300.0),'PT'),'米斯基托以西':((367.5,237.5),'ES'),'马那瓜':((362.5,244.6),'ES'),'佩滕':((346.7,226.1),'ES'),'尤卡坦':((353.3,215.7),'ES'),'阿克里':((433.0,330.0),'ES'),'圣多明各':((423.0,217.5),'US'),'圣多曼格':((415.5,217.0),'FR'),
-                 '奥祖':((765.95,260.55),'FR'),'萨拉':((783.1,261.1),'GB'),'欧韦纳特':((794.9,260.1),'GB'),'贾格布卜':((793.55,226.77),'GB'),'库夫拉':((788.85,250.75),'IT'),'加特':((737.8,247.3),'IT'),'图莫以北':((754.0,255.5),'IT'),'基斯马尤':((863.2,350.2),'GB'),'摩加迪沙':((872.8,340.0),'IT')})
+                 '奥祖':((765.95,260.55),'FR'),'萨拉':((783.1,261.1),'GB'),'欧韦纳特':((794.9,260.1),'GB'),'贾格布卜':((793.55,226.77),'GB'),'库夫拉':((788.85,250.75),'IT'),'加特':((737.8,247.3),'IT'),'图莫以北':((754.0,255.5),'IT'),'基斯马尤':((863.2,350.2),'GB'),'摩加迪沙':((872.8,340.0),'IT')}); want.update({n:(at,b) for n,(at,b,_) in BANKS.items()})
     want.update({k+str(i):(q.representative_point().coords[0],o) for k,o in OCEAN.items() for i,q in enumerate(polys(ocean(k)))})
     for n,(p,o) in want.items(): assert owner(G,p)==o,(n,owner(G,p),o)
+    assert all(G[o].distance(Point(p))<.01 for o in('GB','OT') for p in SUEZ),'苏伊士运河不在英奥分界上'
     return len(want)
 # Brazil ends in the south-west where Spain and Portugal drew the line in 1777 (San Ildefonso): up the Madeira to a point halfway to the Amazon, thence west to the Javari. Acre became Brazilian only in 1903
 MADEIRA=[(442.9,332.65),(444.7,332.1),(446.4,330.5),(448.5,328.8),(450.1,327.7),(451.1,326.4),(452.6,325.6),(452.5,324.1)]; JAVARI=(409.62,323.2)
@@ -126,6 +127,9 @@ DOLO=(861.726,331.831); JUBA=[DOLO,(861.93,332.2),(862.57,332.37),(863.11,332.75
 AFRICA={'奥祖地带':((766.0,260.6),'FR',[TUMMO,TCHAD,TROPIC,APEX,FOOT,(791.31,273.43),(791.31,274.5),(752.09,274.5)]),
         '萨拉三角与贾格布卜':((784.0,263.0),'GB',[APEX,(E24,P22),(E24,225.68),(794.84,219.72),(797,221),(797,270.21),FOOT]),
         '朱巴兰':((860.9,341.0),'GB',JUBA+[(866,352),(866,358),(850,358),(850,340),(857,335),(860.39,333.11),(860.398,333.099)])}
+# The Suez canal is the border of Egypt and Ottoman Sinai. It is drawn from these very points (build1.py): the true course, its ends moved by .05 to the coast of the base map at Port Said and at the head of the gulf. The provinces of the base map part up to .7 beside it
+SUEZ=[(823.81,220.31),(823.863,221.244),(823.902,222.251),(823.979,222.776),(823.863,223.388),(823.785,223.955),(824.135,224.391),(824.603,224.784),(824.836,225.307),(824.87,226.09)]
+BANKS={'运河西岸':((824.45,225.3),'GB',SUEZ+[(824.6,226.6),(820,226.6),(820,220.5)]),'运河东岸':((824.1,220.8),'OT',SUEZ+[(828,226.5),(828,219.5),(823.81,219.5)])}
 def cede(G,n,at,b,z):
     """all ground inside z goes to country b and grows together with its mainland"""
     z=Polygon(z); assert z.is_valid,n
@@ -145,5 +149,7 @@ def africa(F):
     ends={'埃及|苏丹':lambda L:[(E24+.2,P22)]+[p for p in L if p[0]>795.5],'西非|赤道非洲':lambda L:[p for p in L if p[1]>258.5]+[TCHAD],'东非|索马里':lambda L:[DOLO]+[p for p in L if p[0]>862]}          # dependency lines run on, or stop short, at the new borders
     F['dep']=[(n,o,ends[n](L) if n in ends else L) for n,o,L in F['dep']]
     if not any(n=='朱巴河' for n,*_ in F['riv']): F['riv'].append(('朱巴河',None,JUBA))
+def suez(F):
+    for n,(at,b,z) in BANKS.items(): cede(F['G'],n,at,b,z)
 if __name__=='__main__':
-    F=geomio.load(); islands(F['G']); [colony(F,p) for p in COLONY]; acre(F); spain(F); africa(F); check(F['G']); geomio.save(F); print('written')
+    F=geomio.load(); islands(F['G']); [colony(F,p) for p in COLONY]; acre(F); spain(F); africa(F); suez(F); check(F['G']); geomio.save(F); print('written')

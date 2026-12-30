@@ -143,7 +143,8 @@ DEP='<g id="dependencies" inkscape:groupmode="layer" inkscape:label="邦界、�
 # Panama Canal Zone: US-blue / Spanish-orange stripes, canal in the middle
 z=F['zone']; zp=ringpath(list(z.exterior.coords)[:-1],r=.05); cn=linepath(F['canal'],r=.1)
 DEFS.append('<pattern id="condominium-US-ES" width=".34" height=".34" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width=".34" height=".34" fill="%s"/><rect width=".12" height=".34" fill="%s"/></pattern>'%(FILLC['US'],'#f3bf7c'))
-suez=[(32.31,31.27),(32.31,31.05),(32.32,30.82),(32.34,30.70),(32.31,30.56),(32.29,30.43),(32.38,30.33),(32.50,30.24),(32.56,30.12),(32.57,29.93)]; sx=[tuple(float(v) for v in ll2xy(a,b,'SAsia_Arabia')) for a,b in suez]; sz=linepath(sx,r=.2)
+from islands import SUEZ as sx          # the canal is the border
+sz=linepath(sx,r=.2)
 CAN='<g id="canals"  inkscape:groupmode="layer" inkscape:label="运河与运河区" fill="none"><title>运河与运河区</title><g id="panama-canal-zone" inkscape:label="巴拿马运河区（美西共管）"><title>巴拿马运河区 · 美西共管</title><path d="%s" fill="url(#condominium-US-ES)" stroke="#fff0cf" stroke-width=".26" stroke-opacity=".85"/><path d="%s" stroke="#2b2f55" stroke-width=".105"/><path d="%s" stroke="#e9f3ee" stroke-width=".17" stroke-opacity=".95"/><path d="%s" stroke="#1f6d72" stroke-width=".085"/></g><g id="suez-canal" inkscape:label="苏伊士运河"><title>苏伊士运河</title><path d="%s" stroke="#ffe9c4" stroke-width=".52" stroke-opacity=".8"/><path d="%s" stroke="#1f6d72" stroke-width=".2"/></g></g>'%(zp,zp,cn,cn,sz,sz)
 SUEZ_CITY=sx[-1]
 # Jingjin has the same five colours on the common territory and on both city markers.
