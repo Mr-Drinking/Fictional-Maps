@@ -1,4 +1,4 @@
-"""geometry, last stage: small islands of the West Indies and the Lesser Sundas, British Honduras and the Miskito Kingdom. Works on data/geometry.json itself and may be run again and again
+"""geometry, last stage: small islands of the West Indies, the Lesser Sundas and the oceans, British Honduras and the Miskito Kingdom. Works on data/geometry.json itself and may be run again and again
 (run.py islands); whoever holds an island before, it ends up with the owner named here."""
 import math
 from shapely.geometry import Point,Polygon,MultiPolygon,LineString,box
@@ -9,6 +9,9 @@ from geomio import polys
 # islands of the base map: a point on each (map units), its owner
 WEST={'圣托马斯与圣约翰':((445.7,220.0),'SC'),'圣克罗伊':((445.2,222.9),'SC'),'英属维尔京群岛':((447.0,220.0),'GB'),
       '阿鲁巴':((425.3,243.9),'NL'),'库拉索':((428.8,245.5),'NL'),'博奈尔':((431.5,245.5),'NL')}
+# whole island provinces of the base map -> owner
+OCEAN={'Easter_Island':'ES','Galapagos_Islands':'ES','New_Caledonia':'FR','Sao_Tome':'PT','Cocos_Islands':'GB','Christmas_Island':'GB','Attu_Island':'US'}
+def ocean(k): return unary_union([v for n,v in provinces.shapes().items() if n.rsplit('_',1)[0]==k])
 # St Martin, French north and Dutch south
 MARTIN=((451.9,221.2),(451.8,221.9)); CUT=[(450.0,221.42),(453.5,221.72)]
 # islands the base map leaves out. Outline in lon/lat (Natural Earth 1:10m), drawn 1.5 to 5.5 times too large and set where they do not touch their neighbours: centre in map units, scale, owner
@@ -35,6 +38,9 @@ def islands(G):
     for n,(p,o) in WEST.items():
         if owner(G,p)==o: continue
         m=take(G,lambda q:q.contains(Point(p))); assert len(m)==1 and m[0].area<8,n; put(G,o,m)
+    for k,o in OCEAN.items():
+        z=ocean(k); m=take(G,lambda q:q.area<30 and q.intersects(z) and q.intersection(z).area>.5*q.area,but=o); put(G,o,m)
+        if m: print(k,'->',o,[round(q.area,2) for q in m])
     if (owner(G,MARTIN[0]),owner(G,MARTIN[1]))!=('FR','NL'):
         m=unary_union([q.buffer(0) for q in take(G,lambda q:any(q.contains(Point(p)) for p in MARTIN))]); assert m.geom_type=='Polygon' and m.area<2,'圣马丁'
         a,b=CUT; north=m.intersection(Polygon([a,b,(b[0],215),(a[0],215)])); south=m.difference(Polygon([a,b,(b[0],215),(a[0],215)])); put(G,'FR',polys(north)); put(G,'NL',polys(south))
@@ -70,6 +76,7 @@ def check(G):
     want=dict(WEST); want.update({n:(outline(c,at,k).representative_point().coords[0],o) for n,(c,at,k,o) in NEW.items()}); want.update({'圣马丁（法）':(MARTIN[0],'FR'),'圣马丁（荷）':(MARTIN[1],'NL')})
     want.update({'龙目':((1151.1,383.0),'NL'),'松巴哇':((1155.4,383.5),'NL'),'松巴':((1165.1,387.2),'NL'),'萨武':((1172.6,390.5),'NL'),'韦塔':((1189.8,379.5),'NL'),'坎格安':((1147.2,376.0),'NL'),
                  '弗洛勒斯':((1168.0,382.6),'PT'),'阿洛':((1183.7,381.5),'PT'),'西帝汶':((1180.0,388.6),'PT'),'东帝汶':((1187.5,383.8),'PT'),'英属洪都拉斯':((352.1,224.9),'GB'),'米斯基托王国':((371.0,239.5),'GB'),'米斯基托以西':((367.5,237.5),'ES'),'马那瓜':((362.5,244.6),'ES'),'佩滕':((346.7,226.1),'ES'),'尤卡坦':((353.3,215.7),'ES')})
+    want.update({k+str(i):(q.representative_point().coords[0],o) for k,o in OCEAN.items() for i,q in enumerate(polys(ocean(k)))})
     for n,(p,o) in want.items(): assert owner(G,p)==o,(n,owner(G,p),o)
     return len(want)
 if __name__=='__main__':
