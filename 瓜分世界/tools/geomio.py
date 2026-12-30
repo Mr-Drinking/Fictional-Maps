@@ -4,7 +4,7 @@ One ring or line per row, "x,y x,y ..." in map units, so that a changed border s
   dep    lines round dependencies: (names of both sides, owner, points)
   riv    borders that follow a river: (name, owner or None, points)
   zone, canal   Panama Canal Zone and the canal
-  jingjin_zone, jingjin   jointly administered territory and transit line
+  jingjin_zone, jingjin   the ground held jointly by five powers from Peking to the sea, and its axis, the railway, which is not drawn (jingjin.py)
   EA     named points used by townmarks.py"""
 import json
 from shapely.geometry import Polygon,MultiPolygon

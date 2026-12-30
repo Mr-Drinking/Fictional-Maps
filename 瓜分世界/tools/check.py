@@ -2,14 +2,13 @@
 import io,contextlib,math
 with contextlib.redirect_stdout(io.StringIO()):
     import build2 as B
-from shapely.geometry import Point,LineString
-# Both city markers and the entire transit line must lie on shared territory.
-zone=B.F['jingjin_zone']
-assert zone.is_valid and zone.contains(LineString(B.F['jingjin']))
-assert all(zone.intersection(g).area==0 for g in B.G.values()), '京津共管区与单一国家的领土重叠'
-for city,end in [('北京',0),('天津',-1)]:
+from shapely.geometry import Point
+# The joint ground follows the railway of the Boxer Protocol from Peking and has the whole shore from Taku to Shanhaikwan; its three towns stand on it, the two cities in the five colours.
+import jingjin
+print('京津共管区，海岸长',jingjin.check(B.F))
+for city,five in (('北京',B.JINGJIN_POWERS),('天津',B.JINGJIN_POWERS),('山海关',None)):
     marker=next(c for c in B.RES if c['sid']==city)
-    assert tuple(marker['m'][:2])==B.F['jingjin'][end] and marker['five']==B.JINGJIN_POWERS, city
+    assert tuple(marker['m'][:2])==jingjin.at(city) and marker.get('five')==five, city
 R=B.RES
 L={l['sid']:l for l in B.LAB}
 # Every state seat has a star like the other dependencies; Vienna is the federal capital.

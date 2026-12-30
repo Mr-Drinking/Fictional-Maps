@@ -63,7 +63,7 @@ TEXT_AT={'甘托克':(1038.7,239.3),'普那卡':(1047.9,239.0),'威尼斯':(746.
 # names moved by hand after the automatic placement (nothing else shifts)
 TEXT_MOVE={'太子港':(413.3,222.3),'拿骚':(398.6,195.6),'伯尔尼':(732.2,146.9),'贝尔格莱德':(779.1,160.27),'吉布提':(868.9,305.24),'达曼':(984.75,266.59),'松山':(1217.9,209.4),'广州':(1135.05,256.2)}
 # shift of the second line under a name, where the first was moved alone
-SUB_DX={'广州':-1.28}
+SUB_DX={'广州':-1.28,'天津':1.55}
 
 # --- rank after the draft of 30 Dec 2026: seats of dependencies take the star, former seats the dot
 KIND_P=set('加拉加斯 贵阳 成都 西安 杭州 长沙 福州 太原 济南 雅典 贝尔格莱德 布加勒斯特 雅西 布拉格 伦贝格 萨格勒布 威尼斯'.split())
@@ -84,6 +84,8 @@ HANDSET+=[('旧金山','T','US',(220.95,137.35,.44),(224.5,137.7)),
  ('罗索','S','GB',(457.35,232.6,.5),(462.6,233.35)),('卡斯特里','S','GB',(458.95,238.3,.5),(453.6,238.2)),('金斯顿','S','GB',(458.35,242.7,.5),(454.4,244.4)),
  ('奥拉涅斯塔德','S','NL',(425.0,242.75,.5),(426.6,241.2)),('克拉伦代克','S','NL',(431.95,244.75,.5),(438.0,243.4)),
  ('大洋岛','P','GB',(1358.4,353.75,.75),(1358.4,355.8))]
+# the eastern end of the joint ground of Peking and Tientsin (jingjin.py); Japan is only the nearest owner
+HANDSET+=[('山海关','T','JP',(1164.3,180.66,.44),(1167.95,181.6))]
 # seats of the islands named on the sheet of 30 Dec: star for a colony, dot for a district
 HANDSET+=[
  ('詹姆斯敦','P','GB',(675.04,411.53,0.75),(675.0,409.5)),
