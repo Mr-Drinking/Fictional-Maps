@@ -3,7 +3,7 @@ import math
 import numpy as np
 from shapely.geometry import Point,box as Box
 from shapely.strtree import STRtree
-from towns import MORE,NUDGE,SIDE
+from towns import MORE,NUDGE,SIDE,TEXT_AT
 from oldnames import tr,note
 GAP=dict(S=5.2,T=6.4,G=3.3)      # least distance to the next marker, in map units. G: great cities, which may stand closer to others; drawn like T
 SIZE=dict(S=.0019,T=.00178,G=.00178); RADIUS=dict(S=.6,T=.44,G=.44)
@@ -32,7 +32,8 @@ def fill(res,snap,geo,glyphs,sea,near_border,near_coast,LAND,nodes,verbose=True)
         if any(glyphs[j].intersection(Point(p).buffer(r+.15)).area>.01 for j in T0.query(Point(p).buffer(r+.15))): left.append((t,'marker under lettering')); continue
         if any(z.intersects(Point(p).buffer(r+.05)) for z in text): left.append((t,'marker under the name of a town')); continue
         w=(len(n)-1)*SIZE[kind]*1030+s; h=s*.98; best=None
-        for a,pen in ANGLE:
+        if t in TEXT_AT: best=(0,*TEXT_AT[t])
+        for a,pen in ANGLE if best is None else ():
             if t in SIDE and a!=SIDE[t]: continue
             ca,sa=math.cos(math.radians(a)),-math.sin(math.radians(a)); R=r+.3
             if a in(0,180): bx,by=p[0]+math.copysign(w/2+R,ca),p[1]

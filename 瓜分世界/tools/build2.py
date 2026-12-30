@@ -40,10 +40,10 @@ def add(t,o,x,y,th,s,sp,k=0,mode='a',w='SemiBold',pts=None): LAB.append(dict(t=t
 DROP={'海地','圣多明各','葡属帝汶','日属台湾','法属印度支那联邦','南非联邦','美利坚合众国','云南','塞拉利昂','厄立特里亚','英属波斯','英属广西','巴林','瑞士','奥匈帝国','英属也门','科威特','美索不达米亚','西南军政监','中华民国维新政府','华北防共自治政府','大满洲帝国','英属马来亚','汉志','荷兰','意大利','大日本帝国','美属菲律宾','尼亚萨兰','卡塔尔','阿西尔','特鲁西尔诸邦','贵州','英属广东','巴尔干','斯堪的纳维亚联邦','罗德西亚',
       '古巴','利比里亚','关岛','萨摩亚','新赫布里底','摩洛哥','葡属安哥拉','英属尼日利亚','意属利比亚','日属朝鲜','英属索科特拉','英属新几内亚','巴布亚','西属几内亚',
       '斐济','毛里求斯','冈比亚','留尼汪','塔希提','百慕大','巴哈马','英属埃及','英属内志','锡金','阿富汗',
-      '突尼斯','西属秘鲁','西属智利','德属多哥','德属喀麦隆','尼泊尔','不丹','阿曼'}
+      '新格拉纳达','拉普拉塔','西属中美洲','布哈拉埃米尔国','荷属东印度','突尼斯','西属秘鲁','西属智利','德属多哥','德属喀麦隆','尼泊尔','不丹','阿曼'}
 # regions inside a homeland or a dependency, without a border of their own, are not lettered (the rule is in polities.py)
 DROP|={'巴塔哥尼亚','哈萨','穆桑代姆','北海道'}
-SHIFT={'英属印度支那':(-2.6,.2),'新格拉纳达':(8,4.6),'拉普拉塔':(8,-4),'波多黎各':(-6.6,2.0),'德属西南非':(-1.6,0),'巴拿马':(0,0)}
+SHIFT={'英属印度支那':(-2.6,.2),'英属索马里兰':(2.0,-.4),'波多黎各':(-6.6,2.0),'德属西南非':(-1.6,0),'巴拿马':(0,0)}
 SIZE={}
 OV={'英属印度':'GB','纽芬兰':'GB','牙买加':'GB','波多黎各':'US','法属索马里':'FR'}
 for e in LF:
@@ -133,7 +133,7 @@ def pie(os):
     m='<g id="%s">%s<path d="%s" stroke="%s" stroke-width=".07" fill="none"/></g>'%(i,P,C,CREAM)
     if m not in MD: MD.append(m)
     return i
-def city(t,kind,mx,my,r,tx,ty,s=.0025,sp=2.5,sub=None,duo_=None,leader=True,w='Bold',at=None,now=None,lo=None,five=None): CITY.append(dict(lo=lo,five=five,now=now,t=t,kind=kind,m=(mx,my,r),x=tx,y=ty,s=s,sp=sp,sub=sub,duo=duo_,leader=leader,w=w,at=at))
+def city(t,kind,mx,my,r,tx,ty,s=.0025,sp=2.5,sub=None,duo_=None,leader=True,w='Bold',at=None,now=None,lo=None,five=None,dx=0): CITY.append(dict(dx=dx,lo=lo,five=five,now=now,t=t,kind=kind,m=(mx,my,r),x=tx,y=ty,s=s,sp=sp,sub=sub,duo=duo_,leader=leader,w=w,at=at))
 exec(open(repo('tools/townmarks.py')).read())
 def mark(c):
     i={'C':'mark-capital','P':'mark-puppet','S':'mark-seat','T':'mark-town'}.get(c['kind']) or (lease(c['lo']) if c['kind']=='L' else enclave(c['lo']) if c['kind']=='E' else outpost(c['lo']) if c['kind']=='N' else pie(c['five']) if c['five'] else duo(*c['duo'])); x,y,r=c['m']; return '<use xlink:href="#%s" transform="translate(%s) scale(%s)"/>'%(i,fp((x,y)),n2(r,3))
@@ -150,6 +150,6 @@ for c in CITY:
             q=(a+(px-a)*gap/d,b+(py-b)*gap/d); LD.append('M%sL%s'%(fp(q),fp((px,py))))
     g=mark(c)+text(c['t'],pos,c['s'],c['w'],'#2b1719','#fdf3d8',hw=215,ho=.8,op=1,x=c['x'],y=c['y'],now=c['now'])
     if c['sub']:
-        m=len(c['sub']); ss=c['s']*.76; g+=text(c['sub'],[((i-(m-1)/2)*c['sp']*.8,0,0) for i in range(m)],ss,'SemiBold','#3a2224','#fdf3d8',hw=215,ho=.75,op=1,x=c['x'],y=c['y']+c['s']*1000*.98)
+        m=len(c['sub']); ss=c['s']*.76; g+=text(c['sub'],[((i-(m-1)/2)*c['sp']*.8,0,0) for i in range(m)],ss,'SemiBold','#3a2224','#fdf3d8',hw=215,ho=.75,op=1,x=c['x']+c['dx'],y=c['y']+c['s']*1000*.98)
     SEEN[c['t']]=SEEN.get(c['t'],0)+1; CG.append('<g id="city-%s" inkscape:label="%s">%s</g>'%(c['t']+('-%d'%SEEN[c['t']] if SEEN[c['t']]>1 else ''),c['t']+('（%s）'%c['sub'] if c['sub'] else ''),g))
 CITIES='<g id="cities" inkscape:groupmode="layer" inkscape:label="首都，附属国、邦及属地首府，一级行政中心">\n<title>首都，附属国、邦及属地首府，一级行政中心</title>\n<path id="city-leaders" d="%s" fill="none" stroke="#fdf0cf" stroke-width=".34" stroke-opacity=".8"/><path d="%s" fill="none" stroke="#4d3429" stroke-width=".115" stroke-opacity=".9"/>\n%s</g>\n'%(''.join(LD),''.join(LD),'\n'.join(CG))

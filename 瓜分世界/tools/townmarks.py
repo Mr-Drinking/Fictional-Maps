@@ -1,6 +1,7 @@
 """joint and divided cities, then all other towns (runs inside build2.py)"""
 # all towns: true positions, automatic lettering
 from place import run
+from towns import SUB_DX
 P1=lambda lo,la,r='EAsia': tuple(round(float(v),2) for v in ll2xy(lo,la,r))
 BJ,TJ=F['jingjin'][0],F['jingjin'][-1]
 q=nearest_points(G['GB'].boundary.intersection(G['JP'].buffer(.02)),Point(P1(121.47,31.23)))[0]; SHA=(round(q.x,2),round(q.y,2)); CT=tuple(round(v,2) for v in F['EA']['CANTON']); q=nearest_points(G['FR'].boundary,Point(P1(100.5,13.75)))[0]; BK=(round(q.x,2),round(q.y,2))
@@ -12,4 +13,4 @@ HYD=HYDBOX(S)
 GN_=[(float(a),float(b)) for a,b in re.findall(r'<circle cx="([\d.]+)" cy="([\d.]+)" r="2.32"',S)]
 # Of some 220 seeds tried, this one moves the fewest town labels of the earlier sheet: only Kweilin and Hochih, besides the towns changed here and Calcutta.
 RES=run(G,F,LAB,CF,HYD,SPEC,path_pos,extra=[LineString(sx),F['jingjin_zone'].exterior],nodes=GN_,seed=17829)
-for c in RES: city(c['t'],c['k'],*c['m'],c['x'],c['y'],c['s'],round(c['s']*1030,3),c.get('sub'),tuple(c['duo']) if c.get('duo') else None,leader=c['leader'],w=c['w'],now=c.get('now'),lo=c.get('lo'),five=c.get('five'))
+for c in RES: city(c['t'],c['k'],*c['m'],c['x'],c['y'],c['s'],round(c['s']*1030,3),c.get('sub'),tuple(c['duo']) if c.get('duo') else None,leader=c['leader'],w=c['w'],now=c.get('now'),lo=c.get('lo'),five=c.get('five'),dx=SUB_DX.get(c['sid'],0))
