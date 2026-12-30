@@ -175,12 +175,6 @@ def cede(what,o,z,frm='GB'):
     P[i]=polys(despike(max(rest,key=lambda q:q.area)))[0]; G[frm]=MultiPolygon(P); G[o]=MultiPolygon(polys(G[o])+[z]); print('ceded',what,frm,'->',o,round(z.area,2),len(crumb))
 for n,o in(('Goa_1','PT'),('French_India_1','FR')): cede(n,o,PV[n].buffer(.012))
 for t,lo,la,o in INDIA: (x,y),(dx,dy)=geo(lo,la),ADJ.get(t,(0,0)); cede(t,o,Point(x+dx,y+dy).buffer(.62))          # stays under its marker
-# Beijing - Huangcun - Langfang - Yangcun - Tianjin. Width exaggerated for the world sheet.
-jingjin=[geo(lon,lat) for lon,lat in [(116.4,39.9),(116.34,39.75),(116.68,39.52),(117.05,39.37),(117.2,39.13)]]
-zone=LineString(jingjin).buffer(.83).simplify(.025)
-# Keep the exterior and other islands unchanged. The shared territory is a hole in JP.
-parts=geomio.polys(G['JP'])
-i=next(i for i,p in enumerate(parts) if p.contains(zone))
-p=parts[i]; parts[i]=Polygon(p.exterior,[*p.interiors,zone.exterior])
-G['JP']=MultiPolygon(parts)
-geomio.save(dict(F,G=G,dep=DEP+D5,riv=RIVS+R5,jingjin=jingjin,jingjin_zone=zone)); print('written')
+F=dict(F,G=G,dep=DEP+D5,riv=RIVS+R5)
+import jingjin; jingjin.jingjin(F)          # Peking, Tientsin and the way to the sea, under five powers
+geomio.save(F); print('written')
