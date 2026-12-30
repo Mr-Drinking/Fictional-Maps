@@ -69,3 +69,10 @@ LEASE=[('威海卫',122.12,37.45,'GB')]
 # geom5.py cuts the soil under them out of British India: run geometry after a change here or to their ADJ
 INDIA=[('达曼',72.83,20.41,'PT'),('第乌',70.99,20.71,'PT'),('马埃',75.54,11.70,'FR'),('加里加尔',79.83,10.92,'FR'),('亚南',82.21,16.73,'FR'),('金德讷格尔',88.36,22.87,'FR')]
 ENCLAVE=[('三门湾',121.65,29.10,'IT'),('直布罗陀',-5.35,36.14,'GB'),('澳门',113.55,22.2,'PT')]
+# --- the West Indies: islands so small that marker and lettering are set by hand (map units), the marker beside the island and not on top of it.
+# name, kind, owner, marker (x, y, radius), centre of the name; for a divided island the line below it and its two owners
+ANTILLES=[('夏洛特阿马利亚','P','SC',(444.55,219.75,.62),(455.6,215.6)),('威廉斯塔德','P','NL',(428.1,246.3,.62),(437.6,247.5)),
+ ('圣约翰','P','GB',(457.8,225.6,.7),(462.1,225.7)),('巴斯特尔','P','FR',(455.9,229.6,.7),(450.4,229.6)),('法兰西堡','P','FR',(458.2,235.8,.7),(452.6,235.8)),
+ ('圣乔治','P','GB',(455.95,246.4,.7),(451.3,246.5)),('布里奇敦','P','GB',(464.6,243.0,.7),(471.0,243.3)),
+ ('圣巴泰勒米','N','SC',(454.7,222.55,.5),(460.9,221.9)),('萨巴','N','NL',(449.5,223.1,.5),(446.6,224.7)),('圣尤斯特歇斯','N','NL',(450.25,224.8,.5),(443.2,227.4)),
+ ('圣马丁','D',None,(453.0,221.35,.58),(457.4,217.9),'法荷分治',('FR','NL'))]

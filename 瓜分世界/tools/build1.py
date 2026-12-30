@@ -24,7 +24,8 @@ def give(p,a,b):
     q=min(polys(G[a]),key=lambda q:q.distance(P_(p))); assert q.distance(P_(p))<.5
     G[a]=uu_([r for r in polys(G[a]) if not r.equals(q)]); G[b]=uu_([G[b],q]); print('given',p,a,'->',b)
 give((913.55,432.87),'GB','FR'); give((923.84,428.27),'FR','GB')   # Reunion French, Mauritius British
-S=SRC
+from seanames import plain_sea
+S=plain_sea(SRC)
 from colors import *
 PAL=palette()
 S=recolor(S,PAL)

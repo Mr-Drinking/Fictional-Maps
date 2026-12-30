@@ -1,0 +1,57 @@
+"""geometry, last stage: small islands of the West Indies and the Lesser Sundas. Works on data/geometry.json itself and may be run again and again
+(run.py islands); whoever holds an island before, it ends up with the owner named here."""
+import math
+from shapely.geometry import Point,Polygon,MultiPolygon,box
+from shapely.ops import unary_union
+import geomio,provinces
+from geomio import polys
+# islands of the base map: a point on each (map units), its owner
+WEST={'圣托马斯与圣约翰':((445.7,220.0),'SC'),'圣克罗伊':((445.2,222.9),'SC'),'英属维尔京群岛':((447.0,220.0),'GB'),
+      '阿鲁巴':((425.3,243.9),'NL'),'库拉索':((428.8,245.5),'NL'),'博奈尔':((431.5,245.5),'NL')}
+# St Martin, French north and Dutch south
+MARTIN=((451.9,221.2),(451.8,221.9)); CUT=[(450.0,221.42),(453.5,221.72)]
+# islands the base map leaves out. Outline in lon/lat (Natural Earth 1:10m), drawn 1.5 to 5.5 times too large and set where they do not touch their neighbours: centre in map units, scale, owner
+NEW={'安圭拉':([(-63.038,18.268),(-62.973,18.276),(-63.001,18.227),(-63.1,18.176),(-63.168,18.169),(-63.134,18.204),(-63.086,18.218)],(451.1,219.75),1.5,'GB'),
+     '圣巴泰勒米':([(-62.839,17.882),(-62.861,17.905),(-62.866,17.929),(-62.792,17.915),(-62.81,17.892)],(453.6,222.6),2.8,'SC'),
+     '萨巴':([(-63.238,17.647),(-63.224,17.629),(-63.238,17.615),(-63.251,17.624)],(450.5,223.1),5.5,'NL'),
+     '圣尤斯特歇斯':([(-62.997,17.526),(-62.945,17.485),(-62.959,17.465),(-62.981,17.468),(-62.995,17.492)],(451.3,224.3),3.6,'NL')}
+# Portugal keeps Timor, Flores and the Solor and Alor islands. The rest of the chain is Dutch: provinces of the base map, some of which reach over to Celebes and the Moluccas
+SUNDA=box(1140,372,1200,394); FLORES=378.4          # islands of the province of Flores north of this line lie off Celebes
+def dutch(n): return n.startswith('Lesser_Sunda_Islands') or n=='East_Nusa_Tenggara_8'
+def outline(c,at,k):
+    x0=(min(p[0] for p in c)+max(p[0] for p in c))/2; y0=(min(p[1] for p in c)+max(p[1] for p in c))/2
+    return Polygon([(round(at[0]+3.9*k*(x-x0),3),round(at[1]-4.1*k*(y-y0),3)) for x,y in c])
+def take(G,test,but=None):
+    """lift every polygon that passes the test off the map, except those which country but already holds"""
+    out=[]
+    for o in G:
+        if o==but: continue
+        P=polys(G[o]); m=[p for p in P if test(p)]
+        if m: G[o]=MultiPolygon([p for p in P if not any(p is q for q in m)]); out+=m
+    return out
+def put(G,o,P): G[o]=MultiPolygon(polys(G[o])+list(P))
+def islands(G):
+    for n,(p,o) in WEST.items():
+        if owner(G,p)==o: continue
+        m=take(G,lambda q:q.contains(Point(p))); assert len(m)==1 and m[0].area<8,n; put(G,o,m)
+    if (owner(G,MARTIN[0]),owner(G,MARTIN[1]))!=('FR','NL'):
+        m=unary_union([q.buffer(0) for q in take(G,lambda q:any(q.contains(Point(p)) for p in MARTIN))]); assert m.geom_type=='Polygon' and m.area<2,'圣马丁'
+        a,b=CUT; north=m.intersection(Polygon([a,b,(b[0],215),(a[0],215)])); south=m.difference(Polygon([a,b,(b[0],215),(a[0],215)])); put(G,'FR',polys(north)); put(G,'NL',polys(south))
+    for n,(c,at,k,o) in NEW.items():
+        z=outline(c,at,k); assert z.is_valid,n
+        if any(q.equals_exact(z,.001) for q in polys(G[o])): continue
+        take(G,lambda q:q.area<1 and q.contains(z.representative_point()))
+        near=min(g.distance(z) for g in G.values()); assert near>.3,(n,near); put(G,o,[z])
+    PV=provinces.shapes(); S={k:v for k,v in PV.items() if (dutch(k) or k.startswith('East_Nusa_Tenggara')) and SUNDA.contains(v.centroid)}; DU=unary_union([v for k,v in S.items() if dutch(k)]); FL=unary_union([v for k,v in S.items() if not dutch(k)])
+    m=take(G,lambda q:q.area<60 and SUNDA.contains(q) and (q.intersection(DU).area>.5*q.area or q.centroid.y<FLORES and q.intersection(FL).area>.5*q.area),but='NL'); put(G,'NL',m)
+    print('Lesser Sundas to the Dutch',[(round(q.centroid.x,1),round(q.centroid.y,1),round(q.area,2)) for q in m])
+def owner(G,p): return next((o for o,g in G.items() if g.contains(Point(p))),None)
+def check(G):
+    """nothing left out, everything with its owner"""
+    want=dict(WEST); want.update({n:(outline(c,at,k).representative_point().coords[0],o) for n,(c,at,k,o) in NEW.items()}); want.update({'圣马丁（法）':(MARTIN[0],'FR'),'圣马丁（荷）':(MARTIN[1],'NL')})
+    want.update({'龙目':((1151.1,383.0),'NL'),'松巴哇':((1155.4,383.5),'NL'),'松巴':((1165.1,387.2),'NL'),'萨武':((1172.6,390.5),'NL'),'韦塔':((1189.8,379.5),'NL'),'坎格安':((1147.2,376.0),'NL'),
+                 '弗洛勒斯':((1168.0,382.6),'PT'),'阿洛':((1183.7,381.5),'PT'),'西帝汶':((1180.0,388.6),'PT'),'东帝汶':((1187.5,383.8),'PT')})
+    for n,(p,o) in want.items(): assert owner(G,p)==o,(n,owner(G,p),o)
+    return len(want)
+if __name__=='__main__':
+    F=geomio.load(); islands(F['G']); check(F['G']); geomio.save(F); print('written')
