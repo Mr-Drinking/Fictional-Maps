@@ -2,16 +2,18 @@
 import io,contextlib,math
 with contextlib.redirect_stdout(io.StringIO()):
     import build2 as B
-from shapely.geometry import Point,LineString
-# Both city markers and the entire transit line must lie on shared territory.
-zone=B.F['jingjin_zone']
-assert zone.is_valid and zone.contains(LineString(B.F['jingjin']))
-assert all(zone.intersection(g).area==0 for g in B.G.values()), '京津共管区与单一国家的领土重叠'
-for city,end in [('北京',0),('天津',-1)]:
+from shapely.geometry import Point
+# The joint ground follows the railway of the Boxer Protocol from Peking and has the whole shore from Taku to Shanhaikwan; its three towns stand on it, the two cities in the five colours.
+import jingjin
+print('京津共管区，海岸长',jingjin.check(B.F))
+for city,five in (('北京',B.JINGJIN_POWERS),('天津',B.JINGJIN_POWERS),('山海关',None)):
     marker=next(c for c in B.RES if c['sid']==city)
-    assert tuple(marker['m'][:2])==B.F['jingjin'][end] and marker['five']==B.JINGJIN_POWERS, city
+    assert tuple(marker['m'][:2])==jingjin.at(city) and marker.get('five')==five, city
 R=B.RES
 L={l['sid']:l for l in B.LAB}
+l=L['五国共管']; a=math.radians(l['th']); zone=B.F['jingjin_zone']
+words=[Point(l['x']+u*math.cos(a)-v*math.sin(a),l['y']+u*math.sin(a)+v*math.cos(a)) for u,v,r in B.path_pos(len(l['t']),l['sp'],l['k'],l['mode'],l['th'])]
+assert all(B.OWN(p.x,p.y) is None and not zone.contains(p) for p in words) and zone.distance(words[0])<2,'“五国共管”应题在共管区旁的海面上'
 # Every state seat has a star like the other dependencies; Vienna is the federal capital.
 groups=B.austria.province_groups(B.PV)
 assert sum(map(len,groups.values()))==B.CNT['AH']
@@ -32,10 +34,10 @@ print('islands checked',islands.check(B.G))
 for t,k,*_ in HANDSET: assert any(c['sid']==t and c['k']==k for c in R),t
 assert (B.POW['Goa_1'],B.POW['French_India_1'])==('PT','FR')
 # --- the rules of polities.py
-from polities import COUNTRY,SEAT,APART,STATE,TITLE,PREFIX,OWNED
+from polities import COUNTRY,SEAT,APART,JOINT,STATE,TITLE,PREFIX,OWNED
 ground=lambda l:[p[:2] for p in l['pts']] if l['pts'] else [(l['x'],l['y'])]
-gone=[t for t in [*COUNTRY,*SEAT,*APART] if t not in L]; assert not gone,('没有标出',gone)
-known={*COUNTRY,*SEAT,*APART,*B.austria.STATES,*(t for t,*_ in B.ISLES),'自治政府'}
+gone=[t for t in [*COUNTRY,*SEAT,*APART,*JOINT] if t not in L]; assert not gone,('没有标出',gone)
+known={*COUNTRY,*SEAT,*APART,*JOINT,*B.austria.STATES,*(t for t,*_ in B.ISLES),'自治政府'}
 loose=[t for t in L if t not in known]; assert not loose,('不是政权，也不是岛或飞地，不该上图',loose)
 used=[]
 for t,seat in SEAT.items():

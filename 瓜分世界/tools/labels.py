@@ -37,6 +37,7 @@ add('法属赤道非洲','FR',748.6,355.6,-5,.0031,3.75,-.002,'a')
 # ------------------------------------------------------------------ China in 1938, after the draft of 30 Dec: only dependencies are lettered (the author's rule: annexed land carries no 'X-owned Y')
 add('陕甘联省自治政府','RU',1113.8,203.3,2,.0025,2.85,0,'a','Bold')
 add('山西','JP',1134.2,195.0,0,.0034,4.5,0,'a','Bold'); add('自治政府 山西','JP',1134.2,198.5,0,.0023,2.5,0,'a','Bold')
+add('五国共管','JP',1166.2,184.4,0,.00182,1.93)          # on the sea beside the joint ground (jingjin.py), whose stripes are too narrow for letters of a readable size; Japan is only the nearest owner
 add('华北联省','JP',1139.7,207.7,0,.0027,3.1,0,'a','Bold'); add('自治政府 华北','JP',1139.7,211.1,0,.0025,2.9,0,'a','Bold')
 add('浙赣联省自治政府','JP',1156.2,232.3,-21.5,.0025,2.85,0,'a','Bold')
 add('福建','JP',1156.9,246.4,-39,.0027,4.2,0,'a','Bold')

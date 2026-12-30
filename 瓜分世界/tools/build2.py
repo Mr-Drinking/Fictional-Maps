@@ -77,14 +77,15 @@ for l in LAB:
     q=nearest_points(G[l['o']],Point(l['x'],l['y']))[0]; l['sp']=round(sp,2); l['k']=0; l['th']=0 if l['mode']=='a' and abs(l['th'])<9 else l['th']
     if abs(q.x-l['x'])>1.2*l['s']*1000: l['x']=round(l['x']+math.copysign(d,q.x-l['x']),2)
 LABG=[]
-# St Martin is half French, half Dutch: its name takes neither colour, the island itself is drawn in both
-INKED={'圣马丁':'#33302c'}
+# St Martin is half French, half Dutch: its name takes neither colour, the island itself is drawn in both. The joint ground of Peking and Tientsin belongs to five powers: its name is inked like the second lines of the other joint towns.
+# ink, colour of the rim, its width and opacity
+INKED={'圣马丁':('#33302c','#f4f2e2',89,.47),'五国共管':('#3a2224','#fdf3d8',215,.8)}
 order=sorted(LAB,key=lambda l:-l['s'])
 for l in order:
     pts_=[(a_,b_) for a_,b_,*c_ in l['pts']] if l['pts'] else [(l['x']+u*math.cos(math.radians(l['th']))-v*math.sin(math.radians(l['th'])),l['y']+u*math.sin(math.radians(l['th']))+v*math.cos(math.radians(l['th']))) for u,v,r in path_pos(len(l['t']),l['sp'],l['k'],l['mode'],l['th'])]
-    onland=sum(G[l['o']].distance(Point(p_))<.35 for p_ in pts_)/len(pts_); LC,HC=(INKED[l['sid']],'#f4f2e2') if l['sid'] in INKED else (LABC[l['o']],HALC[l['o']]) if onland>=.5 else (hx(mul(PAL[l['o']]['duo'],.62 if PAL[l['o']]['dark'] else .34)),'#f4f2e2')
-    if l['pts']: LABG.append(text(l['t'],[(a,b,(c[0] if c else 0)) for a,b,*c in l['pts']],l['s'],l['w'],LC,HC,now=note(l['sid'])))
-    else: LABG.append(text(l['t'],path_pos(len(l['t']),l['sp'],l['k'],l['mode'],l['th']),l['s'],l['w'],LC,HC,x=l['x'],y=l['y'],th=l['th'],now=note(l['sid'])))
+    onland=sum(G[l['o']].distance(Point(p_))<.35 for p_ in pts_)/len(pts_); LC,HC,HW,HO=INKED[l['sid']] if l['sid'] in INKED else (LABC[l['o']],HALC[l['o']],89,.47) if onland>=.5 else (hx(mul(PAL[l['o']]['duo'],.62 if PAL[l['o']]['dark'] else .34)),'#f4f2e2',89,.47)
+    if l['pts']: LABG.append(text(l['t'],[(a,b,(c[0] if c else 0)) for a,b,*c in l['pts']],l['s'],l['w'],LC,HC,hw=HW,ho=HO,now=note(l['sid'])))
+    else: LABG.append(text(l['t'],path_pos(len(l['t']),l['sp'],l['k'],l['mode'],l['th']),l['s'],l['w'],LC,HC,hw=HW,ho=HO,x=l['x'],y=l['y'],th=l['th'],now=note(l['sid'])))
 LABELS='<g id="territory-labels" inkscape:groupmode="layer" inkscape:label="国名与属地" >\n<title>国名与属地</title>\n'+'\n'.join(LABG)+'</g>\n'
 # ------------------------------------------------------------------ cities
 CREAM='#fdf1d3'; INK='#41261f'; PLUM='#4a1a26'
