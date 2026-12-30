@@ -162,4 +162,12 @@ def patch(o,p,r,frm):
     for k in frm: G[k]=MultiPolygon([r for q in polys(G[k].difference(z)) for r in(polys(despike(q)) if q.distance(z)<.01 else [q])])          # the grid leaves hairs along the rim
     G[o]=uu([G[o],z]); print('enclave',o,p,round(z.area,2)); return z
 ENC=dict(GIB=patch('GB',(677.35,198.05),.62,['ES']),MAC=patch('PT',(1140.15,259.35),.62,['FR','GB']))
-geomio.save(dict(F,G=G,dep=DEP+D5,riv=RIVS+R5)); print('written')
+# Beijing - Huangcun - Langfang - Yangcun - Tianjin. Width exaggerated for the world sheet.
+jingjin=[geo(lon,lat) for lon,lat in [(116.4,39.9),(116.34,39.75),(116.68,39.52),(117.05,39.37),(117.2,39.13)]]
+zone=LineString(jingjin).buffer(.83).simplify(.025)
+# Keep the exterior and other islands unchanged. The shared territory is a hole in JP.
+parts=geomio.polys(G['JP'])
+i=next(i for i,p in enumerate(parts) if p.contains(zone))
+p=parts[i]; parts[i]=Polygon(p.exterior,[*p.interiors,zone.exterior])
+G['JP']=MultiPolygon(parts)
+geomio.save(dict(F,G=G,dep=DEP+D5,riv=RIVS+R5,jingjin=jingjin,jingjin_zone=zone)); print('written')

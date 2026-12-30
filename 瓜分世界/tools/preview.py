@@ -17,5 +17,8 @@ def draw(F,x0,y0,x1,y1,k,out):
                 d.polygon([T(v) for v in r.exterior.coords],fill=c,outline=(90,90,90))
                 for h in r.interiors: d.polygon([T(v) for v in h.coords],fill=(225,238,240),outline=(90,90,90))
     for L,c,w in[(l,(60,20,20),2) for n,o,l in F['dep']]+[(l,(0,110,140),3) for n,o,l in F['riv']]: d.line([T(v) for v in L],fill=c,width=w)
+    if F['jingjin_zone'].intersects(B):
+        d.polygon([T(v) for v in F['jingjin_zone'].exterior.coords],fill=(255,238,197),outline=(60,20,20))
+        d.line([T(v) for v in F['jingjin']],fill=(60,20,20),width=max(1,round(.15*k)))
     im.save(out); print(out,im.size)
 if __name__=='__main__': a=sys.argv; draw(load(),*map(float,a[1:6]),a[6] if len(a)>6 else repo('out/preview.png'))

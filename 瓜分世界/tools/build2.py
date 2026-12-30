@@ -133,4 +133,4 @@ for c in CITY:
     if c['sub']:
         m=len(c['sub']); ss=c['s']*.76; g+=text(c['sub'],[((i-(m-1)/2)*c['sp']*.8,0,0) for i in range(m)],ss,'SemiBold','#3a2224','#fdf3d8',hw=215,ho=.75,op=1,x=c['x'],y=c['y']+c['s']*1000*.98)
     SEEN[c['t']]=SEEN.get(c['t'],0)+1; CG.append('<g id="city-%s" inkscape:label="%s">%s</g>'%(c['t']+('-%d'%SEEN[c['t']] if SEEN[c['t']]>1 else ''),c['t']+('（%s）'%c['sub'] if c['sub'] else ''),g))
-CITIES='<g id="cities" inkscape:groupmode="layer" inkscape:label="首都、附属国首都与一级行政中心">\n<title>首都、附属国首都与一级行政中心</title>\n<path id="city-leaders" d="%s" fill="none" stroke="#fdf0cf" stroke-width=".34" stroke-opacity=".8"/><path d="%s" fill="none" stroke="#4d3429" stroke-width=".115" stroke-opacity=".9"/>\n%s</g>\n'%(''.join(LD),''.join(LD),'\n'.join(CG))
+CITIES='<g id="cities" inkscape:groupmode="layer" inkscape:label="首都、附属国首都及属地治所、一级行政中心">\n<title>首都、附属国首都及属地治所、一级行政中心</title>\n<path id="city-leaders" d="%s" fill="none" stroke="#fdf0cf" stroke-width=".34" stroke-opacity=".8"/><path d="%s" fill="none" stroke="#4d3429" stroke-width=".115" stroke-opacity=".9"/>\n%s</g>\n'%(''.join(LD),''.join(LD),'\n'.join(CG))

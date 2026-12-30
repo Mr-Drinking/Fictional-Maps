@@ -7,6 +7,7 @@ from shapely.strtree import STRtree
 from shapely.ops import nearest_points
 from scipy.spatial import cKDTree
 from towns import *
+from austria import SEATS
 from oldnames import tr,plain,note
 from geoall import geo
 def run(G,F,LAB,CF,HYD,special,path_pos,extra=[],nodes=[],out=repo('work/place.json'),seed=5,verbose=True):
@@ -42,6 +43,9 @@ def run(G,F,LAB,CF,HYD,special,path_pos,extra=[],nodes=[],out=repo('work/place.j
     for t,lo,la,o_ in ENCLAVE: q,d,o=snap(t,geo(lo,la)); X.append(dict(t=t,k='E',lo=o_,m=(round(q[0]+ADJ.get(t,(0,0))[0],2),round(q[1]+ADJ.get(t,(0,0))[1],2),.94),s=.0021,w='Bold'))
     for c in special: X.append(dict(c,k='D'))
     for c in X:
+        if c['t'] in TEXT_AT: c['fix']=TEXT_AT[c['t']]
+        if c['t'] in SEATS and c['k']=='S':
+            c.update(m=(*c['m'][:2],.77),s=.00215,w='Bold')
         c['sid']=c['t']; c['t']=tr(c['t']); c['now']=note(c['sid'])
         if c.get('sub'): c['sub']=tr(c['sub'])
     for c in X: c['own']=own(c['m'][:2])[1] if c['k']!='D' else None

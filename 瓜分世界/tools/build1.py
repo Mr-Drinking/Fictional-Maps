@@ -3,7 +3,8 @@ from lib import *
 from geo import *
 from fontTools.pens.basePen import BasePen
 import collections,html,shapely
-import geomio,oldmap,provinces
+import geomio,oldmap,provinces,austria
+from oldnames import tr
 F=geomio.load(); G=F['G']; CP=oldmap.load(); PV=provinces.shapes()
 def desliver(G):
     '''hair-thin leftovers wholly inside a neighbour go to that neighbour'''
@@ -109,6 +110,15 @@ GLOW={o:re.search(r'<g id="country-%s".*?stroke="(#[0-9a-fA-F]+)"'%o,S,re.S).gro
 LABC={o:hx(p['label']) for o,p in PAL.items()}; HALC={o:hx(p['halo']) for o,p in PAL.items()}
 FILLC={o:re.search(r'<linearGradient id="tint-%s".*?stop-color="[^"]*".*?stop-color="(#[0-9A-Fa-f]+)"'%o,S,re.S).group(1) for o in KEYC}
 # ------------------------------------------------------------------ dependency, river and canal layers
+# One country, six named views of the polygons bounded by the stored state lines.
+AH_AREAS=austria.areas(F,PV)
+state_paths=[]
+for name,(title,seat,tint) in austria.STATES.items():
+    d=''.join(ringpath(list(r.coords)[:-1]) for p in polys(AH_AREAS[name]) for r in [p.exterior,*p.interiors])
+    state_paths.append('<path id="state-%s" inkscape:label="%s" data-seat="%s" fill="%s" d="%s"><title>%s · %s</title></path>'%
+                       (tr(name),tr(title),tr(seat),tint,d,tr(title),tr(seat)))
+FED=('<g id="austrian-states" inkscape:groupmode="layer" inkscape:label="大奥地利合众国六邦" clip-path="url(#clip-AH)" '
+     'fill-rule="evenodd" fill-opacity=".21"><title>大奧地利合衆國六邦</title>'+''.join(state_paths)+'</g>')
 DEFS=[]; DEPG=[]
 by=collections.defaultdict(list)
 for n,o,L in F['dep']: by[o].append((n,L))
@@ -116,7 +126,7 @@ NAMEZ=dict(GB='英国',JP='日本',FR='法国',RU='俄国',AH='奥地利',ES='�
 for o,LL in by.items():
     d=''.join(linepath(L) for n,L in LL); DEFS.append('<path id="dependency-%s" d="%s"/>'%(o,d))
     u='<use xlink:href="#dependency-%s"'%o
-    DEPG.append('<g id="dependencies-%s" inkscape:label="%s属地界" clip-path="url(#clip-%s)"><g stroke="%s">%s stroke-width="3.6" stroke-opacity=".07"/>%s stroke-width="2.5" stroke-opacity=".09"/>%s stroke-width="1.7" stroke-opacity=".12"/>%s stroke-width="1.15" stroke-opacity=".15"/></g>%s stroke="#ffe9c4" stroke-width=".66" stroke-opacity=".86"/>%s stroke="%s" stroke-width=".235" stroke-opacity=".93"/></g>'%(o,NAMEZ[o],o,GLOW[o],u,u,u,u,u,u,KEYC[o]))
+    DEPG.append('<g id="dependencies-%s" inkscape:label="%s" clip-path="url(#clip-%s)"><g stroke="%s">%s stroke-width="3.6" stroke-opacity=".07"/>%s stroke-width="2.5" stroke-opacity=".09"/>%s stroke-width="1.7" stroke-opacity=".12"/>%s stroke-width="1.15" stroke-opacity=".15"/></g>%s stroke="#ffe9c4" stroke-width=".66" stroke-opacity=".86"/>%s stroke="%s" stroke-width=".235" stroke-opacity=".93"/></g>'%(o,('大奥地利邦界' if o=='AH' else NAMEZ[o]+'属地界'),o,GLOW[o],u,u,u,u,u,u,KEYC[o]))
 RIVG=[]
 land=shapely.union_all([g.buffer(.01) for g in G.values()]) if 'shapely' in globals() else None
 rd=[]
@@ -128,10 +138,21 @@ for o,d in rin.items(): DEFS.append('<path id="river-lines-%s" d="%s"/>'%(o,''.j
 RGL=''.join('<g clip-path="url(#clip-%s)" stroke="%s">'%(o,GLOW[o])+''.join('<use xlink:href="#river-lines-%s" stroke-width="%s" stroke-opacity="%s"/>'%(o,w,a) for w,a in(('3.6','.07'),('2.5','.09'),('1.7','.12')))+'</g>' for o in rin)
 from oldnames import RNAME
 RIV='<g id="river-borders" inkscape:groupmode="layer" inkscape:label="河界" fill="none"><title>河界</title><desc>%s</desc>%s<use xlink:href="#river-lines" stroke="#ffe9c4" stroke-width=".8" stroke-opacity=".88"/><use xlink:href="#river-lines" stroke="#1f6d72" stroke-width=".345" stroke-opacity=".96"/></g>'%('、'.join(dict.fromkeys(RNAME.get(n,n) for n,o,d in rd)),RGL)
-DEP='<g id="dependencies" inkscape:groupmode="layer" inkscape:label="属地界" fill="none"><title>属地界</title>'+''.join(DEPG)+'</g>'
+DEP='<g id="dependencies" inkscape:groupmode="layer" inkscape:label="邦界、属地界" fill="none"><title>邦界、属地界</title>'+''.join(DEPG)+'</g>'
 # Panama Canal Zone: US-blue / Spanish-orange stripes, canal in the middle
 z=F['zone']; zp=ringpath(list(z.exterior.coords)[:-1],r=.05); cn=linepath(F['canal'],r=.1)
 DEFS.append('<pattern id="condominium-US-ES" width=".34" height=".34" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width=".34" height=".34" fill="%s"/><rect width=".12" height=".34" fill="%s"/></pattern>'%(FILLC['US'],'#f3bf7c'))
 suez=[(32.31,31.27),(32.31,31.05),(32.32,30.82),(32.34,30.70),(32.31,30.56),(32.29,30.43),(32.38,30.33),(32.50,30.24),(32.56,30.12),(32.57,29.93)]; sx=[tuple(float(v) for v in ll2xy(a,b,'SAsia_Arabia')) for a,b in suez]; sz=linepath(sx,r=.2)
 CAN='<g id="canals"  inkscape:groupmode="layer" inkscape:label="运河与运河区" fill="none"><title>运河与运河区</title><g id="panama-canal-zone" inkscape:label="巴拿马运河区（美西共管）"><title>巴拿马运河区 · 美西共管</title><path d="%s" fill="url(#condominium-US-ES)" stroke="#fff0cf" stroke-width=".26" stroke-opacity=".85"/><path d="%s" stroke="#2b2f55" stroke-width=".105"/><path d="%s" stroke="#e9f3ee" stroke-width=".17" stroke-opacity=".95"/><path d="%s" stroke="#1f6d72" stroke-width=".085"/></g><g id="suez-canal" inkscape:label="苏伊士运河"><title>苏伊士运河</title><path d="%s" stroke="#ffe9c4" stroke-width=".52" stroke-opacity=".8"/><path d="%s" stroke="#1f6d72" stroke-width=".2"/></g></g>'%(zp,zp,cn,cn,sz,sz)
 SUEZ_CITY=sx[-1]
+# Jingjin has the same five colours on the common territory and on both city markers.
+JINGJIN_POWERS=('RU','JP','DE','GB','FR')
+stripes=''.join('<rect x="%s" width=".42" height="2" fill="%s"/>'%(n2(i*.4),hx(PAL[o]['duo'])) for i,o in enumerate(JINGJIN_POWERS))
+DEFS.append('<pattern id="jingjin-stripes" patternUnits="userSpaceOnUse" width="2" height="2" patternTransform="rotate(36)">%s</pattern>'%stripes)
+jj_border=ringpath(list(F['jingjin_zone'].exterior.coords)[:-1])
+jj_line=linepath(F['jingjin'],r=.25)
+JINGJIN=('<g id="jingjin-corridor" inkscape:groupmode="layer" inkscape:label="京津通行线（五国共管）" fill="none" stroke-linejoin="round">'
+         '<title>京津通行線 · 五國共管</title><desc>北京、天津及沿線由英、法、德、俄、日五國共管。通行線寬度為示意。</desc>'
+         '<path id="jingjin-zone" d="%s" fill="url(#jingjin-stripes)" stroke="#ffedca" stroke-width=".19"/>'
+         '<g stroke="#fff2cf" stroke-width=".35"><path id="jingjin-line" d="%s"/></g>'
+         '<use xlink:href="#jingjin-line" stroke="#392323" stroke-width=".13"/></g>')%(jj_border,jj_line)

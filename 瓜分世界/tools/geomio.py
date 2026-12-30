@@ -4,6 +4,7 @@ One ring or line per row, "x,y x,y ..." in map units, so that a changed border s
   dep    lines round dependencies: (names of both sides, owner, points)
   riv    borders that follow a river: (name, owner or None, points)
   zone, canal   Panama Canal Zone and the canal
+  jingjin_zone, jingjin   jointly administered territory and transit line
   EA     named points used by townmarks.py"""
 import json
 from shapely.geometry import Polygon,MultiPolygon
@@ -26,6 +27,8 @@ def save(F,f=FILE):
     for name,key in(('dependency_lines','dep'),('river_lines','riv')):
         o.append('"%s": ['%name); o.append(',\n'.join(' [%s, %s, %s]'%(J(n),J(w),J(pack(L))) for n,w,L in F[key])); o.append('],')
     o.append('"canal_zone": %s,'%J(pack(list(F['zone'].exterior.coords)[:-1]))); o.append('"canal": %s,'%J(pack(F['canal'])))
+    o.append('"jingjin_zone": %s,'%J(pack(list(F['jingjin_zone'].exterior.coords)[:-1])))
+    o.append('"jingjin": %s,'%J(pack(F['jingjin'])))
     E={k:v for k,v in F['EA'].items() if isinstance(v,(tuple,list)) and len(v)==2 and all(isinstance(q,(int,float)) for q in v)}
     o.append('"points": {'+', '.join('%s: %s'%(J(k),J(pack([v]))) for k,v in E.items())+'}'); o.append('}')
     with open(f,'w',encoding='utf-8',newline='\n') as h: h.write('\n'.join(o)+'\n')
@@ -35,4 +38,5 @@ def load(f=FILE):
     for k,P in D['owners'].items():
         P=[Polygon(unpack(r[0]),[unpack(q) for q in r[1:]]) for r in P]; G[k]=P[0] if len(P)==1 else MultiPolygon(P)
     return dict(G=G,dep=[(n,o,unpack(L)) for n,o,L in D['dependency_lines']],riv=[(n,o,unpack(L)) for n,o,L in D['river_lines']],
+                jingjin_zone=Polygon(unpack(D['jingjin_zone'])),jingjin=unpack(D['jingjin']),
                 zone=Polygon(unpack(D['canal_zone'])),canal=unpack(D['canal']),EA={k:unpack(v)[0] for k,v in D['points'].items()})

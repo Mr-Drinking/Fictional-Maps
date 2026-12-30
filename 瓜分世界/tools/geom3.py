@@ -1,6 +1,7 @@
 """geometry, stage 3: cleaning; which provinces make up each dependency; dependency lines"""
 from geom2 import *          # runs all re-cuts, leaves G, EA, helpers
-import itertools
+import itertools,collections
+import austria
 # ------------------------------------------------------------------ cleaning
 def clean(g,o):
     out=[]
@@ -34,8 +35,7 @@ GR={'GB':{
 '拉普拉塔':'Chaco_Boreal Los_Andes Formosa Paraguay Chaco_Austral Tucumán Región_Mesopotámica San_Juan_y_La_Rioja San_Luis_y_La_Pampa Santa_Fe Mendoza Buenos_Aires Río_Negro Chubut Santa_Cruz_AR','智利':'Arica_y_Tarapacá Antofagasta Atacama Santiago Araucanía Aysén Magallanes Tierra_del_Fuego'},
 'IT':{'利比亚':'Tripoli Derna Benghasi Cyrenaica Tripolitania El_Agheila Libyan_Desert Sirte','突尼斯':'Tunisia Gabès','东非':'Tigray Begemder Afar Wello Gojjam Welega Hararghe Shewa Illubabor_Kaffa Bale Sidamo','厄立特里亚':'Eritrea','索马里':'Somaliland Jubaland'},
 'RU':{'希瓦':'Khiva Tashauz','布哈拉':'Bukhara Stalinabad','俄':'*'},
-'JP':{'满洲':'Dalian Jehol Kirin Liaobei Liaoning Sungkiang','朝鲜':'Chungcheong-Jeolla Gangwon Gyeonggi Gyeongsang Hamgyong Pyongan-Hwanghae'},
-'AH':{'匈牙利':'Eastern_Slovakia Western_Slovakia Southern_Slovakia Podkarpatská_Rus Northern_Hungary Tiszántúl North_Transdanubia South_Transdanubia Bács_Kiskun North_Transylvania Transylvania Crisana Banat West_Banat Backa Croatia Burgenland','奥地利':'*'}}
+'JP':{'满洲':'Dalian Jehol Kirin Liaobei Liaoning Sungkiang','朝鲜':'Chungcheong-Jeolla Gangwon Gyeonggi Gyeongsang Hamgyong Pyongan-Hwanghae'}}
 shr=provinces.share(); own={k:(max(v,key=v.get) if v else None) for k,v in shr.items()}
 MB={}
 for o,gs in GR.items():
@@ -49,10 +49,9 @@ for o,gs in GR.items():
         MB[o][n]=L; used|=set(L)
     for n,t in gs.items():
         if t=='*': MB[o][n]=[k for k,w in own.items() if w==o and k not in used]
-# Croatian littoral (Fiume - Velebit) belongs to Croatia-Slavonia in 1914
-lit=[k for k in names('Dalmatia') if xy2ll(PV[k].representative_point().x,PV[k].representative_point().y,'Europe')[1]>44.35 and PV[k].area>.8]
-print('Croatian littoral provinces',lit); MB['AH']['匈牙利']+=lit; MB['AH']['奥地利']=[k for k in MB['AH']['奥地利'] if k not in lit]
-pk=[k for k in MB['AH']['奥地利'] if PV[k].distance(Point(761.3,149.3))<.05]; print('Prekmurje',pk,[round(PV[k].area,2) for k in pk]); MB['AH']['匈牙利']+=pk; MB['AH']['奥地利']=[k for k in MB['AH']['奥地利'] if k not in pk]
+MB['AH']=austria.province_groups(PV)
+# No gaps or double counting among the six states.
+assert collections.Counter(k for state in MB['AH'].values() for k in state)==collections.Counter(k for k,o in own.items() if o=='AH')
 def dep_lines(o,a,b,tol=.13):
     A=uu([PV[k].buffer(.012) for k in MB[o][a]]); Bz=uu([PV[k].buffer(.012) for k in MB[o][b]])
     x=A.boundary.intersection(Bz.buffer(.05)); m=linemerge(uu([x])) if x.geom_type!='LineString' else x
