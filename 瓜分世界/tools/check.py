@@ -32,7 +32,7 @@ print('islands checked',islands.check(B.G))
 for t,k,*_ in HANDSET: assert any(c['sid']==t and c['k']==k for c in R),t
 assert (B.POW['Goa_1'],B.POW['French_India_1'])==('PT','FR')
 # --- the rules of polities.py
-from polities import COUNTRY,SEAT,APART,PREFIX,OWNED
+from polities import COUNTRY,SEAT,APART,STATE,TITLE,PREFIX,OWNED
 ground=lambda l:[p[:2] for p in l['pts']] if l['pts'] else [(l['x'],l['y'])]
 gone=[t for t in [*COUNTRY,*SEAT,*APART] if t not in L]; assert not gone,('没有标出',gone)
 known={*COUNTRY,*SEAT,*APART,*B.austria.STATES,*(t for t,*_ in B.ISLES),'自治政府'}
@@ -43,7 +43,7 @@ for t,seat in SEAT.items():
     print(t,'→',c[0]['t'],round(min(math.dist(c[0]['m'][:2],p) for p in ground(L[t])),1),end='; ')
 assert len(set(used))==len(used),'两个政权共用一个首府'
 spare=[c['sid'] for c in R if c['k']=='P' and id(c) not in used and c['sid'] not in [s for _,s in B.austria.STATES.values()]]; assert not spare,('有星而无政权',spare)
-owned={t for t in L if t[1:2]=='属' and t[0] in OWNED}; why=[t for v in PREFIX.values() for t in v]
-assert len(why)==len(set(why)) and owned==set(why),('“X 属”与理由对不上',owned^set(why))
+assert set(STATE)<=set(SEAT) and all(t.endswith(tuple(TITLE)) for t in STATE),('有君主或政府的附属国要写国号',[t for t in STATE if t not in SEAT or not t.endswith(tuple(TITLE))])
+owned={t for t in L if t[1:2]=='属' and t[0] in OWNED}; assert len(PREFIX)==len(set(PREFIX)) and owned==set(PREFIX),('“某属”与名单对不上',owned^set(PREFIX))
 print(); print('stars',sum(c['k'] in('P','E') for c in R),'dots',sum(c['k']=='S' for c in R),'towns',sum(c['k']=='T' for c in R),'capitals',sum(c['k']=='C' for c in R),'joint',sum(c['k']=='D' for c in R),'outposts',sum(c['k']=='N' for c in R))
 print('leaders',[c['t'] for c in R if c['leader']])
