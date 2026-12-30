@@ -82,10 +82,19 @@ def check(G):
     """nothing left out, everything with its owner"""
     want=dict(WEST); want.update({n:(outline(c,at,k).representative_point().coords[0],o) for n,(c,at,k,o) in NEW.items()}); want.update({'圣马丁（法）':(MARTIN[0],'FR'),'圣马丁（荷）':(MARTIN[1],'NL')})
     want.update({'龙目':((1151.1,383.0),'NL'),'松巴哇':((1155.4,383.5),'NL'),'松巴':((1165.1,387.2),'NL'),'萨武':((1172.6,390.5),'NL'),'韦塔':((1189.8,379.5),'NL'),'坎格安':((1147.2,376.0),'NL'),
-                 '弗洛勒斯':((1168.0,382.6),'PT'),'阿洛':((1183.7,381.5),'PT'),'西帝汶':((1180.0,388.6),'PT'),'东帝汶':((1187.5,383.8),'PT'),'洪都拉斯':((352.1,224.9),'GB'),'米斯基托王国':((371.0,239.5),'GB'),'葡属几内亚':((638.0,300.0),'PT'),'米斯基托以西':((367.5,237.5),'ES'),'马那瓜':((362.5,244.6),'ES'),'佩滕':((346.7,226.1),'ES'),'尤卡坦':((353.3,215.7),'ES'),'圣多明各':((423.0,217.5),'US'),'圣多曼格':((415.5,217.0),'FR')})
+                 '弗洛勒斯':((1168.0,382.6),'PT'),'阿洛':((1183.7,381.5),'PT'),'西帝汶':((1180.0,388.6),'PT'),'东帝汶':((1187.5,383.8),'PT'),'洪都拉斯':((352.1,224.9),'GB'),'米斯基托王国':((371.0,239.5),'GB'),'葡属几内亚':((638.0,300.0),'PT'),'米斯基托以西':((367.5,237.5),'ES'),'马那瓜':((362.5,244.6),'ES'),'佩滕':((346.7,226.1),'ES'),'尤卡坦':((353.3,215.7),'ES'),'阿克里':((433.0,330.0),'ES'),'圣多明各':((423.0,217.5),'US'),'圣多曼格':((415.5,217.0),'FR')})
     want.update({k+str(i):(q.representative_point().coords[0],o) for k,o in OCEAN.items() for i,q in enumerate(polys(ocean(k)))})
     for n,(p,o) in want.items(): assert owner(G,p)==o,(n,owner(G,p),o)
     return len(want)
+# Brazil ends in the south-west where Spain and Portugal drew the line in 1777 (San Ildefonso): up the Madeira to a point halfway to the Amazon, thence west to the Javari. Acre became Brazilian only in 1903
+MADEIRA=[(442.9,332.65),(444.7,332.1),(446.4,330.5),(448.5,328.8),(450.1,327.7),(451.1,326.4),(452.6,325.6),(452.5,324.1)]; JAVARI=(409.62,323.2)
+def acre(F):
+    G=F['G']; at=(433,330)
+    if owner(G,at)=='ES': return
+    z=Polygon([(442.4,333.3),*MADEIRA,JAVARI,(404,323.2),(404,345),(442.0,345)]); P=polys(G['PT']); i=next(i for i,p in enumerate(P) if p.contains(Point(at))); cut=P[i].intersection(z,grid_size=.001)
+    rest=polys(P[i].difference(z,grid_size=.001)); P[i]=max(rest,key=lambda q:q.area); assert all(q.area<.4 for q in rest if q is not P[i]),[q.area for q in rest]; G['PT']=MultiPolygon(P)
+    Q=polys(G['ES']); j=max(range(len(Q)),key=lambda k:Q[k].area); new=unary_union([Q[j],cut.buffer(.006).difference(P[i])]); new=max(polys(new),key=lambda q:q.area)
+    Q[j]=Polygon(new.exterior,[h for h in new.interiors if Polygon(h).area>.2]); G['ES']=MultiPolygon(Q); print('Acre to Spain',round(cut.area))
 # Spanish South America, divided as Spain itself last had it (about 1810), not along the borders of later republics. Lines in map units, ends on the coast or on the border of Brazil.
 # New Granada and Venezuela: a captaincy general of its own since 1777, with Maracaibo and Guayana.
 # New Granada and Peru: the decree of 1802 put Maynas and Quijos under Lima, along the Napo, Putumayo and Yapura as far up as they can be navigated; Jaen, Macas and Papallacta stayed with Quito.
@@ -94,7 +103,7 @@ def check(G):
 SPAIN={'委内瑞拉|新格拉纳达':[(419.7,246.6),(417.9,246.5),(416.3,247.5),(414.4,250.2),(413.7,251.8),(413.1,252.4),(412.7,255.8),(411.7,257.1),(413.7,257.9),(414.4,259.8),(415.3,260.9),(414.8,264.1),(416.2,265.6),(417.5,266.3),(420.3,266.3),(422.3,265.7),(424.7,266.9),(427.1,270.1),(428.3,269.6),(430.7,269.9),(434.2,269.4),(434.6,270.1),(433.8,271.5),(433.8,272.3),(432.8,273.7),(433.3,278.2),(435.0,280.7),(432.7,283.0),(434.1,283.4),(435.4,284.9),(436.5,287.6),(436.92,289.79)],
        '新格拉纳达|秘鲁':[(383.61,308.4),(383.9,309.4),(383.1,310.8),(383.7,311.9),(385.6,311.4),(386.8,311.2),(387.3,312.3),(388.3,313.0),(388.4,314.4),(387.5,315.2),(388.1,316.7),(389.9,317.4),(390.9,317.3),(392.3,315.4),(392.2,314.0),(393.2,312.8),(395.1,312.0),
                        (395.7,310.4),(395.1,308.4),(395.6,306.2),(395.0,303.6),(395.4,301.2),(394.6,299.0),(394.9,297.2),(394.1,295.6),(394.6,294.0),(396.1,293.2),(397.4,291.9),(399.2,291.7),(400.8,290.9),(402.9,291.7),(404.6,291.6),(406.8,293.1),(409.0,293.4),(410.9,294.9),(413.4,295.1),(416.1,296.0),(418.2,297.5),(420.6,297.6),(422.6,299.1),(424.9,299.0),(427.03,299.72)],
-       '秘鲁|拉普拉塔':[(425.65,337.77),(426.4,337.9),(428.4,341.1),(429.9,344.1),(429.1,346.4),(428.3,348.7),(428.8,350.1),(427.9,352.1),(427.0,353.8),(427.8,355.1),(427.6,357.6),(428.6,359.2),(428.5,360.8),(426.3,362.3),(426.4,364.3),(428.4,366.9),(429.1,371.0),(430.0,371.1),(430.5,372.3),(430.0,373.8),(430.9,374.5),(429.8,376.1),(430.7,377.3),(430.6,378.2),(431.8,380.3),(430.2,381.9),(428.4,381.7),(427.0,380.9),(424.4,380.9)],
+       '秘鲁|拉普拉塔':[(428.0,323.59),(427.4,326.8),(427.9,329.6),(426.6,332.6),(426.9,335.4),(425.65,337.77),(426.4,337.9),(428.4,341.1),(429.9,344.1),(429.1,346.4),(428.3,348.7),(428.8,350.1),(427.9,352.1),(427.0,353.8),(427.8,355.1),(427.6,357.6),(428.6,359.2),(428.5,360.8),(426.3,362.3),(426.4,364.3),(428.4,366.9),(429.1,371.0),(430.0,371.1),(430.5,372.3),(430.0,373.8),(430.9,374.5),(429.8,376.1),(430.7,377.3),(430.6,378.2),(431.8,380.3),(430.2,381.9),(428.4,381.7),(427.0,380.9),(424.4,380.9)],
        '拉普拉塔|智利':[(423.27,397.78),(425.3,398.8),(427.0,399.2),(429.3,398.5)]}; AND=(430.54,398.7)
 def spain(F):
     L=next(L for n,o,L in F['dep'] if n=='拉普拉塔|智利'); j=min(range(len(L)),key=lambda i:math.dist(L[i],AND)); assert math.dist(L[j],AND)<.1
@@ -104,4 +113,4 @@ def spain(F):
         l=LineString(c); assert l.is_simple and all(land.exterior.distance(Point(c[i]))<.1 for i in(0,-1)),n
         F['dep'][k:k]=[(n,'ES',[tuple(p) for p in q.coords]) for q in getattr(l.intersection(land.buffer(.05)),'geoms',[l]) if q.length>.6]          # a line stops at the shores of Titicaca
 if __name__=='__main__':
-    F=geomio.load(); islands(F['G']); [colony(F,p) for p in COLONY]; spain(F); check(F['G']); geomio.save(F); print('written')
+    F=geomio.load(); islands(F['G']); [colony(F,p) for p in COLONY]; acre(F); spain(F); check(F['G']); geomio.save(F); print('written')
