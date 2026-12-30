@@ -4,7 +4,8 @@
 2  A dependency has exactly one seat, marked with a star, and a star stands for nothing else. Whether an island is a colony of its own or merely part of one
    follows its administration in 1938, whoever owns it on this map; so does the seat. Islands that are part of a colony or of a homeland carry their name, and a dot at most.
 3  A state with a ruler or a government of its own is lettered with its full name (kingdom, sultanate, khanate, dominion, autonomous government ...), a colony under direct rule
-   with the bare name of the country. 'X-owned' comes before a colony's name only if that name is used by several powers on this map or is that of a whole region;
+   with the bare name of the country. 'X-owned' comes before a colony's name only if that name is used by several powers on this map or is that of a whole region,
+   or if the country itself is divided between powers (Kwangtung and Kwangsi, British to the north and French to the south);
    whether the owner is the historical one does not matter. A group of islands takes it once, at the name of the group."""
 def _t(s): return dict(e.strip().split('=') for e in s.replace('\n',' ').split(' ') if e.strip())
 COUNTRY='联合王国 法兰西 德意志帝国 俄罗斯帝国 奥斯曼帝国 意大利 西班牙 葡萄牙 尼德兰 比利时 瑞士联邦 斯堪的纳维亚联邦 美利坚合众国 大日本帝国'.split()
@@ -13,7 +14,7 @@ SEAT=_t('''
 加拿大自治领=渥太华 纽芬兰=圣约翰斯 百慕大=汉密尔顿 巴哈马=拿骚 牙买加=金斯敦 特立尼达=西班牙港 英属圭亚那=乔治敦 洪都拉斯=伯利兹 米斯基托王国=布卢菲尔兹 英属背风群岛=圣约翰 英属向风群岛=圣乔治 巴巴多斯=布里奇敦 福克兰群岛=斯坦利 圣赫勒拿=詹姆斯敦
 马恩岛=道格拉斯 马耳他=瓦莱塔 冈比亚=巴瑟斯特 塞拉利昂=弗里敦 黄金海岸=阿克拉 尼日利亚=拉各斯 埃及王国=开罗 英埃苏丹=喀土穆 英属索马里兰=柏培拉 乌干达=恩德培 英属东非=内罗毕 罗德西亚=索尔兹伯里 尼亚萨兰=松巴 贝专纳=马弗京 南非联邦=比勒陀利亚 塞舌尔=维多利亚 毛里求斯=路易港
 内志苏丹国=利雅得 科威特酋长国=科威特城 亚丁保护国=亚丁 阿曼苏丹国=马斯喀特 特鲁西尔诸邦=沙迦 英属波斯=伊斯法罕 阿富汗王国=喀布尔 甘丹颇章=拉萨 英属印度=德里 尼泊尔王国=加德满都 锡金王国=甘托克 不丹王国=普那卡 英属印度支那=仰光 锡兰=科伦坡 马尔代夫苏丹国=马累 马来亚=新加坡 文莱保护国=文莱城
-广东=香港 广西=梧州 贵州=贵阳 四川自治政府=成都 湖南自治政府=长沙 长江联省=南京
+英属广东=香港 英属广西=梧州 贵州自治政府=贵阳 四川自治政府=成都 湖南自治政府=长沙 长江联省=南京
 英属新几内亚=拉包尔 巴布亚=莫尔兹比港 所罗门群岛=图拉吉 新赫布里底=维拉港 斐济=苏瓦 吉尔伯特及埃利斯群岛=大洋岛 萨摩亚=阿皮亚 皮特凯恩岛=亚当斯敦 澳大利亚自治领=堪培拉 新西兰自治领=惠灵顿
 圣皮埃尔和密克隆=圣皮埃尔 圣多曼格=太子港 圣多明各=圣多明各 瓜德罗普=巴斯特尔 马提尼克=法兰西堡 法属圭亚那=卡宴 法属摩洛哥=拉巴特 阿尔及利亚=阿尔及尔 法属西非=达喀尔 法属赤道非洲=布拉柴维尔 法属索马里=吉布提 马达加斯加=塔那那利佛 留尼汪=圣但尼 法属印度=本地治里 法属印度支那联邦=河内 新喀里多尼亚=努美阿 塔希提=帕皮提
 墨西哥自治邦=墨西哥城 西属中美洲=危地马拉城 新格拉纳达=波哥大 委内瑞拉=加拉加斯 秘鲁=利马 智利=圣地亚哥 拉普拉塔=布宜诺斯艾利斯 西属摩洛哥=得土安 西属撒哈拉=朱比角 西属几内亚=圣伊莎贝尔
@@ -28,9 +29,9 @@ SEAT=_t('''
 APART='阿拉斯加 夏威夷 冰岛 爱尔兰 朝鲜 海南 巴林 卡塔尔 科摩罗 索科特拉'.split()
 # states with a ruler or a government of their own: the full name, which ends in one of TITLE
 TITLE='王国 帝国 苏丹国 汗国 埃米尔国 酋长国 公国 保护国 自治领 联邦 自治邦 自治政府 诸邦 颇章'.split()
-STATE='''加拿大自治领 澳大利亚自治领 新西兰自治领 南非联邦 米斯基托王国 埃及王国 内志苏丹国 科威特酋长国 亚丁保护国 阿曼苏丹国 特鲁西尔诸邦 阿富汗王国 甘丹颇章 尼泊尔王国 锡金王国 不丹王国 马尔代夫苏丹国 文莱保护国 四川自治政府 湖南自治政府
+STATE='''加拿大自治领 澳大利亚自治领 新西兰自治领 南非联邦 米斯基托王国 埃及王国 内志苏丹国 科威特酋长国 亚丁保护国 阿曼苏丹国 特鲁西尔诸邦 阿富汗王国 甘丹颇章 尼泊尔王国 锡金王国 不丹王国 马尔代夫苏丹国 文莱保护国 四川自治政府 湖南自治政府 贵州自治政府
  墨西哥自治邦 法属印度支那联邦 大满洲帝国 浙赣联省自治政府 山东自治政府 巴西王国 桑给巴尔苏丹国 突尼斯保护国 希瓦汗国 布哈拉埃米尔国 陕甘联省自治政府 希腊公国 塞尔维亚公国 瓦拉几亚公国 摩尔达维亚公国'''.split()
-# colonies whose name is used by several powers on this map, or is that of a whole region
+# colonies whose name is used by several powers on this map, or is that of a whole region, or whose country is divided between powers
 PREFIX='''英属圭亚那 法属圭亚那 斯属西印度 英属背风群岛 英属向风群岛 英属维尔京 西属中美洲 法属摩洛哥 西属摩洛哥 西属撒哈拉 法属西非 法属赤道非洲 英属东非 德属东非 意属东非 德属西南非 比属刚果 西属几内亚 葡属几内亚
- 英属索马里兰 法属索马里 意属索马里 英属波斯 英属印度 法属印度 葡属印度 英属印度支那 法属印度支那联邦 荷属东印度 日属南洋群岛 英属新几内亚'''.split()
+ 英属索马里兰 法属索马里 意属索马里 英属波斯 英属印度 法属印度 葡属印度 英属印度支那 法属印度支那联邦 荷属东印度 日属南洋群岛 英属新几内亚 英属广东 英属广西'''.split()
 OWNED='英法德俄日美西葡荷比意斯奥土瑞'
