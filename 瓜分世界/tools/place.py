@@ -137,6 +137,7 @@ def run(G,F,LAB,CF,HYD,special,path_pos,extra=[],nodes=[],out=repo('work/place.j
         co,g,p,ring,a=CA[i][cur[i]]; ov=[(X[i2]['t'],round(w,1)) for i2,j2,w in NB[idx[(i,cur[i])]] if cur[i2]==j2]
         if co>2.6 or ov: bad.append((round(co,1),c['t'],c['k'],ov))
         d=dict(c); d.update(x=p[0],y=p[1],leader=ring>0); res.append(d)
+        if c['sid'] in TEXT_MOVE: d.update(x=TEXT_MOVE[c['sid']][0],y=TEXT_MOVE[c['sid']][1],leader=False)
     for t,k,o_,m,p,*v in HANDSET:
         d,o=own(m[:2]); assert o==o_ and d<.9 or k=='D' and G[v[1][0]].distance(Point(m[:2]))<.9>G[v[1][1]].distance(Point(m[:2])),(t,o,d)
         res.append(dict(t=tr(t),sid=t,k=k,lo=o_,m=m,s=.0019,w='Bold' if k!='N' else 'SemiBold',now=note(t),own=o_,x=p[0],y=p[1],leader=True,**(dict(sub=v[0] and tr(v[0]),duo=v[1]) if v else {})))
