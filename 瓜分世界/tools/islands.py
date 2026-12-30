@@ -1,4 +1,4 @@
-"""geometry, last stage: small islands of the West Indies, the Lesser Sundas and the oceans, British Honduras and the Miskito Kingdom, and the divisions of Spanish South America. Works on data/geometry.json itself and may be run again and again
+"""geometry, last stage: small islands of the West Indies, the Lesser Sundas and the oceans, British Honduras and the Miskito Kingdom, the divisions of Spanish South America, and the African frontiers that only the Great War moved. Works on data/geometry.json itself and may be run again and again
 (run.py islands); whoever holds an island before, it ends up with the owner named here."""
 import math
 from shapely.geometry import Point,Polygon,MultiPolygon,LineString,box
@@ -82,7 +82,8 @@ def check(G):
     """nothing left out, everything with its owner"""
     want=dict(WEST); want.update({n:(outline(c,at,k).representative_point().coords[0],o) for n,(c,at,k,o) in NEW.items()}); want.update({'圣马丁（法）':(MARTIN[0],'FR'),'圣马丁（荷）':(MARTIN[1],'NL')})
     want.update({'龙目':((1151.1,383.0),'NL'),'松巴哇':((1155.4,383.5),'NL'),'松巴':((1165.1,387.2),'NL'),'萨武':((1172.6,390.5),'NL'),'韦塔':((1189.8,379.5),'NL'),'坎格安':((1147.2,376.0),'NL'),
-                 '弗洛勒斯':((1168.0,382.6),'PT'),'阿洛':((1183.7,381.5),'PT'),'西帝汶':((1180.0,388.6),'PT'),'东帝汶':((1187.5,383.8),'PT'),'洪都拉斯':((352.1,224.9),'GB'),'米斯基托王国':((371.0,239.5),'GB'),'葡属几内亚':((638.0,300.0),'PT'),'米斯基托以西':((367.5,237.5),'ES'),'马那瓜':((362.5,244.6),'ES'),'佩滕':((346.7,226.1),'ES'),'尤卡坦':((353.3,215.7),'ES'),'阿克里':((433.0,330.0),'ES'),'圣多明各':((423.0,217.5),'US'),'圣多曼格':((415.5,217.0),'FR')})
+                 '弗洛勒斯':((1168.0,382.6),'PT'),'阿洛':((1183.7,381.5),'PT'),'西帝汶':((1180.0,388.6),'PT'),'东帝汶':((1187.5,383.8),'PT'),'洪都拉斯':((352.1,224.9),'GB'),'米斯基托王国':((371.0,239.5),'GB'),'葡属几内亚':((638.0,300.0),'PT'),'米斯基托以西':((367.5,237.5),'ES'),'马那瓜':((362.5,244.6),'ES'),'佩滕':((346.7,226.1),'ES'),'尤卡坦':((353.3,215.7),'ES'),'阿克里':((433.0,330.0),'ES'),'圣多明各':((423.0,217.5),'US'),'圣多曼格':((415.5,217.0),'FR'),
+                 '奥祖':((765.95,260.55),'FR'),'萨拉':((783.1,261.1),'GB'),'欧韦纳特':((794.9,260.1),'GB'),'贾格布卜':((793.55,226.77),'GB'),'库夫拉':((788.85,250.75),'IT'),'加特':((737.8,247.3),'IT'),'图莫以北':((754.0,255.5),'IT'),'基斯马尤':((863.2,350.2),'GB'),'摩加迪沙':((872.8,340.0),'IT')})
     want.update({k+str(i):(q.representative_point().coords[0],o) for k,o in OCEAN.items() for i,q in enumerate(polys(ocean(k)))})
     for n,(p,o) in want.items(): assert owner(G,p)==o,(n,owner(G,p),o)
     return len(want)
@@ -112,5 +113,37 @@ def spain(F):
     for n,c in N.items():
         l=LineString(c); assert l.is_simple and all(land.exterior.distance(Point(c[i]))<.1 for i in(0,-1)),n
         F['dep'][k:k]=[(n,'ES',[tuple(p) for p in q.coords]) for q in getattr(l.intersection(land.buffer(.05)),'geoms',[l]) if q.length>.6]          # a line stops at the shores of Titicaca
+# The Great War was never fought, so Italy was never paid for it (article 13 of the treaty of London, 1915) and the African frontiers drawn on that account between 1919 and 1935 go back to where they were. Map units; the ground inside each outline goes to the country named.
+# French Equatorial Africa ends on the line of the Anglo-French declaration of 1899, from the Tropic of Cancer and 16 E to 19 30 N, 24 E, with Libya and then the Sudan beyond it; west of 16 E the border runs by 15 E, 23 N to Tummo. The Aouzou strip south of the line was promised to Italy in 1935, partly for its rights in Tunis,
+#   which is Italian here to begin with, and never handed over.
+# The Sudan is "bounded on the north by the 22nd parallel ... on the west by a line running through the Libyan Desert", that same line (Gleichen, The Anglo-Egyptian Sudan, 1905). The Sarra triangle between the two went to Libya in 1934.
+# Egypt reaches to 24 E as far north as 30 N, then the border turns to Sollum (Foreign Office handbook 127, Italian Libya, 1920). That leaves it Jaghbub, which it claimed in 1911 and gave up in 1925.
+# British East Africa ends on the Juba (protocol of 1891, river after Natural Earth); Jubaland went to Italy in 1925.
+# Libya keeps the ground between Ghadames, Ghat and Tummo that France yielded in 1919: without Tunis France has no hinterland there to yield.
+P22=259.64; E24=791.4; TUMMO=(752.09,257.29); TROPIC=(760.39,253.71); FOOT=(791.34,270.21); APEX=(round(TROPIC[0]+(P22-TROPIC[1])*(FOOT[0]-TROPIC[0])/(FOOT[1]-TROPIC[1]),3),P22); TCHAD=(756.49,255.6)
+DOLO=(861.726,331.831); JUBA=[DOLO,(861.93,332.2),(862.57,332.37),(863.11,332.75),(863.37,333.12),(863.71,333.38),(863.78,333.55),(863.53,334.61),(863.68,335.18),(863.48,335.66),(863.57,336.26),(863.77,336.54),(863.74,336.83),(863.47,337.26),(862.97,337.73),(862.96,338.27),(862.74,338.71),(862.8,339.28),(862.56,339.58),
+      (862.26,339.49),(862.12,339.62),(862.41,339.91),(862.2,340.07),(862.21,340.28),(862.36,340.51),(862.69,340.75),(862.65,341.22),(862.81,341.6),(863.04,341.88),(863.26,342.34),(863.28,343.12),(863.4,343.41),(863.73,343.8),(863.89,344.27),(863.94,345.4),(864.12,345.61),(864.38,346.12),(864.51,346.63),(864.46,347.07),(864.52,348.01),(864.35,348.55),(863.98,348.92),(863.89,349.14),(863.91,349.37),(863.94,349.8)]
+AFRICA={'奥祖地带':((766.0,260.6),'FR',[TUMMO,TCHAD,TROPIC,APEX,FOOT,(791.31,273.43),(791.31,274.5),(752.09,274.5)]),
+        '萨拉三角与贾格布卜':((784.0,263.0),'GB',[APEX,(E24,P22),(E24,225.68),(794.84,219.72),(797,221),(797,270.21),FOOT]),
+        '朱巴兰':((860.9,341.0),'GB',JUBA+[(866,352),(866,358),(850,358),(850,340),(857,335),(860.39,333.11),(860.398,333.099)])}
+def cede(G,n,at,b,z):
+    """all ground inside z goes to country b and grows together with its mainland"""
+    z=Polygon(z); assert z.is_valid,n
+    if owner(G,at)==b: return
+    got=[]
+    for a in G:
+        if a==b: continue
+        P=polys(G[a]); hit=[i for i,p in enumerate(P) if p.area>20 and p.intersection(z).area>1e-4]
+        for i in hit:
+            rest=polys(P[i].difference(z,grid_size=.001)); got+=polys(P[i].intersection(z,grid_size=.001)); P[i]=max(rest,key=lambda q:q.area); crumbs=[q for q in rest if q is not P[i]]; assert all(q.area<.05 for q in crumbs),(n,a,[q.area for q in crumbs]); got+=crumbs
+        if hit: G[a]=MultiPolygon(P)
+    Q=polys(G[b]); j=max(range(len(Q)),key=lambda k:Q[k].intersection(z.buffer(.5)).area); others=unary_union([p.buffer(0) for o in G if o!=b for p in polys(G[o]) if p.intersects(z.buffer(1))])
+    new=unary_union([Q[j]]+[q.buffer(.03,join_style='mitre').difference(others) for q in got]); new=max(polys(new),key=lambda q:q.area)
+    Q[j]=Polygon(new.exterior,[h for h in new.interiors if Polygon(h).area>.2]); G[b]=MultiPolygon(Q); print(n,'->',b,round(sum(q.area for q in got),1))
+def africa(F):
+    for n,(at,b,z) in AFRICA.items(): cede(F['G'],n,at,b,z)
+    ends={'埃及|苏丹':lambda L:[(E24+.2,P22)]+[p for p in L if p[0]>795.5],'西非|赤道非洲':lambda L:[p for p in L if p[1]>258.5]+[TCHAD],'东非|索马里':lambda L:[DOLO]+[p for p in L if p[0]>862]}          # dependency lines run on, or stop short, at the new borders
+    F['dep']=[(n,o,ends[n](L) if n in ends else L) for n,o,L in F['dep']]
+    if not any(n=='朱巴河' for n,*_ in F['riv']): F['riv'].append(('朱巴河',None,JUBA))
 if __name__=='__main__':
-    F=geomio.load(); islands(F['G']); [colony(F,p) for p in COLONY]; acre(F); spain(F); check(F['G']); geomio.save(F); print('written')
+    F=geomio.load(); islands(F['G']); [colony(F,p) for p in COLONY]; acre(F); spain(F); africa(F); check(F['G']); geomio.save(F); print('written')
