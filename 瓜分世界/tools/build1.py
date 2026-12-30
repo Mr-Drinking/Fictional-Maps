@@ -151,10 +151,11 @@ SUEZ_CITY=sx[-1]
 JINGJIN_POWERS=('RU','JP','DE','GB','FR')
 stripes=''.join('<rect x="%s" width=".42" height="2" fill="%s"/>'%(n2(i*.4),hx(PAL[o]['duo'])) for i,o in enumerate(JINGJIN_POWERS))
 DEFS.append('<pattern id="jingjin-stripes" patternUnits="userSpaceOnUse" width="2" height="2" patternTransform="rotate(36)">%s</pattern>'%stripes)
-import jingjin
-jj_border=ringpath(list(F['jingjin_zone'].exterior.coords)[:-1])
-jj_shore=''.join(linepath(L,r=.15,f=.36) for L in jingjin.shore(F))          # the ink line of any other coast
+import jingjin          # for townmarks.py
+DEFS.append('<path id="jingjin-outline" d="%s"/><clipPath id="clip-jingjin"><use xlink:href="#jingjin-outline"/></clipPath>'%ringpath(list(F['jingjin_zone'].exterior.coords)[:-1]))
 JINGJIN=('<g id="jingjin-corridor" inkscape:groupmode="layer" inkscape:label="京津共管区（五国共管）" fill="none" stroke-linejoin="round">'
          '<title>京津共管區 · 五國共管</title><desc>英、法、德、俄、日五國，即一九一三年善後大借款之五國銀行團，借款以鹽稅為抵押。範圍依一九〇一年《辛丑條約》第九款，自北京沿鐵路經天津、塘沽至山海關，取十二處駐地，連同鐵路以南至海之長蘆鹽灘。條約定鐵路兩側各二英里，圖上加寬，僅為示意。</desc>'
-         '<path id="jingjin-zone" d="%s" fill="url(#jingjin-stripes)" stroke="#ffedca" stroke-width=".19"/>'
-         '<path id="jingjin-shore" d="%s" stroke="#461316" stroke-width=".225" stroke-opacity=".93"/></g>')%(jj_border,jj_shore)
+         '<use xlink:href="#jingjin-outline" fill="url(#jingjin-stripes)"/>'
+         # its border is that of any country: a light band inside, the ink line on top
+         '<g clip-path="url(#clip-jingjin)"><use xlink:href="#jingjin-outline" stroke="#fff2be" stroke-width=".83" opacity=".42"/></g>'
+         '<use xlink:href="#jingjin-outline" stroke="%s" stroke-width=".225" stroke-opacity=".93"/></g>')%KEYC['JP']

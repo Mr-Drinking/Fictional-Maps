@@ -63,7 +63,7 @@ TEXT_AT={'甘托克':(1038.7,239.3),'普那卡':(1047.9,239.0),'威尼斯':(746.
 # names moved by hand after the automatic placement (nothing else shifts)
 TEXT_MOVE={'太子港':(413.3,222.3),'拿骚':(398.6,195.6),'伯尔尼':(732.2,146.9),'贝尔格莱德':(779.1,160.27),'吉布提':(868.9,305.24),'达曼':(984.75,266.59),'松山':(1217.9,209.4),'广州':(1135.05,256.2)}
 # shift of the second line under a name, where the first was moved alone
-SUB_DX={'广州':-1.28,'天津':1.55}
+SUB_DX={'广州':-1.28}
 
 # --- rank after the draft of 30 Dec 2026: seats of dependencies take the star, former seats the dot
 KIND_P=set('加拉加斯 贵阳 成都 西安 杭州 长沙 福州 太原 济南 雅典 贝尔格莱德 布加勒斯特 雅西 布拉格 伦贝格 萨格勒布 威尼斯'.split())

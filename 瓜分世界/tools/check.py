@@ -11,6 +11,9 @@ for city,five in (('北京',B.JINGJIN_POWERS),('天津',B.JINGJIN_POWERS),('山�
     assert tuple(marker['m'][:2])==jingjin.at(city) and marker.get('five')==five, city
 R=B.RES
 L={l['sid']:l for l in B.LAB}
+l=L['五国共管']; a=math.radians(l['th'])
+for u,v,r in B.path_pos(len(l['t']),l['sp'],l['k'],l['mode'],l['th']):
+    assert B.F['jingjin_zone'].contains(Point(l['x']+u*math.cos(a)-v*math.sin(a),l['y']+u*math.sin(a)+v*math.cos(a)).buffer(400*l['s'])),'“五国共管”的字出了条纹'
 # Every state seat has a star like the other dependencies; Vienna is the federal capital.
 groups=B.austria.province_groups(B.PV)
 assert sum(map(len,groups.values()))==B.CNT['AH']
@@ -31,10 +34,10 @@ print('islands checked',islands.check(B.G))
 for t,k,*_ in HANDSET: assert any(c['sid']==t and c['k']==k for c in R),t
 assert (B.POW['Goa_1'],B.POW['French_India_1'])==('PT','FR')
 # --- the rules of polities.py
-from polities import COUNTRY,SEAT,APART,STATE,TITLE,PREFIX,OWNED
+from polities import COUNTRY,SEAT,APART,JOINT,STATE,TITLE,PREFIX,OWNED
 ground=lambda l:[p[:2] for p in l['pts']] if l['pts'] else [(l['x'],l['y'])]
-gone=[t for t in [*COUNTRY,*SEAT,*APART] if t not in L]; assert not gone,('没有标出',gone)
-known={*COUNTRY,*SEAT,*APART,*B.austria.STATES,*(t for t,*_ in B.ISLES),'自治政府'}
+gone=[t for t in [*COUNTRY,*SEAT,*APART,*JOINT] if t not in L]; assert not gone,('没有标出',gone)
+known={*COUNTRY,*SEAT,*APART,*JOINT,*B.austria.STATES,*(t for t,*_ in B.ISLES),'自治政府'}
 loose=[t for t in L if t not in known]; assert not loose,('不是政权，也不是岛或飞地，不该上图',loose)
 used=[]
 for t,seat in SEAT.items():

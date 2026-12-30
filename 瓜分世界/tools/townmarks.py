@@ -6,7 +6,7 @@ P1=lambda lo,la,r='EAsia': tuple(round(float(v),2) for v in ll2xy(lo,la,r))
 BJ,TJ=jingjin.at('北京'),jingjin.at('天津')
 q=nearest_points(G['GB'].boundary.intersection(G['JP'].buffer(.02)),Point(P1(121.47,31.23)))[0]; SHA=(round(q.x,2),round(q.y,2)); CT=tuple(round(v,2) for v in F['EA']['CANTON']); q=nearest_points(G['FR'].boundary,Point(P1(100.5,13.75)))[0]; BK=(round(q.x,2),round(q.y,2))
 SPEC=[dict(t='北京',m=(*BJ,1.34),s=.0027,w='Bold',fix=(1146.95,181.35),five=JINGJIN_POWERS),
- dict(t='天津',m=(*TJ,1.12),s=.0024,w='Bold',sub='五国共管',fix=(1159.6,186.0),five=JINGJIN_POWERS),
+ dict(t='天津',m=(*TJ,1.12),s=.0024,w='Bold',fix=(1159.0,186.05),five=JINGJIN_POWERS),
  dict(t='上海',m=(*SHA,1.12),s=.0025,w='Bold',sub='英日分治',duo=('GB','JP')),dict(t='广州',m=(*CT,1.12),s=.0025,w='Bold',sub='英法分治',duo=('GB','FR')),dict(t='曼谷',m=(*BK,1.12),s=.0025,w='Bold',sub='英法共管',duo=('GB','FR','v')),
  dict(t='苏伊士',m=(round(SUEZ_CITY[0],2),round(SUEZ_CITY[1],2),1.05),s=.0023,w='Bold',sub='英奥共管',duo=('GB','OT','v')),dict(t='巴拿马运河区',m=(384.6,254.9,1.05),s=.0023,w='Bold',sub='美西共管',duo=('US','ES'))]
 HYD=HYDBOX(S)
