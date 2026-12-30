@@ -15,15 +15,15 @@ STATES={
 }
 
 def province_groups(provinces):
-    # Match whole base-map regions, with Prekmurje retained by Hungary. The south of South Tyrol, that is the
-    # Trentino with the two provinces Alto_Adige_4 and _5 of the base map, belongs to Venetia; Bozen stays Austrian.
+    # Match whole base-map regions, with Prekmurje retained by Hungary. Of the Tyrol south of the Brenner
+    # Venetia has the Trentino alone, as MapChart bounds it; the whole Alto Adige stays Austrian.
     regions={
         '奥地利':'Niederösterreich Oberösterreich Steiermark_Kärnten Tyrol Vorarlberg Alto_Adige North_Slovenia Ljubljana Litorale Istria',
         '匈牙利':'Eastern_Slovakia Western_Slovakia Southern_Slovakia Podkarpatská_Rus Northern_Hungary Tiszántúl North_Transdanubia South_Transdanubia Bács_Kiskun North_Transylvania Transylvania Crisana Banat West_Banat Backa Burgenland North_Slovenia_1',
         '波希米亚':'Bohemia Moravia North_Sudetenland South_Sudetenland Czeské_Slezsko Tešínsko',
         '加利西亚':'Kraków Lwów Stanisławów Bucovina',
         '克罗地亚':'Croatia Dalmatia Zara',
-        '威尼托':'Veneto Trentino Alto_Adige_4 Alto_Adige_5',
+        '威尼托':'Veneto Trentino',
     }
     owner={region:name for name,group in regions.items() for region in group.split()}
     result={name:[] for name in STATES}
