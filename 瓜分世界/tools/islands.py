@@ -57,8 +57,8 @@ def islands(G):
 # colonies on a coast, each cut from provinces of the base map: a point in it, dependency line that now ends on its border, western limit (degrees), from whom, to whom.
 # The Miskito Kingdom reaches inland to 84 15 W, the limit of the treaty of Managua (1860). After a change here run geometry, not islands
 COLONY={'British_Honduras_1':((352.1,224.9),'墨西哥|中美洲',None,'ES','GB'),'Nicaragua_4':((371.0,239.5),None,-84.25,'ES','GB'),'Portuguese_Guinea':((638.0,300.0),None,None,'FR','PT'),
-        # Santo Domingo is Spanish, Saint-Domingue French: the dependency line between them (marked -) gives way to a border
-        'Dominican_Republic':((423.0,217.5),'-圣多曼格|圣多明各',None,'FR','ES')}
+        # Santo Domingo is American, Saint-Domingue French: the dependency line between them (marked -) gives way to a border
+        'Dominican_Republic':((423.0,217.5),'-圣多曼格|圣多明各',None,'FR','US')}
 def colony(F,prov):
     """cut a province with its cays out of the mainland and hand it over"""
     G=F['G']; at,line,west,a,b=COLONY[prov]
@@ -80,7 +80,7 @@ def check(G):
     """nothing left out, everything with its owner"""
     want=dict(WEST); want.update({n:(outline(c,at,k).representative_point().coords[0],o) for n,(c,at,k,o) in NEW.items()}); want.update({'圣马丁（法）':(MARTIN[0],'FR'),'圣马丁（荷）':(MARTIN[1],'NL')})
     want.update({'龙目':((1151.1,383.0),'NL'),'松巴哇':((1155.4,383.5),'NL'),'松巴':((1165.1,387.2),'NL'),'萨武':((1172.6,390.5),'NL'),'韦塔':((1189.8,379.5),'NL'),'坎格安':((1147.2,376.0),'NL'),
-                 '弗洛勒斯':((1168.0,382.6),'PT'),'阿洛':((1183.7,381.5),'PT'),'西帝汶':((1180.0,388.6),'PT'),'东帝汶':((1187.5,383.8),'PT'),'英属洪都拉斯':((352.1,224.9),'GB'),'米斯基托王国':((371.0,239.5),'GB'),'葡属几内亚':((638.0,300.0),'PT'),'米斯基托以西':((367.5,237.5),'ES'),'马那瓜':((362.5,244.6),'ES'),'佩滕':((346.7,226.1),'ES'),'尤卡坦':((353.3,215.7),'ES'),'圣多明各':((423.0,217.5),'ES'),'圣多曼格':((415.5,217.0),'FR')})
+                 '弗洛勒斯':((1168.0,382.6),'PT'),'阿洛':((1183.7,381.5),'PT'),'西帝汶':((1180.0,388.6),'PT'),'东帝汶':((1187.5,383.8),'PT'),'英属洪都拉斯':((352.1,224.9),'GB'),'米斯基托王国':((371.0,239.5),'GB'),'葡属几内亚':((638.0,300.0),'PT'),'米斯基托以西':((367.5,237.5),'ES'),'马那瓜':((362.5,244.6),'ES'),'佩滕':((346.7,226.1),'ES'),'尤卡坦':((353.3,215.7),'ES'),'圣多明各':((423.0,217.5),'US'),'圣多曼格':((415.5,217.0),'FR')})
     want.update({k+str(i):(q.representative_point().coords[0],o) for k,o in OCEAN.items() for i,q in enumerate(polys(ocean(k)))})
     for n,(p,o) in want.items(): assert owner(G,p)==o,(n,owner(G,p),o)
     return len(want)
