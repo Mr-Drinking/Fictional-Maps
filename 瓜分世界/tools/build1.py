@@ -110,15 +110,15 @@ GLOW={o:re.search(r'<g id="country-%s".*?stroke="(#[0-9a-fA-F]+)"'%o,S,re.S).gro
 LABC={o:hx(p['label']) for o,p in PAL.items()}; HALC={o:hx(p['halo']) for o,p in PAL.items()}
 FILLC={o:re.search(r'<linearGradient id="tint-%s".*?stop-color="[^"]*".*?stop-color="(#[0-9A-Fa-f]+)"'%o,S,re.S).group(1) for o in KEYC}
 # ------------------------------------------------------------------ dependency, river and canal layers
-# One country, six named views of the polygons bounded by the stored state lines.
+# One country in one colour; six named, unpainted views of the polygons bounded by the stored state lines.
 AH_AREAS=austria.areas(F,PV)
 state_paths=[]
-for name,(title,seat,tint) in austria.STATES.items():
+for name,(title,seat) in austria.STATES.items():
     d=''.join(ringpath(list(r.coords)[:-1]) for p in polys(AH_AREAS[name]) for r in [p.exterior,*p.interiors])
-    state_paths.append('<path id="state-%s" inkscape:label="%s" data-seat="%s" fill="%s" d="%s"><title>%s · %s</title></path>'%
-                       (tr(name),tr(title),tr(seat),tint,d,tr(title),tr(seat)))
+    state_paths.append('<path id="state-%s" inkscape:label="%s" data-seat="%s" d="%s"><title>%s · %s</title></path>'%
+                       (tr(name),tr(title),tr(seat),d,tr(title),tr(seat)))
 FED=('<g id="austrian-states" inkscape:groupmode="layer" inkscape:label="大奥地利合众国六邦" clip-path="url(#clip-AH)" '
-     'fill-rule="evenodd" fill-opacity=".21"><title>大奧地利合衆國六邦</title>'+''.join(state_paths)+'</g>')
+     'fill="none" fill-rule="evenodd" pointer-events="all"><title>大奧地利合衆國六邦</title>'+''.join(state_paths)+'</g>')
 DEFS=[]; DEPG=[]
 by=collections.defaultdict(list)
 for n,o,L in F['dep']: by[o].append((n,L))

@@ -10,6 +10,6 @@ SPEC=[dict(t='北京',m=(*BJ,1.34),s=.0027,w='Bold',sub='五国共管',fix=(BJ[0
  dict(t='苏伊士',m=(round(SUEZ_CITY[0],2),round(SUEZ_CITY[1],2),1.05),s=.0023,w='Bold',sub='英奥共管',duo=('GB','OT','v')),dict(t='巴拿马运河区',m=(384.6,254.9,1.05),s=.0023,w='Bold',sub='美西共管',duo=('US','ES'))]
 HYD=HYDBOX(S)
 GN_=[(float(a),float(b)) for a,b in re.findall(r'<circle cx="([\d.]+)" cy="([\d.]+)" r="2.32"',S)]
-# This seed preserves the positions of the other town labels on the 30 Dec sheet.
-RES=run(G,F,LAB,CF,HYD,SPEC,path_pos,extra=[LineString(sx),F['jingjin_zone'].exterior],nodes=GN_,seed=17804)
+# Of some 220 seeds tried, this one moves the fewest town labels of the earlier sheet: only Kweilin and Hochih, besides the towns changed here and Calcutta.
+RES=run(G,F,LAB,CF,HYD,SPEC,path_pos,extra=[LineString(sx),F['jingjin_zone'].exterior],nodes=GN_,seed=17829)
 for c in RES: city(c['t'],c['k'],*c['m'],c['x'],c['y'],c['s'],round(c['s']*1030,3),c.get('sub'),tuple(c['duo']) if c.get('duo') else None,leader=c['leader'],w=c['w'],now=c.get('now'),lo=c.get('lo'),five=c.get('five'))

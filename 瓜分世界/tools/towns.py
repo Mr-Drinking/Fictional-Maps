@@ -1,11 +1,14 @@
-"""every town on the map. C capital, P capital of a dependency (small star), S first-level centre (dot), D joint / divided"""
+"""every town on the map. C capital, P seat of a dependency or federal state (small star), S first-level centre (dot), D joint / divided,
+L leased (coloured disc), E enclave with a seat of its own (star on a coloured disc), N outpost (dot on a coloured disc)"""
 from paths import repo
 import json
 LL={k:tuple(v) for k,v in json.load(open(repo('data/town_lonlat.json'),encoding='utf-8')).items()}
 LL.update({'斯坦利':(-57.85,-51.7),'顺化':(107.58,16.46),'万象':(102.6,17.97),'芭堤雅':(100.9,12.95),'金边':(104.92,11.56),'湛江':(110.4,21.25),'萨那':(44.2,15.35),'檀香山':(-157.86,21.31),'阿皮亚':(-171.76,-13.83),'帕皮提':(-149.57,-17.54)})
 CAPS='华盛顿 伦敦 巴黎 阿姆斯特丹 布鲁塞尔 伯尔尼 柏林 维也纳 罗马 君士坦丁堡 里斯本 马德里 斯德哥尔摩 圣彼得堡 东京'.split()
 HOME='雷克雅未克 托尔斯港 檀香山 新加坡 萨那 多哈 麦纳麦 顺化 万象 金边 芭堤雅 湛江 博马'.split()
-STAR_NEW={'梧州':(111.28,23.48),'塔拉瓦':(172.98,1.33),'西班牙港':(-61.51,10.65),'利奥波德维尔':(15.31,-4.32),'科威特城':(47.98,29.37),'哈迪布':(54.02,12.65),'阿尤恩':(-13.2,27.15)}
+STAR_NEW={'梧州':(111.28,23.48),'塔拉瓦':(172.98,1.33),'西班牙港':(-61.51,10.65),'利奥波德维尔':(15.31,-4.32),'科威特城':(47.98,29.37),'哈迪布':(54.02,12.65),'阿尤恩':(-13.2,27.15),'堪培拉':(149.13,-35.28),'果阿':(73.83,15.5),'本地治里':(79.83,11.93)}
+# seats lettered larger than the rest of STAR_NEW: radius of the star, size of the name (Canberra takes over those of Melbourne)
+BIG={'堪培拉':(1.06,.00307)}
 def T(s):
     out=[]
     for l in s.strip().splitlines():
@@ -51,15 +54,18 @@ WORLD=T('''莫斯科 37.62 55.75; 赫尔辛基 24.94 60.17; 维堡 28.74 60.71; 
 棉兰 98.67 3.59; 巨港 104.75 -2.99; 坤甸 109.33 -0.02; 马辰 114.59 -3.32; 望加锡 119.42 -5.14; 万鸦老 124.84 1.49; 安汶 128.18 -3.7; 荷兰迪亚 140.72 -2.53
 悉尼 151.21 -33.87; 布里斯班 153.03 -27.47; 阿德莱德 138.6 -34.93; 珀斯 115.86 -31.95; 霍巴特 147.33 -42.88; 达尔文 130.84 -12.46; 奥克兰 174.76 -36.85; 基督城 172.64 -43.53''')
 # hand corrections to marker positions (map units)
-ADJ={'布拉柴维尔':(-.75,-.55),'利奥波德维尔':(1.0,.85),'西安':(.15,.95),'兰州':(.45,1.05),'维也纳':(-.75,0),'希瓦':(-5.0,-2.6)}
+ADJ={'布拉柴维尔':(-.75,-.55),'利奥波德维尔':(1.0,.85),'西安':(.15,.95),'兰州':(.45,1.05),'维也纳':(-.75,0),'希瓦':(-5.0,-2.6),'金德讷格尔':(-.12,-.32)}
 
 # Label centres in the narrow spaces between federal borders (never move the markers).
 TEXT_AT={'威尼斯':(746.45,157.4),'的里雅斯特':(755.0,151.35),'布吕恩':(758.95,137.0),
-         '格拉茨':(754.62,147.66),'萨格勒布':(765.32,154.12)}
+         '格拉茨':(754.62,147.66),'萨格勒布':(765.6,154.45)}
 
 # --- rank after the draft of 30 Dec 2026: seats of dependencies take the star, former seats the dot
-KIND_P=set('贵阳 成都 西安 杭州 长沙 福州 太原 济南 雅典 贝尔格莱德 布加勒斯特 雅西'.split())
-KIND_S=set('重庆 河池 布达佩斯'.split())
+KIND_P=set('贵阳 成都 西安 杭州 长沙 福州 太原 济南 雅典 贝尔格莱德 布加勒斯特 雅西 布拉格 伦贝格 萨格勒布 威尼斯'.split())
+KIND_S=set('重庆 河池 墨尔本'.split())
 # leased territories (coloured disc) and enclaves with a seat of their own (star on a coloured disc)
 LEASE=[('威海卫',122.12,37.45,'GB')]
+# the smaller seats of Portuguese and French India (dot on a coloured disc).
+# geom5.py cuts the soil under them out of British India: run geometry after a change here or to their ADJ
+INDIA=[('达曼',72.83,20.41,'PT'),('第乌',70.99,20.71,'PT'),('马埃',75.54,11.70,'FR'),('加里加尔',79.83,10.92,'FR'),('亚南',82.21,16.73,'FR'),('金德讷格尔',88.36,22.87,'FR')]
 ENCLAVE=[('三门湾',121.65,29.10,'IT'),('直布罗陀',-5.35,36.14,'GB'),('澳门',113.55,22.2,'PT')]

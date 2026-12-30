@@ -1,4 +1,4 @@
-"""changes of 30 Dec 2026: China after the author's draft (1911 provinces, walls, rivers, treaty lines), Finland back to the Kymi, Balkan vassals, islands"""
+"""changes of 30 Dec 2026: China after the author's draft (1911 provinces, walls, rivers, treaty lines), Finland back to the Kymi, Balkan vassals, islands, Portuguese and French India"""
 from paths import repo
 from gt import *
 from cnproj import pj
@@ -162,6 +162,19 @@ def patch(o,p,r,frm):
     for k in frm: G[k]=MultiPolygon([r for q in polys(G[k].difference(z)) for r in(polys(despike(q)) if q.distance(z)<.01 else [q])])          # the grid leaves hairs along the rim
     G[o]=uu([G[o],z]); print('enclave',o,p,round(z.area,2)); return z
 ENC=dict(GIB=patch('GB',(677.35,198.05),.62,['ES']),MAC=patch('PT',(1140.15,259.35),.62,['FR','GB']))
+# Portuguese and French India: Goa and Pondicherry are provinces of the base map, the other seats are small enclaves
+import provinces
+from towns import INDIA,ADJ
+PV=provinces.shapes()
+def cede(what,o,z,frm='GB'):
+    """cut z out of the one polygon it lies in and hand it to o; every other polygon stays as it is"""
+    P=polys(G[frm]); i=max(range(len(P)),key=lambda i:P[i].intersection(z).area)
+    z=max(polys(P[i].intersection(z,grid_size=.001)),key=lambda q:q.area); rest=polys(P[i].difference(z,grid_size=.001)); crumb=[q for q in rest if q.area<.05]
+    if crumb: z=uu([z]+crumb)          # bits of coast outside the outline of the base map
+    assert z.geom_type=='Polygon' and len(rest)-len(crumb)==1,what
+    P[i]=polys(despike(max(rest,key=lambda q:q.area)))[0]; G[frm]=MultiPolygon(P); G[o]=MultiPolygon(polys(G[o])+[z]); print('ceded',what,frm,'->',o,round(z.area,2),len(crumb))
+for n,o in(('Goa_1','PT'),('French_India_1','FR')): cede(n,o,PV[n].buffer(.012))
+for t,lo,la,o in INDIA: (x,y),(dx,dy)=geo(lo,la),ADJ.get(t,(0,0)); cede(t,o,Point(x+dx,y+dy).buffer(.62))          # stays under its marker
 # Beijing - Huangcun - Langfang - Yangcun - Tianjin. Width exaggerated for the world sheet.
 jingjin=[geo(lon,lat) for lon,lat in [(116.4,39.9),(116.34,39.75),(116.68,39.52),(117.05,39.37),(117.2,39.13)]]
 zone=LineString(jingjin).buffer(.83).simplify(.025)

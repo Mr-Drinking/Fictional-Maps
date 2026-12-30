@@ -7,7 +7,6 @@ from shapely.strtree import STRtree
 from shapely.ops import nearest_points
 from scipy.spatial import cKDTree
 from towns import *
-from austria import SEATS
 from oldnames import tr,plain,note
 from geoall import geo
 def run(G,F,LAB,CF,HYD,special,path_pos,extra=[],nodes=[],out=repo('work/place.json'),seed=5,verbose=True):
@@ -35,17 +34,16 @@ def run(G,F,LAB,CF,HYD,special,path_pos,extra=[],nodes=[],out=repo('work/place.j
         q=(round(q[0]+ADJ.get(t,(0,0))[0],2),round(q[1]+ADJ.get(t,(0,0))[1],2))
         X.append(dict(t=t,k=kind,m=(q[0],q[1],.6 if kind=='S' else round(r,2)),s=.00192 if kind=='S' else round(s,5),w='SemiBold' if kind=='S' else 'Bold'))
     for t,(lo,la) in STAR_NEW.items():
-        q,d,o=snap(t,geo(lo,la)); q=(round(q[0]+ADJ.get(t,(0,0))[0],2),round(q[1]+ADJ.get(t,(0,0))[1],2)); X.append(dict(t=t,k='P',m=(*q,.94),s=.0021,w='Bold'))
+        q,d,o=snap(t,geo(lo,la)); q=(round(q[0]+ADJ.get(t,(0,0))[0],2),round(q[1]+ADJ.get(t,(0,0))[1],2)); r,s=BIG.get(t,(.94,.0021)); X.append(dict(t=t,k='P',m=(*q,r),s=s,w='Bold'))
     for L in(HAND,WORLD):
         for t,lo,la in L:
             q,d,o=snap(t,geo(lo,la)); q=(round(q[0]+ADJ.get(t,(0,0))[0],2),round(q[1]+ADJ.get(t,(0,0))[1],2)); X.append(dict(t=t,k='P',m=(*q,.94),s=.0021,w='Bold') if t in KIND_P else dict(t=t,k='S',m=(*q,.6),s=.00192 if L is HAND else .0019,w='SemiBold'))
     for t,lo,la,o_ in LEASE: q,d,o=snap(t,geo(lo,la)); X.append(dict(t=t,k='L',lo=o_,m=(round(q[0]+ADJ.get(t,(0,0))[0],2),round(q[1]+ADJ.get(t,(0,0))[1],2),.8),s=.0020,w='SemiBold'))
+    for t,lo,la,o_ in INDIA: q,d,o=snap(t,geo(lo,la)); X.append(dict(t=t,k='N',lo=o_,m=(round(q[0]+ADJ.get(t,(0,0))[0],2),round(q[1]+ADJ.get(t,(0,0))[1],2),.72),s=.0019,w='SemiBold'))
     for t,lo,la,o_ in ENCLAVE: q,d,o=snap(t,geo(lo,la)); X.append(dict(t=t,k='E',lo=o_,m=(round(q[0]+ADJ.get(t,(0,0))[0],2),round(q[1]+ADJ.get(t,(0,0))[1],2),.94),s=.0021,w='Bold'))
     for c in special: X.append(dict(c,k='D'))
     for c in X:
         if c['t'] in TEXT_AT: c['fix']=TEXT_AT[c['t']]
-        if c['t'] in SEATS and c['k']=='S':
-            c.update(m=(*c['m'][:2],.77),s=.00215,w='Bold')
         c['sid']=c['t']; c['t']=tr(c['t']); c['now']=note(c['sid'])
         if c.get('sub'): c['sub']=tr(c['sub'])
     for c in X: c['own']=own(c['m'][:2])[1] if c['k']!='D' else None

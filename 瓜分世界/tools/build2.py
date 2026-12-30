@@ -107,6 +107,10 @@ def enclave(o):
     i='mark-enclave-'+o; m='<g id="%s"><circle r="1.16" fill="%s"/><circle r="1" fill="%s" stroke="%s" stroke-width=".13"/><path d="%s" fill="%s"/></g>'%(i,CREAM,DUO[o],INK,star(.84,.36),CREAM)
     if m not in MD: MD.append(m)
     return i
+def outpost(o):
+    i='mark-outpost-'+o; m='<g id="%s"><circle r="1.16" fill="%s"/><circle r="1" fill="%s" stroke="%s" stroke-width=".15"/><circle r=".46" fill="%s"/></g>'%(i,CREAM,DUO[o],INK,CREAM)
+    if m not in MD: MD.append(m)
+    return i
 def pie(os):
     i='mark-joint-'+'-'.join(os); n=len(os); P='<circle r="1.02" fill="%s" stroke="%s" stroke-width=".12"/>'%(CREAM,INK); C=''
     for k,o in enumerate(os):
@@ -117,7 +121,7 @@ def pie(os):
 def city(t,kind,mx,my,r,tx,ty,s=.0025,sp=2.5,sub=None,duo_=None,leader=True,w='Bold',at=None,now=None,lo=None,five=None): CITY.append(dict(lo=lo,five=five,now=now,t=t,kind=kind,m=(mx,my,r),x=tx,y=ty,s=s,sp=sp,sub=sub,duo=duo_,leader=leader,w=w,at=at))
 exec(open(repo('tools/townmarks.py')).read())
 def mark(c):
-    i={'C':'mark-capital','P':'mark-puppet','S':'mark-seat'}.get(c['kind']) or (lease(c['lo']) if c['kind']=='L' else enclave(c['lo']) if c['kind']=='E' else pie(c['five']) if c['five'] else duo(*c['duo'])); x,y,r=c['m']; return '<use xlink:href="#%s" transform="translate(%s) scale(%s)"/>'%(i,fp((x,y)),n2(r,3))
+    i={'C':'mark-capital','P':'mark-puppet','S':'mark-seat'}.get(c['kind']) or (lease(c['lo']) if c['kind']=='L' else enclave(c['lo']) if c['kind']=='E' else outpost(c['lo']) if c['kind']=='N' else pie(c['five']) if c['five'] else duo(*c['duo'])); x,y,r=c['m']; return '<use xlink:href="#%s" transform="translate(%s) scale(%s)"/>'%(i,fp((x,y)),n2(r,3))
 CG=[]; LD=[]; SEEN={}
 for c in CITY:
     n=len(c['t']); x,y,r=c['m']; pos=[((i-(n-1)/2)*c['sp'],0,0) for i in range(n)]; hw=(n-1)/2*c['sp']+c['s']*1000*.5; hh=c['s']*1000*.5
@@ -133,4 +137,4 @@ for c in CITY:
     if c['sub']:
         m=len(c['sub']); ss=c['s']*.76; g+=text(c['sub'],[((i-(m-1)/2)*c['sp']*.8,0,0) for i in range(m)],ss,'SemiBold','#3a2224','#fdf3d8',hw=215,ho=.75,op=1,x=c['x'],y=c['y']+c['s']*1000*.98)
     SEEN[c['t']]=SEEN.get(c['t'],0)+1; CG.append('<g id="city-%s" inkscape:label="%s">%s</g>'%(c['t']+('-%d'%SEEN[c['t']] if SEEN[c['t']]>1 else ''),c['t']+('（%s）'%c['sub'] if c['sub'] else ''),g))
-CITIES='<g id="cities" inkscape:groupmode="layer" inkscape:label="首都、附属国首都及属地治所、一级行政中心">\n<title>首都、附属国首都及属地治所、一级行政中心</title>\n<path id="city-leaders" d="%s" fill="none" stroke="#fdf0cf" stroke-width=".34" stroke-opacity=".8"/><path d="%s" fill="none" stroke="#4d3429" stroke-width=".115" stroke-opacity=".9"/>\n%s</g>\n'%(''.join(LD),''.join(LD),'\n'.join(CG))
+CITIES='<g id="cities" inkscape:groupmode="layer" inkscape:label="首都，附属国、邦及属地首府，一级行政中心">\n<title>首都，附属国、邦及属地首府，一级行政中心</title>\n<path id="city-leaders" d="%s" fill="none" stroke="#fdf0cf" stroke-width=".34" stroke-opacity=".8"/><path d="%s" fill="none" stroke="#4d3429" stroke-width=".115" stroke-opacity=".9"/>\n%s</g>\n'%(''.join(LD),''.join(LD),'\n'.join(CG))

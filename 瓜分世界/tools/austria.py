@@ -4,26 +4,26 @@ import shapely
 from shapely.geometry import LineString
 from shapely.ops import polygonize
 
-# Short label -> official name, seat, wash over the shared national colour.
+# Short label -> official name, seat. All six are drawn in the one national colour.
 STATES={
-    '奥地利': ('奥地利大公国','维也纳','#fff7de'),
-    '匈牙利': ('匈牙利王国','布达佩斯','#809abb'),
-    '波希米亚': ('波希米亚王国','布拉格','#a098c0'),
-    '加利西亚': ('加利西亚与洛多梅里亚王国','伦贝格','#fffbeb'),
-    '克罗地亚': ('克罗地亚王国','萨格勒布','#649694'),
-    '威尼托': ('威尼西亚王国','威尼斯','#9a90ba'),
+    '奥地利': ('奥地利大公国','维也纳'),
+    '匈牙利': ('匈牙利王国','布达佩斯'),
+    '波希米亚': ('波希米亚王国','布拉格'),
+    '加利西亚': ('加利西亚与洛多梅里亚王国','伦贝格'),
+    '克罗地亚': ('克罗地亚王国','萨格勒布'),
+    '威尼托': ('威尼西亚王国','威尼斯'),
 }
-SEATS={seat for title,seat,tint in STATES.values()}
 
 def province_groups(provinces):
-    # Match whole base-map regions, with Prekmurje retained by Hungary.
+    # Match whole base-map regions, with Prekmurje retained by Hungary. The south of South Tyrol, that is the
+    # Trentino with the two provinces Alto_Adige_4 and _5 of the base map, belongs to Venetia; Bozen stays Austrian.
     regions={
-        '奥地利':'Niederösterreich Oberösterreich Steiermark_Kärnten Tyrol Vorarlberg Alto_Adige Trentino North_Slovenia Ljubljana Litorale Istria',
+        '奥地利':'Niederösterreich Oberösterreich Steiermark_Kärnten Tyrol Vorarlberg Alto_Adige North_Slovenia Ljubljana Litorale Istria',
         '匈牙利':'Eastern_Slovakia Western_Slovakia Southern_Slovakia Podkarpatská_Rus Northern_Hungary Tiszántúl North_Transdanubia South_Transdanubia Bács_Kiskun North_Transylvania Transylvania Crisana Banat West_Banat Backa Burgenland North_Slovenia_1',
         '波希米亚':'Bohemia Moravia North_Sudetenland South_Sudetenland Czeské_Slezsko Tešínsko',
         '加利西亚':'Kraków Lwów Stanisławów Bucovina',
         '克罗地亚':'Croatia Dalmatia Zara',
-        '威尼托':'Veneto',
+        '威尼托':'Veneto Trentino Alto_Adige_4 Alto_Adige_5',
     }
     owner={region:name for name,group in regions.items() for region in group.split()}
     result={name:[] for name in STATES}
