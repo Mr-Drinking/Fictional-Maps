@@ -30,6 +30,7 @@ def fill(res,snap,geo,glyphs,sea,near_border,near_coast,LAND,nodes,verbose=True)
         q=min(math.hypot(p[0]-x,p[1]-y)-(0 if r_<2 else 1) for x,y,r_ in mark)
         if q<GAP[kind]: left.append((t,'%.1f from the next town'%q)); continue
         if any(glyphs[j].intersection(Point(p).buffer(r+.15)).area>.01 for j in T0.query(Point(p).buffer(r+.15))): left.append((t,'marker under lettering')); continue
+        if any(z.intersects(Point(p).buffer(r+.05)) for z in text): left.append((t,'marker under the name of a town')); continue
         w=(len(n)-1)*SIZE[kind]*1030+s; h=s*.98; best=None
         for a,pen in ANGLE:
             if t in SIDE and a!=SIDE[t]: continue
