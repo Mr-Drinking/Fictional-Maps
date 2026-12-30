@@ -77,9 +77,9 @@ for l in LAB:
     q=nearest_points(G[l['o']],Point(l['x'],l['y']))[0]; l['sp']=round(sp,2); l['k']=0; l['th']=0 if l['mode']=='a' and abs(l['th'])<9 else l['th']
     if abs(q.x-l['x'])>1.2*l['s']*1000: l['x']=round(l['x']+math.copysign(d,q.x-l['x']),2)
 LABG=[]
-# St Martin is half French, half Dutch: its name takes neither colour, the island itself is drawn in both. The joint ground of Peking and Tientsin is striped in five colours, so its name has the ink and a strong rim.
+# St Martin is half French, half Dutch: its name takes neither colour, the island itself is drawn in both. The joint ground of Peking and Tientsin belongs to five powers: its name is inked like the second lines of the other joint towns.
 # ink, colour of the rim, its width and opacity
-INKED={'圣马丁':('#33302c','#f4f2e2',89,.47),'五国共管':('#2b1719','#fdf3d8',170,.95)}
+INKED={'圣马丁':('#33302c','#f4f2e2',89,.47),'五国共管':('#3a2224','#fdf3d8',215,.8)}
 order=sorted(LAB,key=lambda l:-l['s'])
 for l in order:
     pts_=[(a_,b_) for a_,b_,*c_ in l['pts']] if l['pts'] else [(l['x']+u*math.cos(math.radians(l['th']))-v*math.sin(math.radians(l['th'])),l['y']+u*math.sin(math.radians(l['th']))+v*math.cos(math.radians(l['th']))) for u,v,r in path_pos(len(l['t']),l['sp'],l['k'],l['mode'],l['th'])]

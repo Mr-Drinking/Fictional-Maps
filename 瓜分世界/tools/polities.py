@@ -27,7 +27,7 @@ SEAT=_t('''
 格陵兰=戈特霍布 斯属西印度=夏洛特阿马利亚 希瓦汗国=希瓦 布哈拉埃米尔国=布哈拉 陕甘联省自治政府=西安 希腊公国=雅典 塞尔维亚公国=贝尔格莱德 瓦拉几亚公国=布加勒斯特 摩尔达维亚公国=雅西''')
 # ground of a homeland, or of a dependency lettered elsewhere, that lies apart: the bare name, and dots for its towns. Japan counts Korea and Karafuto as homeland, Formosa as a colony
 APART='阿拉斯加 夏威夷 冰岛 爱尔兰 朝鲜 海南 巴林 卡塔尔 科摩罗 索科特拉'.split()
-# the ground that five powers hold jointly round Peking and Tientsin (jingjin.py): the words stand on it, and it has no seat
+# the ground that five powers hold jointly round Peking and Tientsin (jingjin.py): the words stand beside it on the sea, and it has no seat
 JOINT=['五国共管']
 # states with a ruler or a government of their own: the full name, which ends in one of TITLE
 TITLE='王国 帝国 苏丹国 汗国 埃米尔国 酋长国 公国 保护国 自治领 联邦 自治邦 自治政府 诸邦 颇章'.split()

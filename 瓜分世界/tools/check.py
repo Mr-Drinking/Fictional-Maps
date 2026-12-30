@@ -11,9 +11,9 @@ for city,five in (('北京',B.JINGJIN_POWERS),('天津',B.JINGJIN_POWERS),('山�
     assert tuple(marker['m'][:2])==jingjin.at(city) and marker.get('five')==five, city
 R=B.RES
 L={l['sid']:l for l in B.LAB}
-l=L['五国共管']; a=math.radians(l['th'])
-for u,v,r in B.path_pos(len(l['t']),l['sp'],l['k'],l['mode'],l['th']):
-    assert B.F['jingjin_zone'].contains(Point(l['x']+u*math.cos(a)-v*math.sin(a),l['y']+u*math.sin(a)+v*math.cos(a)).buffer(400*l['s'])),'“五国共管”的字出了条纹'
+l=L['五国共管']; a=math.radians(l['th']); zone=B.F['jingjin_zone']
+words=[Point(l['x']+u*math.cos(a)-v*math.sin(a),l['y']+u*math.sin(a)+v*math.cos(a)) for u,v,r in B.path_pos(len(l['t']),l['sp'],l['k'],l['mode'],l['th'])]
+assert all(B.OWN(p.x,p.y) is None and not zone.contains(p) for p in words) and zone.distance(words[0])<2,'“五国共管”应题在共管区旁的海面上'
 # Every state seat has a star like the other dependencies; Vienna is the federal capital.
 groups=B.austria.province_groups(B.PV)
 assert sum(map(len,groups.values()))==B.CNT['AH']
