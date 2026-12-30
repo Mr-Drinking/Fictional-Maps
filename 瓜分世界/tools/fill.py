@@ -5,8 +5,8 @@ from shapely.geometry import Point,box as Box
 from shapely.strtree import STRtree
 from towns import MORE,NUDGE,SIDE
 from oldnames import tr,note
-GAP=dict(S=5.2,T=6.4)      # least distance to the next marker, in map units
-SIZE=dict(S=.0019,T=.00178); RADIUS=dict(S=.6,T=.44)
+GAP=dict(S=5.2,T=6.4,G=3.3)      # least distance to the next marker, in map units. G: great cities, which may stand closer to others; drawn like T
+SIZE=dict(S=.0019,T=.00178,G=.00178); RADIUS=dict(S=.6,T=.44,G=.44)
 ANGLE=((0,0),(180,.25),(22,.15),(338,.12),(158,.35),(202,.35),(270,.35),(90,.45),(45,.4),(315,.35),(135,.55),(225,.5))
 def fill(res,snap,geo,glyphs,sea,near_border,near_coast,LAND,nodes,verbose=True):
     """res: towns already set; glyphs, sea: boxes of the lettering; near_border, near_coast: boxes -> number of points of the lines inside"""
@@ -43,6 +43,6 @@ def fill(res,snap,geo,glyphs,sea,near_border,near_coast,LAND,nodes,verbose=True)
             c=clear(b,p,o)
             if c is not None and (best is None or c+pen<best[0]): best=(c+pen,round(bx,2),round(by,2))
         if best is None or best[0]>2.6: left.append((t,'no room for the name' if best is None else 'name on a border %.1f'%best[0])); continue
-        c=dict(t=n,sid=t,k=kind,m=(p[0],p[1],r),s=SIZE[kind],w='SemiBold',now=note(t),own=o,x=best[1],y=best[2],leader=False); out.append(c); text.append(tbox(c)); mark.append((p[0],p[1],r))
+        c=dict(t=n,sid=t,k='T' if kind=='G' else kind,m=(p[0],p[1],r),s=SIZE[kind],w='SemiBold',now=note(t),own=o,x=best[1],y=best[2],leader=False); out.append(c); text.append(tbox(c)); mark.append((p[0],p[1],r))
     if verbose: print('added',len(out),'of',len(MORE),'left out',left)
     return out

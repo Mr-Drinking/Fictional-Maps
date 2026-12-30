@@ -38,12 +38,13 @@ OWN=lambda x,y: next((o for o,g in G.items() if g.contains(Point(x,y))),None)
 LF=json.load(open(repo('data/label_fit.json'),encoding='utf-8')); LAB=[]
 def add(t,o,x,y,th,s,sp,k=0,mode='a',w='SemiBold',pts=None): LAB.append(dict(t=t,o=o,x=x,y=y,th=th,s=s,sp=sp,k=k,mode=mode,w=w,pts=pts))
 DROP={'海地','圣多明各','葡属帝汶','日属台湾','法属印度支那联邦','南非联邦','美利坚合众国','云南','塞拉利昂','厄立特里亚','英属波斯','英属广西','巴林','瑞士','奥匈帝国','英属也门','科威特','美索不达米亚','西南军政监','中华民国维新政府','华北防共自治政府','大满洲帝国','英属马来亚','汉志','荷兰','意大利','大日本帝国','美属菲律宾','尼亚萨兰','卡塔尔','阿西尔','特鲁西尔诸邦','贵州','英属广东','巴尔干','斯堪的纳维亚联邦','罗德西亚',
-      '突尼斯','古巴','利比里亚','关岛','萨摩亚','新赫布里底','摩洛哥','阿富汗','葡属安哥拉','英属尼日利亚','意属利比亚','日属朝鲜','英属索科特拉','英属新几内亚','巴布亚'}
+      '古巴','利比里亚','关岛','萨摩亚','新赫布里底','摩洛哥','葡属安哥拉','英属尼日利亚','意属利比亚','日属朝鲜','英属索科特拉','英属新几内亚','巴布亚','西属几内亚',
+      '斐济','毛里求斯','冈比亚','留尼汪','塔希提','百慕大','巴哈马','英属埃及','英属内志','锡金'}
 # regions inside a homeland or a dependency, without a border of their own, are not lettered (the rule is in polities.py)
 DROP|={'巴塔哥尼亚','哈萨','穆桑代姆','北海道'}
-SHIFT={'英属印度支那':(-2.6,.2),'新格拉纳达':(8,4.6),'拉普拉塔':(8,-4),'西属几内亚':(-5.4,-7.4),'波多黎各':(-6.6,2.0),'德属西南非':(-1.6,0),'巴拿马':(0,0)}
+SHIFT={'英属印度支那':(-2.6,.2),'新格拉纳达':(8,4.6),'拉普拉塔':(8,-4),'波多黎各':(-6.6,2.0),'德属西南非':(-1.6,0),'巴拿马':(0,0)}
 SIZE={}
-OV={'英属印度':'GB','纽芬兰':'GB','百慕大':'GB','冈比亚':'GB','牙买加':'GB','巴哈马':'GB','波多黎各':'US','西属几内亚':'ES','法属索马里':'FR'}
+OV={'英属印度':'GB','纽芬兰':'GB','牙买加':'GB','波多黎各':'US','法属索马里':'FR'}
 for e in LF:
     if e['t'] in DROP: continue
     x,y,th,s,sp,k=e['p']; th=round(math.degrees(th)); dx_,dy_=SHIFT.get(e['t'],(0,0)); n=len(e['t']); c=collections.Counter()
@@ -67,6 +68,13 @@ def respace(l):
         l['pts']=Q
     elif b_>a: l['sp']=max(l['sp']*(a-1)/(b_-1),l['s']*1030)
 for l in LAB: respace(l)
+# the West Indies are too crowded for wide letter spacing: small names are set close, and stay by the island they stood next to
+for l in LAB:
+    if l['pts'] or not(378<l['x']<480 and 195<l['y']<262) or G[l['o']].distance(Point(l['x'],l['y']))<.2: continue
+    sp=l['s']*1020; d=(len(l['t'])-1)*(l['sp']-sp)/2
+    if d<=0: continue
+    q=nearest_points(G[l['o']],Point(l['x'],l['y']))[0]; l['sp']=round(sp,2); l['k']=0; l['th']=0 if l['mode']=='a' and abs(l['th'])<9 else l['th']
+    if abs(q.x-l['x'])>1.2*l['s']*1000: l['x']=round(l['x']+math.copysign(d,q.x-l['x']),2)
 LABG=[]
 # St Martin is half French, half Dutch: its name takes neither colour, the island itself is drawn in both
 INKED={'圣马丁':'#33302c'}
@@ -128,7 +136,7 @@ def city(t,kind,mx,my,r,tx,ty,s=.0025,sp=2.5,sub=None,duo_=None,leader=True,w='B
 exec(open(repo('tools/townmarks.py')).read())
 def mark(c):
     i={'C':'mark-capital','P':'mark-puppet','S':'mark-seat','T':'mark-town'}.get(c['kind']) or (lease(c['lo']) if c['kind']=='L' else enclave(c['lo']) if c['kind']=='E' else outpost(c['lo']) if c['kind']=='N' else pie(c['five']) if c['five'] else duo(*c['duo'])); x,y,r=c['m']; return '<use xlink:href="#%s" transform="translate(%s) scale(%s)"/>'%(i,fp((x,y)),n2(r,3))
-CG=[]; LD=[]; SEEN={}
+CG=[]; LD=['M%sL%s'%(fp(a),fp(b)) for a,b in LABEL_LEADERS]; SEEN={}
 for c in CITY:
     n=len(c['t']); x,y,r=c['m']; pos=[((i-(n-1)/2)*c['sp'],0,0) for i in range(n)]; hw=(n-1)/2*c['sp']+c['s']*1000*.5; hh=c['s']*1000*.5
     if c['leader']:
