@@ -5,23 +5,12 @@ import math,itertools,collections,pickle,random
 from ne import a1,rivers
 from chgis import provinces
 from lib import polys,lines
+from gt import wig
 import shapely
 from shapely.geometry import Polygon,LineString,Point,box,MultiPolygon
 from shapely.ops import unary_union,polygonize,linemerge
 from shapely.strtree import STRtree
 P=provinces()          # CHGIS V5, provinces as they stood in 1911
-def wig(L,seed,amp=.27,step=.09,cap=.15):
-    """small natural irregularity for hand-set lines, lon/lat"""
-    r=random.Random(seed); P_=[tuple(v) for v in L]
-    while True:
-        Q=[P_[0]]; ch=False
-        for a,b in zip(P_[:-1],P_[1:]):
-            d=math.dist(a,b)
-            if d>step*1.5:
-                ch=True; o=max(-cap,min(cap,r.gauss(0,amp*d*.55))); n=(-(b[1]-a[1])/d,(b[0]-a[0])/d); t=.5+r.uniform(-.12,.12); Q.append((a[0]+(b[0]-a[0])*t+n[0]*o,a[1]+(b[1]-a[1])*t+n[1]*o))
-            Q.append(b)
-        P_=Q
-        if not ch: return P_
 def rv(name,a,b,bb=None):
     """stretch of a river between two points, oriented a->b"""
     L=[l for l in rivers(name,bb)]; best=None

@@ -1,5 +1,5 @@
 """small geometry helpers for the period borders (no side effects)"""
-import math
+import math,random
 from lib import *
 import shapely,collections
 from shapely.ops import substring,nearest_points
@@ -71,6 +71,18 @@ def relabel(G,win,newlines,label,log=''):
 def inside(L,g,minl=.25,tol=.03):
     x=ls(L).intersection(g.buffer(tol)); m=linemerge(x) if x.geom_type.startswith('Multi') or x.geom_type=='GeometryCollection' and False else x
     return [list(l.coords) for l in lines(m) if l.length>minl]
+def wig(L,seed,amp=.27,step=.09,cap=.15):
+    """small natural irregularity for hand-set lines, lon/lat"""
+    r=random.Random(seed); P_=[tuple(v) for v in L]
+    while True:
+        Q=[P_[0]]; ch=False
+        for a,b in zip(P_[:-1],P_[1:]):
+            d=math.dist(a,b)
+            if d>step*1.5:
+                ch=True; o=max(-cap,min(cap,r.gauss(0,amp*d*.55))); n=(-(b[1]-a[1])/d,(b[0]-a[0])/d); t=.5+r.uniform(-.12,.12); Q.append((a[0]+(b[0]-a[0])*t+n[0]*o,a[1]+(b[1]-a[1])*t+n[1]*o))
+            Q.append(b)
+        P_=Q
+        if not ch: return P_
 def on_river(L,riv,buf=.24,minl=1.6,gap=.8):
     """split a border into the parts that follow a river and the rest"""
     l=ls(L); t=l.intersection(riv.buffer(buf)); iv=[]
