@@ -2,7 +2,7 @@
 
   pip install -r requirements.txt
   python3 run.py svg              生成 瓜分世界.svg
-  python3 run.py check            查每个附属国是否都有带星的首都
+  python3 run.py check            查标注体例：每个政权恰有一座带星的首府，本土内部不标地区名，“某属”都有理由
   python3 run.py png [全图|美洲|欧洲非洲|亚洲大洋洲]
                                   导出 PNG 到 out/（要装 rsvg-convert；四张一起约十五分钟）
   python3 run.py preview 1060 150 1200 270 10
@@ -13,6 +13,7 @@
   python3 run.py islands          只重划西印度与小巽他的小岛，写回 data/geometry.json
 
 要改什么，去哪里改：
+  标注体例：哪些地方上图、哪里是首府、什么时候写“某属”    tools/polities.py
   国名、附属国标注的位置和字号    tools/labels.py（新加、挪过的，海岛名在文末），data/label_fit.json（其余）
   大奥地利六邦的范围与邦府        tools/austria.py（改范围后需重算国界）
   译名                            tools/oldnames.py

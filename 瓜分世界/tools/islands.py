@@ -14,11 +14,13 @@ OCEAN={'Easter_Island':'ES','Galapagos_Islands':'ES','New_Caledonia':'FR','Sao_T
 def ocean(k): return unary_union([v for n,v in provinces.shapes().items() if n.rsplit('_',1)[0]==k])
 # St Martin, French north and Dutch south
 MARTIN=((451.9,221.2),(451.8,221.9)); CUT=[(450.0,221.42),(453.5,221.72)]
-# islands the base map leaves out. Outline in lon/lat (Natural Earth 1:10m), drawn 1.5 to 5.5 times too large and set where they do not touch their neighbours: centre in map units, scale, owner
+# islands the base map leaves out. Outline in lon/lat (Natural Earth 1:10m), drawn 1.5 to 11 times too large and set where they do not touch their neighbours: centre in map units, scale, owner
 NEW={'安圭拉':([(-63.038,18.268),(-62.973,18.276),(-63.001,18.227),(-63.1,18.176),(-63.168,18.169),(-63.134,18.204),(-63.086,18.218)],(451.1,219.75),1.5,'GB'),
      '圣巴泰勒米':([(-62.839,17.882),(-62.861,17.905),(-62.866,17.929),(-62.792,17.915),(-62.81,17.892)],(453.6,222.6),2.8,'SC'),
      '萨巴':([(-63.238,17.647),(-63.224,17.629),(-63.238,17.615),(-63.251,17.624)],(450.5,223.1),5.5,'NL'),
-     '圣尤斯特歇斯':([(-62.997,17.526),(-62.945,17.485),(-62.959,17.465),(-62.981,17.468),(-62.995,17.492)],(451.3,224.3),3.6,'NL')}
+     '圣尤斯特歇斯':([(-62.997,17.526),(-62.945,17.485),(-62.959,17.465),(-62.981,17.468),(-62.995,17.492)],(451.3,224.3),3.6,'NL'),
+     # Ocean Island (Banaba), seat of the Gilbert and Ellice Islands Colony until 1942
+     '大洋岛':([(169.539,-.875),(169.53,-.872),(169.523,-.868),(169.523,-.859),(169.528,-.851),(169.541,-.848),(169.549,-.852),(169.556,-.86),(169.554,-.869),(169.551,-.876),(169.543,-.878)],(1358.2,352.4),11,'GB')}
 # Portugal keeps Timor, Flores and the Solor and Alor islands. The rest of the chain is Dutch: provinces of the base map, some of which reach over to Celebes and the Moluccas
 SUNDA=box(1140,372,1200,394); FLORES=378.4          # islands of the province of Flores north of this line lie off Celebes
 def dutch(n): return n.startswith('Lesser_Sunda_Islands') or n=='East_Nusa_Tenggara_8'

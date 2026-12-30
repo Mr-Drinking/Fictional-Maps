@@ -8,26 +8,30 @@ a=S.index('<g id="key"'); b=S.index('<g id="colophon"'); K=S[a:b]
 for o_,p_ in PAL.items():
     K=K.replace('fill="%s" stroke="%s"'%(p_['oldfill'],KEYC[o_]),'fill="%s" stroke="%s"'%(hx(p_['duo']),KEYC[o_])).replace('fill="none" stroke="%s" stroke-width=".75"'%p_['oldglow'],'fill="none" stroke="%s" stroke-width=".75"'%hx(p_['glow']))
 KT={'奥匈帝国':'大奥地利合众国','荷兰王国':'尼德兰王国','瑞士':'瑞士联邦','葡萄牙王国':'葡萄牙与巴西联合王国'}
+# the second and third column of the legend move left, so that the long Portuguese title has the size of all the others: old centre of the swatches, shift; the two rules between the columns
+KEYCOL={1:(167.5,-1.3),2:(241.0,-6.6)}; KEYRULE={157:156.4,227:224.4}
+for x_,d_ in KEYCOL.values(): K=K.replace('translate(%g '%x_,'translate(%s '%n2(x_+d_))
+for x_,y_ in KEYRULE.items(): assert K.count('M%d '%x_)==3; K=K.replace('M%d '%x_,'M%s '%n2(y_))
 def kt(m):
     x,y,t=float(m.group(1)),float(m.group(2)),m.group(3); nt=tr(KT.get(t,t)); sp=5.59
     x0=x-(len(t)-1)/2*sp                                   # keep the left edge
-    # Fit the longer Portuguese title between its swatch and the end of the rule.
-    sp=min(sp,(298-x0+sp/2)/len(nt))
-    return text(nt,path_pos(len(nt),sp,0,'a',0),.00525*sp/5.59,'SemiBold','#1b2f33','#f6edcc',hw=60,ho=.5,op=1,x=x0+(len(nt)-1)/2*sp,y=y)
+    if x>KEYCOL[2][0]: x0+=KEYCOL[2][1]
+    elif x>KEYCOL[1][0]: x0+=KEYCOL[1][1]
+    return text(nt,path_pos(len(nt),sp,0,'a',0),.00525,'SemiBold','#1b2f33','#f6edcc',hw=60,ho=.5,op=1,x=x0+(len(nt)-1)/2*sp,y=y)
 K=re.sub(r'<g transform="translate\(([\d.]+) ([\d.]+)\)" fill="#203438" opacity="1" aria-label="([^"]+)" >.*?</g><use.*?</g>',kt,K,flags=re.S)
 for o_,n_ in KT.items(): K=K.replace('<title>%s</title>'%o_,'<title>%s</title>'%n_)
 K=re.sub(r'<title>([^<]*国[^<]*|[^<]*联邦)</title>',lambda m:'<title>%s</title>'%tr(m.group(1)),K)
-Y=531.6; SPC=3.86
-def ktx(t,x): t=tr(t); return text(t,path_pos(len(t),SPC,0,'a',0),.00376,'SemiBold','#1b2f33','#f6edcc',hw=70,ho=.55,op=1,x=x,y=Y)
+Y=531.6; SPC=3.77
+def ktx(t,x): t=tr(t); return text(t,path_pos(len(t),SPC,0,'a',0),.00368,'SemiBold','#1b2f33','#f6edcc',hw=70,ho=.55,op=1,x=x,y=Y)
 # items are spread evenly over the width of the rule above
-g_=2.6; X_=72.0; row=['<g id="key-symbols" inkscape:label="符号图例"><title>符号图例</title>']
+g_=2.1; X_=72.0; row=['<g id="key-symbols" inkscape:label="符号图例"><title>符号图例</title>']
 def item(use,r,t,gap):
     global X_
     x=X_+r; w=len(t)*SPC; row.append('<g inkscape:label="%s"><use xlink:href="#%s" transform="translate(%s) scale(%s)"/>%s</g>'%(t,use,fp((x,Y)),n2(r),ktx(t,x+r+gap+w/2))); X_=x+r+gap+w+g_
-item('mark-capital',2.85,'首都',2.4); item('mark-puppet',2.25,'附属国、邦及属地首府',2.3); item('mark-seat',1.85,'一级行政中心',2.3); item(duo('GB','FR'),2.6,'分治、共管',2.4); X_-=1.1; item(lease('DE'),1.95,'租借地、飞地',2.3)
-row.append('<g inkscape:label="邦界、属地界"><path d="M%s %sh13.4" fill="none" stroke="%s" stroke-width="2.95" stroke-opacity=".85"/><path d="M%s %sh13.4" fill="none" stroke="#ffe3bd" stroke-width="2.2"/><path d="M%s %sh12.6" fill="none" stroke="%s" stroke-width=".88"/>%s</g>'%(n2(X_),n2(Y),GLOW['GB'],n2(X_),n2(Y),n2(X_+.4),n2(Y),KEYC['GB'],ktx('邦界、属地界',X_+13.4+3.4+SPC*3))); X_+=13.4+3.4+SPC*6+g_
-wv='M%s %sc2.4 -2.6 5 -2.2 7.1 -.4s4.3 2.4 6.7 -.4'%(n2(X_),n2(Y+.3))
-row.append('<g inkscape:label="河界"><path d="%s" fill="none" stroke="#ffe3bd" stroke-width="2.5"/><path d="%s" fill="none" stroke="#1f6d72" stroke-width="1.05"/>%s</g></g>'%(wv,wv,ktx('河界',X_+13.7+3.2+SPC))); print('legend row ends at',round(X_+13.7+3.2+SPC*2,1))
+item('mark-capital',2.85,'首都',2.4); item('mark-puppet',2.25,'附属国、邦及属地首府',2.3); item('mark-seat',1.85,'一级行政中心',2.3); item('mark-town',1.35,'城市',2.2); item(duo('GB','FR'),2.6,'分治、共管',2.4); X_-=1.1; item(lease('DE'),1.95,'租借地、飞地',2.3)
+row.append('<g inkscape:label="邦界、属地界"><path d="M%s %sh9.2" fill="none" stroke="%s" stroke-width="2.95" stroke-opacity=".85"/><path d="M%s %sh9.2" fill="none" stroke="#ffe3bd" stroke-width="2.2"/><path d="M%s %sh8.4" fill="none" stroke="%s" stroke-width=".88"/>%s</g>'%(n2(X_),n2(Y),GLOW['GB'],n2(X_),n2(Y),n2(X_+.4),n2(Y),KEYC['GB'],ktx('邦界、属地界',X_+9.2+3.4+SPC*3))); X_+=9.2+3.4+SPC*6+g_
+wv='M%s %sc1.75 -2.4 3.6 -2.05 5.1 -.4s3.1 2.25 4.8 -.4'%(n2(X_),n2(Y+.3))
+row.append('<g inkscape:label="河界"><path d="%s" fill="none" stroke="#ffe3bd" stroke-width="2.5"/><path d="%s" fill="none" stroke="#1f6d72" stroke-width="1.05"/>%s</g></g>'%(wv,wv,ktx('河界',X_+9.9+3.2+SPC))); print('legend row ends at',round(X_+9.9+3.2+SPC*2,1))
 i=K.rindex('</g>'); K=K[:i]+''.join(row)+K[i:]
 S2=S[:a]+K+S[b:]
 for name in ('奥匈帝国','荷兰王国','葡萄牙王国'): S2=S2.replace(name,KT[name])
@@ -74,7 +78,7 @@ dead=[m for m in re.finditer(r'<path[^>]*?id="(glyph-[^"]+)"[^>]*?/>\s?',S2) if 
 for m in reversed(dead): S2=S2[:m.start()]+S2[m.end():]
 print('glyph defs removed',len(dead))
 # ------------------------------------------------------------------ description
-S2=re.sub(r'<desc id="description">.*?</desc>','<desc id="description">架空世界，一九三八年。以 MapChart 存档的 10159 块陆地省份为底，按 15 个国家合并。中国部分依作者 2026 年 12 月 30 日的图重画：省界取宣统三年（1911），俄日界取外长城、北京经线、大兴安岭与 1907、1912 年日俄密约线，英俄界取昆仑山、阿尔金山、祁连山与青甘旧界，川藏界取岷山、大金川以西与大渡河，金川、马尔康归四川，打箭炉归甘丹颇章；英法界取红河、金沙江、牛栏江、南盘江、红水河与西江；北京、天津及京津通行线全段由英、法、德、俄、日五国共管，上海英日分治，广州英法分治，威海卫为英国租借地，三门湾为意属治所。大奥地利合众国由奥地利大公国、匈牙利王国、波希米亚王国、加利西亚与洛多梅里亚王国、克罗地亚王国和威尼西亚王国（威尼托与特伦蒂诺）组成。维也纳兼为联邦首都，其他五个邦府以小星标示。葡属印度有果阿、达曼、第乌，法属印度有本地治里、加里加尔、亚南、马埃、金德讷格尔；果阿与本地治里依底图省份，其余飞地范围为示意。英属洪都拉斯依底图省份；米斯基托王国为英国保护国，自格拉西亚斯-阿迪奥斯角至布卢菲尔兹，西界依 1860 年《马那瓜条约》取西经 84°15′。西印度群岛：圣托马斯、圣约翰、圣克罗伊与圣巴泰勒米属斯堪的纳维亚，库拉索、阿鲁巴、博奈尔、萨巴、圣尤斯特歇斯与圣马丁南部属尼德兰，圣马丁北部属法国，托托拉一带与安圭拉属英国；安圭拉、圣巴泰勒米、萨巴、圣尤斯特歇斯为底图所无，按真实轮廓放大补画，位置略有移动。葡属帝汶与索洛包括帝汶全岛、弗洛勒斯、索洛与阿洛诸岛，龙目、松巴哇、松巴以及韦塔等岛属荷属东印度。奥斯曼欧洲部分依 1829 年《亚得里亚堡条约》：希腊（阿尔塔至沃洛斯）、塞尔维亚、瓦拉几亚、摩尔达维亚为附属国。芬兰东界为 1743 年界线，南端走屈米河。阿拉伯依参考图（第一次世界大战前形势）分界；苏伊士运河为英奥界；赤道非洲依 1911—1914 年界线；阿富汗东界取杜兰线。小星为附属国、邦及属地的首府，圆点为一级行政中心，素色盘为租借地，盘色表示租借国；带小星或圆点的色盘为飞地，盘色表示所属国。城镇按真实经纬度落点。国家配色取自《维多利亚 3》各国地图色。离岸小岛各标岛名，色彩难辨或与史实归属不同者加写所属。地名用繁体与民国时期旧译，今名写在各题字的 title 里。1911 年省界数据：CHGIS V5，哈佛大学与复旦大学，限学术与非商业用途。</desc>',S2,count=1,flags=re.S)
+S2=re.sub(r'<desc id="description">.*?</desc>','<desc id="description">架空世界，一九三八年。以 MapChart 存档的 10159 块陆地省份为底，按 15 个国家合并。中国部分依作者 2026 年 12 月 30 日的图重画：省界取宣统三年（1911），俄日界取外长城、北京经线、大兴安岭与 1907、1912 年日俄密约线，英俄界取昆仑山、阿尔金山、祁连山与青甘旧界，川藏界取岷山、大金川以西与大渡河，金川、马尔康归四川，打箭炉归甘丹颇章；英法界取红河、金沙江、牛栏江、南盘江、红水河与西江；北京、天津及京津通行线全段由英、法、德、俄、日五国共管，上海英日分治，广州英法分治，威海卫为英国租借地，三门湾为意属治所。大奥地利合众国由奥地利大公国、匈牙利王国、波希米亚王国、加利西亚与洛多梅里亚王国、克罗地亚王国和威尼西亚王国（威尼托与特伦蒂诺）组成。维也纳兼为联邦首都，其他五个邦府以小星标示。葡属印度有果阿、达曼、第乌，法属印度有本地治里、加里加尔、亚南、马埃、金德讷格尔；果阿与本地治里依底图省份，其余飞地范围为示意。英属洪都拉斯依底图省份；米斯基托王国为英国保护国，自格拉西亚斯-阿迪奥斯角至布卢菲尔兹，西界依 1860 年《马那瓜条约》取西经 84°15′。西印度群岛：圣托马斯、圣约翰、圣克罗伊与圣巴泰勒米属斯堪的纳维亚，库拉索、阿鲁巴、博奈尔、萨巴、圣尤斯特歇斯与圣马丁南部属尼德兰，圣马丁北部属法国，托托拉一带与安圭拉属英国；安圭拉、圣巴泰勒米、萨巴、圣尤斯特歇斯为底图所无，按真实轮廓放大补画，位置略有移动。葡属帝汶与索洛包括帝汶全岛、弗洛勒斯、索洛与阿洛诸岛，龙目、松巴哇、松巴以及韦塔等岛属荷属东印度。奥斯曼欧洲部分依 1829 年《亚得里亚堡条约》：希腊（阿尔塔至沃洛斯）、塞尔维亚、瓦拉几亚、摩尔达维亚为附属国。芬兰东界为 1743 年界线，南端走屈米河。阿拉伯依参考图（第一次世界大战前形势）分界；苏伊士运河为英奥界；赤道非洲依 1911—1914 年界线；阿富汗东界取杜兰线。小星为附属国、邦及属地的首府，圆点为一级行政中心，小黑点为普通城市，素色盘为租借地，盘色表示租借国；带小星或圆点的色盘为飞地，盘色表示所属国。城镇按真实经纬度落点。国家配色取自《维多利亚 3》各国地图色。本土与属地内部的地区名一律不标，只标自成一块的土地。附属国与属地各有一座首府，是否单列、首府何处均依 1938 年建制。地名只在三种情形下加写“某属”：同名分属数国或本是泛称；归属与史实不同；小岛邻近颜色相近的他国领土。群岛只在总名上加一次。吉尔伯特及埃利斯群岛首府大洋岛（巴纳巴岛）为底图所无，放大补画。地名用繁体与民国时期旧译，今名写在各题字的 title 里。1911 年省界数据：CHGIS V5，哈佛大学与复旦大学，限学术与非商业用途。</desc>',S2,count=1,flags=re.S)
 S2=S2.replace('Borders consolidated and amended, map recoloured and relettered.','Borders consolidated and amended, map recoloured and relettered. Corrected frontiers follow Natural Earth 1:10m data (public domain); Chinese provinces of 1911 after CHGIS V5 (Harvard and Fudan, academic and non-commercial use).',1)
 # the base map draws the Americas about 14 degrees too far north, so the equator is drawn there separately
 EQ=lambda d,dd:('<path d="%s" fill="none" stroke="#fcf1ce" stroke-width="1.14" opacity=".55"/><path d="%s" fill="none" stroke="#8b6033" stroke-width=".65" stroke-dasharray="6 6" opacity=".54"/><path d="%s" opacity=".54" stroke="#886644" stroke-width=".11"/>'%(d,d,dd))

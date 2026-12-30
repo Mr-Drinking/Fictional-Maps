@@ -141,5 +141,7 @@ def run(G,F,LAB,CF,HYD,special,path_pos,extra=[],nodes=[],out=repo('work/place.j
     for t,k,o_,m,p,*v in HANDSET:
         d,o=own(m[:2]); assert o==o_ and d<.9 or k=='D' and G[v[1][0]].distance(Point(m[:2]))<.9>G[v[1][1]].distance(Point(m[:2])),(t,o,d)
         res.append(dict(t=tr(t),sid=t,k=k,lo=o_,m=m,s=.0019,w='Bold' if k!='N' else 'SemiBold',now=note(t),own=o_,x=p[0],y=p[1],leader=True,**(dict(sub=v[0] and tr(v[0]),duo=v[1]) if v else {})))
+    from fill import fill
+    res+=fill(res,snap,geo,GB_,HB,lambda b:nin(kB,b,BP),lambda b:nin(kC,b,CO),G,nodes,verbose)
     if verbose: bad.sort(reverse=True,key=lambda b:b[0]+sum(w for _,w in b[3])); print('total cost',round(tot,1),'difficult',len(bad)); print(bad[:70])
     json.dump(res,open(out,'w'),ensure_ascii=False); return res

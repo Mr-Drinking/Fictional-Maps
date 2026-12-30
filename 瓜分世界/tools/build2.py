@@ -37,10 +37,13 @@ OWN=lambda x,y: next((o for o,g in G.items() if g.contains(Point(x,y))),None)
 # ------------------------------------------------------------------ territory labels
 LF=json.load(open(repo('data/label_fit.json'),encoding='utf-8')); LAB=[]
 def add(t,o,x,y,th,s,sp,k=0,mode='a',w='SemiBold',pts=None): LAB.append(dict(t=t,o=o,x=x,y=y,th=th,s=s,sp=sp,k=k,mode=mode,w=w,pts=pts))
-DROP={'海地','圣多明各','葡属帝汶','日属台湾','法属印度支那联邦','南非联邦','美利坚合众国','云南','塞拉利昂','厄立特里亚','英属波斯','英属广西','巴林','瑞士','奥匈帝国','英属也门','科威特','美索不达米亚','西南军政监','中华民国维新政府','华北防共自治政府','大满洲帝国','英属马来亚','汉志','荷兰','意大利','大日本帝国','美属菲律宾','尼亚萨兰','卡塔尔','阿西尔','特鲁西尔诸邦','贵州','英属广东','巴尔干','斯堪的纳维亚联邦','罗德西亚'}
-SHIFT={'英属印度支那':(-2.6,.2),'日属朝鲜':(.7,0),'新格拉纳达':(8,4.6),'拉普拉塔':(8,-4),'西属几内亚':(-6.6,-1.9),'英属尼日利亚':(.6,1.9),'波多黎各':(-6.6,2.0),'北海道':(1.2,.2),'德属西南非':(-1.6,0),'巴拿马':(0,0)}
-SIZE={'北海道':.93}
-OV={'英属印度':'GB','纽芬兰':'GB','巴林':'GB','穆桑代姆':'GB','百慕大':'GB','冈比亚':'GB','塞拉利昂':'GB','古巴':'US','牙买加':'GB','巴哈马':'GB','波多黎各':'US','西属几内亚':'ES','法属索马里':'FR'}
+DROP={'海地','圣多明各','葡属帝汶','日属台湾','法属印度支那联邦','南非联邦','美利坚合众国','云南','塞拉利昂','厄立特里亚','英属波斯','英属广西','巴林','瑞士','奥匈帝国','英属也门','科威特','美索不达米亚','西南军政监','中华民国维新政府','华北防共自治政府','大满洲帝国','英属马来亚','汉志','荷兰','意大利','大日本帝国','美属菲律宾','尼亚萨兰','卡塔尔','阿西尔','特鲁西尔诸邦','贵州','英属广东','巴尔干','斯堪的纳维亚联邦','罗德西亚',
+      '突尼斯','古巴','利比里亚','关岛','萨摩亚','新赫布里底','摩洛哥','阿富汗','葡属安哥拉','英属尼日利亚','意属利比亚','日属朝鲜','英属索科特拉','英属新几内亚','巴布亚'}
+# regions inside a homeland or a dependency, without a border of their own, are not lettered (the rule is in polities.py)
+DROP|={'巴塔哥尼亚','哈萨','穆桑代姆','北海道'}
+SHIFT={'英属印度支那':(-2.6,.2),'新格拉纳达':(8,4.6),'拉普拉塔':(8,-4),'西属几内亚':(-5.4,-7.4),'波多黎各':(-6.6,2.0),'德属西南非':(-1.6,0),'巴拿马':(0,0)}
+SIZE={}
+OV={'英属印度':'GB','纽芬兰':'GB','百慕大':'GB','冈比亚':'GB','牙买加':'GB','巴哈马':'GB','波多黎各':'US','西属几内亚':'ES','法属索马里':'FR'}
 for e in LF:
     if e['t'] in DROP: continue
     x,y,th,s,sp,k=e['p']; th=round(math.degrees(th)); dx_,dy_=SHIFT.get(e['t'],(0,0)); n=len(e['t']); c=collections.Counter()
@@ -65,10 +68,12 @@ def respace(l):
     elif b_>a: l['sp']=max(l['sp']*(a-1)/(b_-1),l['s']*1030)
 for l in LAB: respace(l)
 LABG=[]
+# St Martin is half French, half Dutch: its name takes neither colour, the island itself is drawn in both
+INKED={'圣马丁':'#33302c'}
 order=sorted(LAB,key=lambda l:-l['s'])
 for l in order:
     pts_=[(a_,b_) for a_,b_,*c_ in l['pts']] if l['pts'] else [(l['x']+u*math.cos(math.radians(l['th']))-v*math.sin(math.radians(l['th'])),l['y']+u*math.sin(math.radians(l['th']))+v*math.cos(math.radians(l['th']))) for u,v,r in path_pos(len(l['t']),l['sp'],l['k'],l['mode'],l['th'])]
-    onland=sum(G[l['o']].distance(Point(p_))<.35 for p_ in pts_)/len(pts_); LC,HC=(LABC[l['o']],HALC[l['o']]) if onland>=.5 else (hx(mul(PAL[l['o']]['duo'],.62 if PAL[l['o']]['dark'] else .34)),'#f4f2e2')
+    onland=sum(G[l['o']].distance(Point(p_))<.35 for p_ in pts_)/len(pts_); LC,HC=(INKED[l['sid']],'#f4f2e2') if l['sid'] in INKED else (LABC[l['o']],HALC[l['o']]) if onland>=.5 else (hx(mul(PAL[l['o']]['duo'],.62 if PAL[l['o']]['dark'] else .34)),'#f4f2e2')
     if l['pts']: LABG.append(text(l['t'],[(a,b,(c[0] if c else 0)) for a,b,*c in l['pts']],l['s'],l['w'],LC,HC,now=note(l['sid'])))
     else: LABG.append(text(l['t'],path_pos(len(l['t']),l['sp'],l['k'],l['mode'],l['th']),l['s'],l['w'],LC,HC,x=l['x'],y=l['y'],th=l['th'],now=note(l['sid'])))
 LABELS='<g id="territory-labels" inkscape:groupmode="layer" inkscape:label="国名与属地" >\n<title>国名与属地</title>\n'+'\n'.join(LABG)+'</g>\n'
@@ -81,6 +86,7 @@ def star(R,r=None,rot=-90):
 MD=[]
 MD.append('<g id="mark-capital"><circle r="1" fill="%s" stroke="#fff6dd" stroke-width=".3" stroke-opacity=".6"/><circle r="1" fill="%s" stroke="%s" stroke-width=".105"/><path d="%s" fill="%s"/><circle r=".14" fill="#e9b455"/></g>'%(CREAM,CREAM,INK,star(.93),PLUM))
 MD.append('<g id="mark-puppet"><circle r="1" fill="%s" stroke="#fff6dd" stroke-width=".34" stroke-opacity=".6"/><circle r="1" fill="%s" stroke="%s" stroke-width=".13"/><path d="%s" fill="%s"/></g>'%(CREAM,CREAM,INK,star(.84,.36),PLUM))
+MD.append('<g id="mark-town"><circle r="1.12" fill="%s"/><circle r=".74" fill="#2a1b1a"/></g>'%CREAM)
 MD.append('<g id="mark-seat"><circle r="1.06" fill="%s"/><circle r=".83" fill="%s" stroke="#2a1b1a" stroke-width=".155"/><circle r=".43" fill="#241419"/></g>'%(CREAM,CREAM))
 DUO={o:hx(p['duo']) for o,p in PAL.items()}
 def duo(a,b,v=''): 
@@ -121,7 +127,7 @@ def pie(os):
 def city(t,kind,mx,my,r,tx,ty,s=.0025,sp=2.5,sub=None,duo_=None,leader=True,w='Bold',at=None,now=None,lo=None,five=None): CITY.append(dict(lo=lo,five=five,now=now,t=t,kind=kind,m=(mx,my,r),x=tx,y=ty,s=s,sp=sp,sub=sub,duo=duo_,leader=leader,w=w,at=at))
 exec(open(repo('tools/townmarks.py')).read())
 def mark(c):
-    i={'C':'mark-capital','P':'mark-puppet','S':'mark-seat'}.get(c['kind']) or (lease(c['lo']) if c['kind']=='L' else enclave(c['lo']) if c['kind']=='E' else outpost(c['lo']) if c['kind']=='N' else pie(c['five']) if c['five'] else duo(*c['duo'])); x,y,r=c['m']; return '<use xlink:href="#%s" transform="translate(%s) scale(%s)"/>'%(i,fp((x,y)),n2(r,3))
+    i={'C':'mark-capital','P':'mark-puppet','S':'mark-seat','T':'mark-town'}.get(c['kind']) or (lease(c['lo']) if c['kind']=='L' else enclave(c['lo']) if c['kind']=='E' else outpost(c['lo']) if c['kind']=='N' else pie(c['five']) if c['five'] else duo(*c['duo'])); x,y,r=c['m']; return '<use xlink:href="#%s" transform="translate(%s) scale(%s)"/>'%(i,fp((x,y)),n2(r,3))
 CG=[]; LD=[]; SEEN={}
 for c in CITY:
     n=len(c['t']); x,y,r=c['m']; pos=[((i-(n-1)/2)*c['sp'],0,0) for i in range(n)]; hw=(n-1)/2*c['sp']+c['s']*1000*.5; hh=c['s']*1000*.5
