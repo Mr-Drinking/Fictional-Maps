@@ -1,4 +1,4 @@
-"""geometry, last stage: small islands of the West Indies, the Lesser Sundas and the oceans, British Honduras and the Miskito Kingdom, the divisions of Spanish South America, the African frontiers that only the Great War moved, and the border along the Suez canal. Works on data/geometry.json itself and may be run again and again
+"""geometry, last stage: small islands of the West Indies, the Lesser Sundas and the oceans, British Honduras and the Miskito Kingdom, the divisions of Spanish South America, the African frontiers that only the Great War moved, the border along the Suez canal, and the rivers between the United States and Mexico. Works on data/geometry.json itself and may be run again and again
 (run.py islands); whoever holds an island before, it ends up with the owner named here."""
 import math
 from shapely.geometry import Point,Polygon,MultiPolygon,LineString,box
@@ -83,10 +83,11 @@ def check(G):
     want=dict(WEST); want.update({n:(outline(c,at,k).representative_point().coords[0],o) for n,(c,at,k,o) in NEW.items()}); want.update({'圣马丁（法）':(MARTIN[0],'FR'),'圣马丁（荷）':(MARTIN[1],'NL')})
     want.update({'龙目':((1151.1,383.0),'NL'),'松巴哇':((1155.4,383.5),'NL'),'松巴':((1165.1,387.2),'NL'),'萨武':((1172.6,390.5),'NL'),'韦塔':((1189.8,379.5),'NL'),'坎格安':((1147.2,376.0),'NL'),
                  '弗洛勒斯':((1168.0,382.6),'PT'),'阿洛':((1183.7,381.5),'PT'),'西帝汶':((1180.0,388.6),'PT'),'东帝汶':((1187.5,383.8),'PT'),'洪都拉斯':((352.1,224.9),'GB'),'米斯基托王国':((371.0,239.5),'GB'),'葡属几内亚':((638.0,300.0),'PT'),'米斯基托以西':((367.5,237.5),'ES'),'马那瓜':((362.5,244.6),'ES'),'佩滕':((346.7,226.1),'ES'),'尤卡坦':((353.3,215.7),'ES'),'阿克里':((433.0,330.0),'ES'),'圣多明各':((423.0,217.5),'US'),'圣多曼格':((415.5,217.0),'FR'),
-                 '奥祖':((765.95,260.55),'FR'),'萨拉':((783.1,261.1),'GB'),'欧韦纳特':((794.9,260.1),'GB'),'贾格布卜':((793.55,226.77),'GB'),'库夫拉':((788.85,250.75),'IT'),'加特':((737.8,247.3),'IT'),'图莫以北':((754.0,255.5),'IT'),'基斯马尤':((863.2,350.2),'GB'),'摩加迪沙':((872.8,340.0),'IT')}); want.update({n:(at,b) for n,(at,b,_) in BANKS.items()})
+                 '奥祖':((765.95,260.55),'FR'),'萨拉':((783.1,261.1),'GB'),'欧韦纳特':((794.9,260.1),'GB'),'贾格布卜':((793.55,226.77),'GB'),'库夫拉':((788.85,250.75),'IT'),'加特':((737.8,247.3),'IT'),'图莫以北':((754.0,255.5),'IT'),'大弯以西':((291.0,173.4),'ES'),'大弯以东':((295.8,175.4),'US'),'基斯马尤':((863.2,350.2),'GB'),'摩加迪沙':((872.8,340.0),'IT')}); want.update({n:(at,b) for n,(at,b,_) in BANKS.items()})
     want.update({k+str(i):(q.representative_point().coords[0],o) for k,o in OCEAN.items() for i,q in enumerate(polys(ocean(k)))})
     for n,(p,o) in want.items(): assert owner(G,p)==o,(n,owner(G,p),o)
     assert all(G[o].distance(Point(p))<.01 for o in('GB','OT') for p in SUEZ),'苏伊士运河不在英奥分界上'
+    assert all(G[o].boundary.distance(Point(p))<.001 for o in('US','ES') for p in RIO+COLORADO),'格兰德河、科罗拉多河不在美西分界上'
     return len(want)
 # Brazil ends in the south-west where Spain and Portugal drew the line in 1777 (San Ildefonso): up the Madeira to a point halfway to the Amazon, thence west to the Javari. Acre became Brazilian only in 1903
 MADEIRA=[(442.9,332.65),(444.7,332.1),(446.4,330.5),(448.5,328.8),(450.1,327.7),(451.1,326.4),(452.6,325.6),(452.5,324.1)]; JAVARI=(409.62,323.2)
@@ -151,5 +152,24 @@ def africa(F):
     if not any(n=='朱巴河' for n,*_ in F['riv']): F['riv'].append(('朱巴河',None,JUBA))
 def suez(F):
     for n,(at,b,z) in BANKS.items(): cede(F['G'],n,at,b,z)
+# The United States and Mexico part along two rivers, both after Natural Earth, evened out like the other rivers (gt.py): the Rio Grande from 31 47 N above El Paso to the Gulf, and the Colorado for the few miles below Yuma.
+# The base map only had chords between corners of provinces, up to .4 off. Both countries take these very points. Each river stands between two corners the border had before: the last one on land and the next one on land or coast
+RIO=[(282.62,163.54),(283.19,163.77),(283.6,164.49),(283.93,164.89),(284.76,165.32),(287.03,167.49),(287.86,167.91),(288.42,168.33),(288.84,168.75),(289.17,169.57),(289.72,170.44),(289.71,171.13),(289.82,171.59),(290.36,172.68),(290.54,172.9),(290.94,173.23),(291.44,173.44),(292.26,174.18),(293.2,174.48),(293.55,174.78),
+     (294.14,175.01),(294.75,175.44),(295.36,175.63),(295.78,175.6),(296.37,174.9),(296.75,174.62),(296.75,174.31),(297.01,173.5),(297.52,172.52),(297.79,172.37),(298.56,172.21),(298.9,171.85),(299.08,171.84),(299.8,172.12),(300.8,172.14),(301.58,172.25),(301.95,172.17),(302.44,172.31),(302.93,172.95),(303.17,173.03),
+     (303.35,173.35),(303.84,173.64),(304.15,174.02),(304.89,174.58),(305.38,175.23),(305.58,175.93),(305.93,176.47),(306.14,177.01),(306.62,177.74),(306.71,178.16),(306.95,178.73),(307.72,179.35),(308.34,180.27),(308.65,180.86),(309.16,181.36),(309.63,181.55),(309.83,181.73),(310.0,182.28),(309.93,182.86),(310.16,183.32),
+     (310.15,183.98),(310.88,184.97),(311.22,186.04),(311.44,186.33),(311.56,186.69),(312.65,186.95),(313.17,187.37),(314.12,187.59),(314.68,188.03),(314.95,188.16),(315.58,188.24),(316.44,188.22),(317.03,188.36),(317.62,188.82),(318.07,189.07),(318.22,189.07),(318.37,188.84),(318.62,188.71),(318.81,188.68)]
+COLORADO=[(250.69,159.41),(250.6,159.62),(250.43,159.86),(250.39,160.14),(250.33,160.34)]
+MEXICO={'格兰德河':(RIO,(280.45,163.33),{'US':(319.02,188.58),'ES':None}),'科罗拉多河':(COLORADO,(249.73,159.38),{'US':(259.01,163.34),'ES':(259.01,163.34)})}
+def follow(p,line):
+    """polygon p with its outline laid along line, between the corners nearest to the two ends of line"""
+    c=[q[:2] for q in p.exterior.coords[:-1]]; n=len(c); i,j=[min(range(n),key=lambda k:math.dist(c[k],q)) for q in(line[0],line[-1])]; assert max(math.dist(c[i],line[0]),math.dist(c[j],line[-1]))<.02,(c[i],c[j]); l=LineString(line)
+    arc=lambda a,b:[c[(a+k)%n] for k in range((b-a)%n+1)]; near=lambda q:max(l.distance(Point(v)) for v in q)<1; a,b=arc(i,j),arc(j,i); assert near(a)!=near(b)
+    q=Polygon(line+b[1:-1] if near(a) else line[::-1]+a[1:-1],p.interiors); assert q.is_valid; return q
+def mexico(F):
+    G=F['G']
+    for n,(river,west,east) in MEXICO.items():
+        for o,e in east.items():
+            line=[west]+river+([e] if e else []); P=polys(G[o]); i=min(range(len(P)),key=lambda k:P[k].exterior.distance(Point(west)) if P[k].area>20 else 99); q=follow(P[i],line); print(n,o,round(q.area-P[i].area,2)); P[i]=q; G[o]=MultiPolygon(P)
+        F['riv']=[r for r in F['riv'] if r[0]!=n]+[(n,None,river)]
 if __name__=='__main__':
-    F=geomio.load(); islands(F['G']); [colony(F,p) for p in COLONY]; acre(F); spain(F); africa(F); suez(F); check(F['G']); geomio.save(F); print('written')
+    F=geomio.load(); islands(F['G']); [colony(F,p) for p in COLONY]; acre(F); spain(F); africa(F); suez(F); mexico(F); check(F['G']); geomio.save(F); print('written')
