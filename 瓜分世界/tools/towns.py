@@ -85,14 +85,16 @@ ENCLAVE=[('三门湾',121.65,29.10,'IT'),('直布罗陀',-5.35,36.14,'GB')]
 # French since the exchange for the Casamance (islands.py): seat of a member of the Indochinese federation, a dot like the others (polities.py, INDOCHINA). It stands last, where it stood as an enclave, so that the automatic lettering moves no other name
 MACAO=[('澳门',113.55,22.2,'FR')]
 # --- towns whose marker and lettering are set by hand (map units): islands so small that the marker stands beside them and not on top, and seats added later.
-# name, kind, owner, marker (x, y), centre of the name
+# name, kind, owner, marker (x, y), centre of the name. Each is tied to its marker by a leader, except those of UNLED: there the name stands against its own marker or island,
+# and a stroke so short tells nothing
+UNLED=set('勒威克 威廉斯塔德 巴斯特尔 法兰西堡 圣乔治 布里奇敦 罗索 卡斯特里 金斯顿 克拉伦代克'.split())
 HANDSET=[('博拉马','P','PT',(637.05,302.95),(631.9,305.4)),('伯利兹','P','GB',(354,223.2),(360.4,223.2)),('布卢菲尔兹','P','GB',(371.9,244.6),(379.51,244.9)),
- ('夏洛特阿马利亚','P','SC',(444.55,219.75),(439.2,215.3)),('威廉斯塔德','P','NL',(428.1,246.3),(437.7,247.5)),
- ('圣约翰','P','GB',(457.8,225.6),(462.12,225.7)),('巴斯特尔','P','FR',(456.15,230.9),(450.58,231.3)),('法兰西堡','P','FR',(458.2,235.8),(452.58,235.8)),
- ('圣乔治','P','GB',(455.95,246.4),(451.28,246.5)),('布里奇敦','P','GB',(464.6,243),(471.02,243.3)),]
+ ('夏洛特阿马利亚','P','SC',(444.55,219.75),(439.2,215.3)),('威廉斯塔德','P','NL',(428.1,246.3),(433.2,247.4)),
+ ('圣约翰','P','GB',(457.8,225.6),(462.12,225.7)),('巴斯特尔','P','FR',(456.15,230.9),(450.88,231.3)),('法兰西堡','P','FR',(458.2,235.8),(452.88,235.8)),
+ ('圣乔治','P','GB',(455.95,246.4),(451.58,246.5)),('布里奇敦','P','GB',(464.6,243),(469.9,243.4)),]
 HANDSET+=[('旧金山','T','US',(220.95,137.35),(224.5,137.7)),
- ('罗索','S','GB',(457.35,232.6),(462.7,233.35)),('卡斯特里','S','GB',(458.95,238.3),(453.5,238.2)),('金斯顿','S','GB',(458.35,242.7),(454.3,244.4)),
- ('奥拉涅斯塔德','S','NL',(425,242.75),(426.6,241.1)),('克拉伦代克','S','NL',(431.95,244.75),(438.1,243.4)),
+ ('罗索','S','GB',(457.35,232.6),(454.4,233.35)),('卡斯特里','S','GB',(458.95,238.3),(453.8,238.2)),('金斯顿','S','GB',(458.35,242.7),(454.3,242.6)),
+ ('奥拉涅斯塔德','S','NL',(425,242.75),(426.6,241.1)),('克拉伦代克','S','NL',(431.95,244.75),(437.6,243.5)),
  ('大洋岛','P','GB',(1358.40,353.75),(1358.40,356.14))]
 # the eastern end of the joint ground of Peking and Tientsin (jingjin.py); Japan is only the nearest owner
 HANDSET+=[('山海关','T','JP',(1164.30,180.66),(1167.95,181.6))]
@@ -100,6 +102,9 @@ HANDSET+=[('山海关','T','JP',(1164.30,180.66),(1167.95,181.6))]
 HANDSET+=[('赣州','S','GB',(1145.6,243.9),(1145.75,245.75)),('定海','P','GB',(1175.05,225.35),(1178.45,225.35))]
 # the seat of the Ionian Islands, and that of Cabinda, a colony apart from Angola
 HANDSET+=[('科孚','P','GB',(772.7,182.45),(769.55,182.45)),('卡宾达','P','PT',(745.9,370.2),(741.4,370.4))]
+# Hungary: seats of its districts of 1850-1860 (Pressburg, Kaschau; Pest has the star) and Temesvar, seat of the Voivodeship and the Banat. Oedenburg and Grosswardein
+# are left off: their places are taken by the names of Budapest and of Hungary
+HANDSET+=[('普勒斯堡','S','AH',(764.67,141.62),(769.5,141.6)),('卡绍','S','AH',(780.83,138.72),(783.6,138.7)),('特默斯发','S','AH',(780.72,153.34),(785.5,153.35))]
 # seats of the islands named on the sheet of 30 Dec: star for a colony, dot for a district
 HANDSET+=[
  ('詹姆斯敦','P','GB',(675.04,411.53),(675,409.16)),
