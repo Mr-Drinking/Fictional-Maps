@@ -30,7 +30,7 @@ def run(G,F,LAB,CF,HYD,special,path_pos,extra=[],nodes=[],out=repo('work/place.j
         else: s=.0023; r=.8
         if kind=='P': r=max(.94,min(1.06,r*1.2))
         if kind=='S': r=.68; s=min(s,.0022)
-        if kind=='C': r=max(1.25,r)
+        if kind=='C': r=1.48; s=.0029
         q=(round(q[0]+ADJ.get(t,(0,0))[0],2),round(q[1]+ADJ.get(t,(0,0))[1],2))
         X.append(dict(t=t,k=kind,m=(q[0],q[1],.6 if kind=='S' else round(r,2)),s=.00192 if kind=='S' else round(s,5),w='SemiBold' if kind=='S' else 'Bold'))
     for t,(lo,la) in STAR_NEW.items():

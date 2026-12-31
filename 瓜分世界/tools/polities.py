@@ -8,7 +8,7 @@
    or if the country itself is divided between powers (Kwangtung and Kwangsi, British to the north and French to the south);
    whether the owner is the historical one does not matter. A group of islands takes it once, at the name of the group."""
 def _t(s): return dict(e.strip().split('=') for e in s.replace('\n',' ').split(' ') if e.strip())
-COUNTRY='联合王国 法兰西 德意志帝国 俄罗斯帝国 奥斯曼帝国 意大利 西班牙 葡萄牙 尼德兰 比利时 瑞士联邦 斯堪的纳维亚联邦 美利坚合众国 大日本帝国'.split()
+COUNTRY='联合王国 法兰西 德意志帝国 俄罗斯帝国 奥斯曼帝国 意大利 西班牙 葡萄牙 尼德兰 比利时 瑞士 斯堪的纳维亚联邦 美利坚合众国 大日本帝国'.split()
 # dependency = its seat
 SEAT=_t('''
 加拿大自治领=渥太华 纽芬兰=圣约翰斯 百慕大=汉密尔顿 巴哈马=拿骚 牙买加=金斯敦 特立尼达=西班牙港 英属圭亚那=乔治敦 洪都拉斯=伯利兹 米斯基托王国=布卢菲尔兹 英属背风群岛=圣约翰 英属向风群岛=圣乔治 巴巴多斯=布里奇敦 福克兰群岛=斯坦利 圣赫勒拿=詹姆斯敦
