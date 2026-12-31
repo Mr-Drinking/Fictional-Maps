@@ -37,6 +37,10 @@ import arabia
 print('Arabia checked',arabia.check(B.F))
 for t,k,*_ in HANDSET: assert any(c['sid']==t and c['k']==k for c in R),t
 assert (B.POW['Goa_1'],B.POW['French_India_1'])==('PT','FR')
+# every town wears the marker and the lettering of its rank; the small stars are those of SMALL_AT and no others
+from towns import rank,SMALL_AT
+odd=[(c['t'],c['k'],c['m'][2],c['s'],c['w']) for c in R if (c['m'][2],c['s'],c['w'])!=rank(c['sid'],c['k'])]; assert not odd,('符号或字号与等级不符',odd)
+assert SMALL_AT<={c['sid'] for c in R if c['k']=='P'},'小号只用于星标'
 # --- the rules of polities.py
 from polities import COUNTRY,SEAT,APART,JOINT,STATE,TITLE,PREFIX,OWNED
 ground=lambda l:[p[:2] for p in l['pts']] if l['pts'] else [(l['x'],l['y'])]

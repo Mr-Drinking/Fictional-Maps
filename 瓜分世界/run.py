@@ -22,6 +22,7 @@
   译名                            tools/oldnames.py
   城市：增减、坐标、星或圆点      tools/towns.py（印度飞地也在这里，改后需重算国界）；共管城市在 tools/townmarks.py
   京津五国共管区：走向、宽度      tools/jingjin.py（改后跑 jingjin）
+  各等级的符号大小、字号、字重    tools/towns.py 的 RANK（一级一行，别处不另设；地方太挤的小岛用小号，列在 SMALL_AT）
   填空的省会与普通城市            tools/towns.py 的 MORE（按次序找空位，放不下的在 run.py svg 时列出）；规则在 tools/fill.py
   加勒比、小巽他各岛的归属，西属南美洲的分界，非洲几处没有大战就不会改的界线，苏伊士运河，美国与墨西哥之间的格兰德河、科罗拉多河  tools/islands.py（改后跑 islands）；小岛的符号与题字在 tools/towns.py 的 HANDSET
   波斯三家的分界、希瓦、布哈拉、卡拉特  tools/midasia.py（改后跑 midasia）

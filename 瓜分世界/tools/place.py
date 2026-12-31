@@ -10,9 +10,10 @@ from towns import *
 from oldnames import tr,plain,note
 from geoall import geo
 def run(G,F,LAB,CF,HYD,special,path_pos,extra=[],nodes=[],out=repo('work/place.json'),seed=5,verbose=True):
-    """special: list of dict(t,m=(x,y,r),sub,duo,s)"""
+    """special: list of dict(t,m=(x,y),sub,duo)"""
     own=lambda p,o=None: min((g.distance(Point(p)),k) for k,g in G.items())
     CFd={e['t']:e for e in CF}; X=[]; moved=[]
+    def put(t,k,q,**v): r,s,w=rank(t,k); X.append(dict(t=t,k=k,m=(q[0],q[1],r),s=s,w=w,**v))          # marker and lettering by rank alone
     def snap(t,p):
         # keep a marker on its own land
         d,o=own(p)
@@ -26,22 +27,16 @@ def run(G,F,LAB,CF,HYD,special,path_pos,extra=[],nodes=[],out=repo('work/place.j
             m=e['m']; dm,om=own(m[:2]); off=math.dist(q,m[:2])
             if d>1.2 or (o!=om and dm<.8) or off>14 or (d>.25 and dm<.05 and off<4): q=(m[0],m[1])      # the base map moved this island: trust the old marker
             elif off>.8: moved.append((round(off,1),t))
-            s=e['p'][2]; r=m[2]
-        else: s=.0023; r=.8
-        if kind=='P': r=max(.94,min(1.06,r*1.2))
-        if kind=='S': r=.68; s=min(s,.0022)
-        if kind=='C': r=1.48; s=.0029
         q=(round(q[0]+ADJ.get(t,(0,0))[0],2),round(q[1]+ADJ.get(t,(0,0))[1],2))
-        X.append(dict(t=t,k=kind,m=(q[0],q[1],.6 if kind=='S' else round(r,2)),s=.00192 if kind=='S' else round(s,5),w='SemiBold' if kind=='S' else 'Bold'))
+        put(t,kind,q)
     for t,(lo,la) in STAR_NEW.items():
-        q,d,o=snap(t,geo(lo,la)); q=(round(q[0]+ADJ.get(t,(0,0))[0],2),round(q[1]+ADJ.get(t,(0,0))[1],2)); r,s=BIG.get(t,(.94,.0021)); X.append(dict(t=t,k='P',m=(*q,r),s=s,w='Bold'))
+        q,d,o=snap(t,geo(lo,la)); q=(round(q[0]+ADJ.get(t,(0,0))[0],2),round(q[1]+ADJ.get(t,(0,0))[1],2)); put(t,'P',q)
     for L in(HAND,WORLD):
         for t,lo,la in L:
-            q,d,o=snap(t,geo(lo,la)); q=(round(q[0]+ADJ.get(t,(0,0))[0],2),round(q[1]+ADJ.get(t,(0,0))[1],2)); X.append(dict(t=t,k='P',m=(*q,.94),s=.0021,w='Bold') if t in KIND_P else dict(t=t,k='S',m=(*q,.6),s=.00192 if L is HAND else .0019,w='SemiBold'))
-    for t,lo,la,o_ in LEASE: q,d,o=snap(t,geo(lo,la)); X.append(dict(t=t,k='L',lo=o_,m=(round(q[0]+ADJ.get(t,(0,0))[0],2),round(q[1]+ADJ.get(t,(0,0))[1],2),.8),s=.0020,w='SemiBold'))
-    for t,lo,la,o_ in INDIA: q,d,o=snap(t,geo(lo,la)); X.append(dict(t=t,k='N',lo=o_,m=(round(q[0]+ADJ.get(t,(0,0))[0],2),round(q[1]+ADJ.get(t,(0,0))[1],2),.72),s=.0019,w='SemiBold'))
-    for t,lo,la,o_ in ENCLAVE: q,d,o=snap(t,geo(lo,la)); X.append(dict(t=t,k='E',lo=o_,m=(round(q[0]+ADJ.get(t,(0,0))[0],2),round(q[1]+ADJ.get(t,(0,0))[1],2),.94),s=.0021,w='Bold'))
-    for c in special: X.append(dict(c,k='D'))
+            q,d,o=snap(t,geo(lo,la)); q=(round(q[0]+ADJ.get(t,(0,0))[0],2),round(q[1]+ADJ.get(t,(0,0))[1],2)); put(t,'P' if t in KIND_P else 'S',q)
+    for k,L in(('L',LEASE),('N',INDIA),('E',ENCLAVE)):
+        for t,lo,la,o_ in L: q,d,o=snap(t,geo(lo,la)); put(t,k,(round(q[0]+ADJ.get(t,(0,0))[0],2),round(q[1]+ADJ.get(t,(0,0))[1],2)),lo=o_)
+    for c in special: put(c['t'],'D',c['m'],**{a:v for a,v in c.items() if a not in('t','m')})
     for c in X:
         if c['t'] in TEXT_AT: c['fix']=TEXT_AT[c['t']]
         c['sid']=c['t']; c['t']=tr(c['t']); c['now']=note(c['sid'])
@@ -70,7 +65,7 @@ def run(G,F,LAB,CF,HYD,special,path_pos,extra=[],nodes=[],out=repo('work/place.j
     MK=[Point(c['m'][0],c['m'][1]).buffer(c['m'][2]*(1 if c['k']!='S' else .95)) for c in X]+[Point(p).buffer(2.4) for p in nodes]; TM=STRtree(MK); LG=[(o,g) for o,g in G.items()]; TL=STRtree([g for o,g in LG])
     clash=[(c['t'],GN[j],round(GB_[j].intersection(MK[i]).area/MK[i].area,2)) for i,c in enumerate(X) for j in TG.query(MK[i]) if GB_[j].intersection(MK[i]).area>.06*MK[i].area]
     if verbose: print('towns',len(X),'moved',sorted(moved,reverse=True)[:12],len(moved)); print('markers under lettering',clash)
-    for t,k,o_,m,p,*_ in HANDSET: n=len(tr(t)); h=.95; w=n*1.05; GB_.append(Box(p[0]-w,p[1]-h,p[0]+w,p[1]+h+(1.6 if _ and _[0] else 0))); GN.append(tr(t)); MK.append(Point(m[:2]).buffer(m[2]))          # the hand-set towns keep others away
+    for t,k,o_,m,p,*_ in HANDSET: r_,s_,w_=rank(t,k); n=len(tr(t)); h=s_*500; w=n*s_*1000*.5526; GB_.append(Box(p[0]-w,p[1]-h,p[0]+w,p[1]+h+(1.6 if _ and _[0] else 0))); GN.append(tr(t)); MK.append(Point(m).buffer(r_))          # the hand-set towns keep others away
     TG=STRtree(GB_); TM=STRtree(MK)
     # candidates
     def nin(k,b,pts):
@@ -139,8 +134,8 @@ def run(G,F,LAB,CF,HYD,special,path_pos,extra=[],nodes=[],out=repo('work/place.j
         d=dict(c); d.update(x=p[0],y=p[1],leader=ring>0); res.append(d)
         if c['sid'] in TEXT_MOVE: d.update(x=TEXT_MOVE[c['sid']][0],y=TEXT_MOVE[c['sid']][1],leader=False)
     for t,k,o_,m,p,*v in HANDSET:
-        d,o=own(m[:2]); assert o==o_ and d<.9 or k=='D' and G[v[1][0]].distance(Point(m[:2]))<.9>G[v[1][1]].distance(Point(m[:2])),(t,o,d)
-        res.append(dict(t=tr(t),sid=t,k=k,lo=o_,m=m,s=.0019 if k!='T' else .00178,w='SemiBold' if k in('N','T') else 'Bold',now=note(t),own=o_,x=p[0],y=p[1],leader=True,**(dict(sub=v[0] and tr(v[0]),duo=v[1]) if v else {})))
+        d,o=own(m); assert o==o_ and d<.9 or k=='D' and G[v[1][0]].distance(Point(m))<.9>G[v[1][1]].distance(Point(m)),(t,o,d); r,s,w=rank(t,k)
+        res.append(dict(t=tr(t),sid=t,k=k,lo=o_,m=(*m,r),s=s,w=w,now=note(t),own=o_,x=p[0],y=p[1],leader=True,**(dict(sub=v[0] and tr(v[0]),duo=v[1]) if v else {})))
     from fill import fill
     res+=fill(res,snap,geo,GB_,HB,lambda b:nin(kB,b,BP),lambda b:nin(kC,b,CO),G,nodes,verbose)
     if verbose: bad.sort(reverse=True,key=lambda b:b[0]+sum(w for _,w in b[3])); print('total cost',round(tot,1),'difficult',len(bad)); print(bad[:70])
