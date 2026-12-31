@@ -83,6 +83,19 @@ old_='Type outlines from Noto Serif CJK SC,'; assert old_ in S2; S2=S2.replace(o
 EQ=lambda d,dd:('<path d="%s" fill="none" stroke="#fcf1ce" stroke-width="1.14" opacity=".55"/><path d="%s" fill="none" stroke="#8b6033" stroke-width=".65" stroke-dasharray="6 6" opacity=".54"/><path d="%s" opacity=".54" stroke="#886644" stroke-width=".11"/>'%(d,d,dd))
 old_=EQ('M0 350H1400','M0 349.45H1400M0 350.55H1400'); assert old_ in S2
 S2=S2.replace(old_,EQ('M0 349H318M604 349H1400M352 294.2H548','M0 348.45H318M0 349.55H318M604 348.45H1400M604 349.55H1400M352 293.65H548M352 294.75H548'),1)
+# ------------------------------------------------------------------ stacking order, from the bottom: tints, grid, lines, pictures and lettering, the paper itself
+def lift(i,j):
+    '''cut out of the drawing everything from <g id="i"> up to <g id="j">'''
+    global S2; a=S2.index('<g id="%s"'%i); b=S2.index('<g id="%s"'%j); part=S2[a:b]; S2=S2[:a]+S2[b:]; return part
+def put(part,before):
+    global S2; a=S2.index(before); S2=S2[:a]+part+S2[a:]
+# grid and equator run over the colours of the countries, under every frontier and coast
+put(lift('grid','paper'),'<g id="keyline"')
+# the pale glow behind the title is a tint of the sea: under the islands and their names
+m=re.search(r'<ellipse [^>]*fill="url\(#chalk\)"[^>]*/>\s*',S2[S2.index('<g id="cartouche"'):S2.index('<g id="key"')]); GLOW=m.group(0); assert S2.count(GLOW)==1
+S2=S2.replace(GLOW,''); put('<g id="cartouche-glow">'+GLOW+'</g>\n','<g id="political"')
+# folds, stains, grain and the darkened edges belong to the sheet, so they lie over everything printed on it
+put(lift('paper','winds'),'</svg>')
 open(OUT,'w',encoding='utf-8').write(S2); print(OUT,len(S2.encode())/1e6,'MB')
 import xml.dom.minidom,xml.etree.ElementTree as ET
 T=ET.parse(OUT); ids=[e.get('id') for e in T.iter() if e.get('id')]; dup=[i for i,c in collections.Counter(ids).items() if c>1]; ref=set(re.findall(r'xlink:href="#([^"]+)"',S2))|set(re.findall(r'url\(#([^)]+)\)',S2)); print('duplicate ids',dup,'missing refs',[r for r in ref if r not in set(ids)])
