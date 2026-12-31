@@ -40,7 +40,8 @@ def add(t,o,x,y,th,s,sp,k=0,mode='a',w='SemiBold',pts=None): LAB.append(dict(t=t
 DROP={'海地','圣多明各','葡属帝汶','日属台湾','法属印度支那联邦','南非联邦','美利坚合众国','云南','塞拉利昂','厄立特里亚','英属波斯','英属广西','巴林','瑞士','奥匈帝国','英属也门','科威特','美索不达米亚','西南军政监','中华民国维新政府','华北防共自治政府','大满洲帝国','英属马来亚','汉志','荷兰','意大利','大日本帝国','美属菲律宾','尼亚萨兰','卡塔尔','阿西尔','特鲁西尔诸邦','贵州','英属广东','巴尔干','斯堪的纳维亚联邦','罗德西亚',
       '古巴','利比里亚','关岛','萨摩亚','新赫布里底','摩洛哥','葡属安哥拉','英属尼日利亚','意属利比亚','日属朝鲜','英属索科特拉','英属新几内亚','巴布亚','西属几内亚',
       '斐济','毛里求斯','冈比亚','留尼汪','塔希提','百慕大','巴哈马','英属埃及','英属内志','锡金','阿富汗',
-      '巴西王国','新格拉纳达','拉普拉塔','西属中美洲','布哈拉埃米尔国','希瓦汗国','荷属东印度','突尼斯','西属秘鲁','西属智利','德属多哥','德属喀麦隆','尼泊尔','不丹','阿曼'}
+      '巴西王国','新格拉纳达','拉普拉塔','西属中美洲','布哈拉埃米尔国','希瓦汗国','荷属东印度','突尼斯','西属秘鲁','西属智利','德属多哥','德属喀麦隆','尼泊尔','不丹','阿曼',
+      '西属撒哈拉','马耳他','阿尔及利亚'}
 # regions inside a homeland or a dependency, without a border of their own, are not lettered (the rule is in polities.py)
 DROP|={'巴塔哥尼亚','哈萨','穆桑代姆','北海道'}
 SHIFT={'英属印度支那':(-2.6,.2),'英属索马里兰':(2.0,-.4),'波多黎各':(-6.6,2.0),'德属西南非':(-1.6,0),'巴拿马':(0,0)}
@@ -77,9 +78,9 @@ for l in LAB:
     q=nearest_points(G[l['o']],Point(l['x'],l['y']))[0]; l['sp']=round(sp,2); l['k']=0; l['th']=0 if l['mode']=='a' and abs(l['th'])<9 else l['th']
     if abs(q.x-l['x'])>1.2*l['s']*1000: l['x']=round(l['x']+math.copysign(d,q.x-l['x']),2)
 LABG=[]
-# St Martin is half French, half Dutch: its name takes neither colour, the island itself is drawn in both. The joint ground of Peking and Tientsin belongs to five powers: its name is inked like the second lines of the other joint towns.
+# The joint ground of Peking and Tientsin belongs to five powers: its name is inked like the second lines of the other joint towns.
 # ink, colour of the rim, its width and opacity
-INKED={'圣马丁':('#33302c','#f4f2e2',89,.47),'五国共管':('#3a2224','#fdf3d8',215,.8)}
+INKED={'五国共管':('#3a2224','#fdf3d8',215,.8)}
 order=sorted(LAB,key=lambda l:-l['s'])
 for l in order:
     pts_=[(a_,b_) for a_,b_,*c_ in l['pts']] if l['pts'] else [(l['x']+u*math.cos(math.radians(l['th']))-v*math.sin(math.radians(l['th'])),l['y']+u*math.sin(math.radians(l['th']))+v*math.cos(math.radians(l['th']))) for u,v,r in path_pos(len(l['t']),l['sp'],l['k'],l['mode'],l['th'])]
