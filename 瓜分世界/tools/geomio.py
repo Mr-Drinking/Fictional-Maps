@@ -12,7 +12,7 @@ from shapely.geometry import Polygon,MultiPolygon
 from shapely.validation import explain_validity
 from paths import repo
 FILE=os.environ.get('GEOMETRY_JSON') or repo('data/geometry.json'); ND=6
-SOURCES='Country outlines: MapChart (mapchart.net), CC BY-SA 4.0. Corrected frontiers: Natural Earth 1:10m (public domain). Chinese provinces and prefectures of 1911: CHGIS V5 and V6 (Harvard and Fudan), academic and non-commercial use. Course of the Whangpoo and northern frontier of Greece: OpenStreetMap contributors (ODbL).'
+SOURCES='Country outlines: MapChart (mapchart.net), CC BY-SA 4.0. Corrected frontiers: Natural Earth 1:10m (public domain). Chinese provinces and prefectures of 1911: CHGIS V5 and V6 (Harvard and Fudan), academic and non-commercial use. Course of the Whangpoo, northern frontier of Greece and limits of Olivenza: OpenStreetMap contributors (ODbL).'
 polys=lambda g:[g] if g.geom_type=='Polygon' else [p for p in g.geoms if p.geom_type=='Polygon']
 def num(v): t=('%.*f'%(ND,v)).rstrip('0').rstrip('.'); return '0' if t=='-0' else t
 def pack(L): return ' '.join(num(p[0])+','+num(p[1]) for p in L)

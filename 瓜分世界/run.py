@@ -11,7 +11,7 @@
                                   下载底图资料；没有 Shanggu Serif 字体时加 fonts
   python3 run.py geometry         从头重算国界，写回 data/geometry.json（先 fetch）
   python3 run.py jingjin          只重划京津五国共管区，写回 data/geometry.json
-  python3 run.py islands          只重划各处小岛、西属南美洲的分界、非洲的战前界线与美墨河界，写回 data/geometry.json
+  python3 run.py islands          只重划各处小岛、西属南美洲的分界、非洲的战前界线、美墨河界、巴统、伊德尔与奥利文萨，写回 data/geometry.json
   python3 run.py midasia          只重划波斯、希瓦、布哈拉、卡拉特的分界，写回 data/geometry.json
   python3 run.py arabia           只重划阿拉伯各国的分界，写回 data/geometry.json
   python3 run.py yangtze          只做长江下游的英日互换（苏北、宁波舟山、赣州一带）与上海的英日分界，写回 data/geometry.json（先 fetch）
@@ -27,7 +27,7 @@
   京津五国共管区：走向、宽度      tools/jingjin.py（改后跑 jingjin）
   各等级的符号大小、字号、字重    tools/towns.py 的 RANK（一级一行，别处不另设；地方太挤的小岛用小号，列在 SMALL_AT）
   填空的省会与普通城市            tools/towns.py 的 MORE（按次序找空位，放不下的在 run.py svg 时列出）；规则在 tools/fill.py
-  加勒比、小巽他各岛的归属，西属南美洲的分界，非洲几处没有大战就不会改的界线，卡萨曼萨与澳门的对换，苏伊士运河，美国与墨西哥之间的格兰德河、科罗拉多河  tools/islands.py（改后跑 islands）；小岛的符号与题字在 tools/towns.py 的 HANDSET
+  加勒比、小巽他各岛的归属，西属南美洲的分界，非洲几处没有大战就不会改的界线，卡萨曼萨与澳门的对换，苏伊士运河，美国与墨西哥之间的格兰德河、科罗拉多河，桑给巴尔与伊奥尼亚群岛、巴统、伊德尔、奥利文萨归谁  tools/islands.py（改后跑 islands）；小岛的符号与题字在 tools/towns.py 的 HANDSET
   波斯三家的分界、希瓦、布哈拉、卡拉特  tools/midasia.py（改后跑 midasia）
   英奥在阿拉伯的分界，科威特、哈伊勒、内志、也门、卡塔尔  tools/arabia.py（改后跑 arabia）
   苏北、江浦六合、宁波舟山、赣州一带归谁，长江与黄浦江上的英日分界  tools/yangtze.py（界线取自府界和河道，不手描；改换地范围后跑 geometry，只改黄浦江跑 yangtze）

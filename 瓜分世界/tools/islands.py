@@ -1,14 +1,20 @@
-"""geometry, last stage: small islands of the West Indies, the Lesser Sundas and the oceans, British Honduras and the Miskito Kingdom, the divisions of Spanish South America, the African frontiers that only the Great War moved, the exchange of the Casamance for Macao, the border along the Suez canal, and the rivers between the United States and Mexico. Works on data/geometry.json itself and may be run again and again
+"""geometry, last stage: small islands of the West Indies, the Lesser Sundas and the oceans, British Honduras and the Miskito Kingdom, the divisions of Spanish South America, the African frontiers that only the Great War moved, the exchange of the Casamance for Macao, the border along the Suez canal, the rivers between the United States and Mexico, Zanzibar and the Ionian Islands, which are British, Batum, which is Ottoman, Igdir, which is Russian, and Olivenza, which is Portuguese. Works on data/geometry.json itself and may be run again and again
 (run.py islands); whoever holds an island before, it ends up with the owner named here."""
 import math
+from shapely import affinity
 from shapely.geometry import Point,Polygon,MultiPolygon,LineString,box
 from shapely.ops import unary_union,nearest_points
 import geomio,provinces
 from geoall import geo
 from geomio import polys
+from gt import smooth,despur
 # islands of the base map: a point on each (map units), its owner
 WEST={'圣托马斯与圣约翰':((445.7,220.0),'SC'),'圣克罗伊':((445.2,222.9),'SC'),'英属维尔京群岛':((447.0,220.0),'GB'),
       '阿鲁巴':((425.3,243.9),'NL'),'库拉索':((428.8,245.5),'NL'),'博奈尔':((431.5,245.5),'NL')}
+# islands that have changed hands since: a point on each, its owner. Zanzibar and Pemba are the British protectorate they became in 1890; Mafia stays German.
+# The Ionian Islands, British since 1815, never went to Greece (1864), which is only a principality here. Leukas is not in this list: see leukas()
+SINCE={'桑给巴尔':((850.93,372.78),'GB'),'奔巴':((852.84,369.03),'GB'),
+       '科孚':((774.71,182.83),'GB'),'凯法利尼亚':((777.98,188.7),'GB'),'扎金索斯':((778.89,190.79),'GB'),'基西拉':((787.56,198.0),'GB')}
 # whole island provinces of the base map -> owner
 OCEAN={'Easter_Island':'ES','Galapagos_Islands':'ES','New_Caledonia':'FR','Sao_Tome':'PT','Cocos_Islands':'GB','Christmas_Island':'GB','Attu_Island':'US'}
 def ocean(k): return unary_union([v for n,v in provinces.shapes().items() if n.rsplit('_',1)[0]==k])
@@ -39,7 +45,7 @@ def take(G,test,but=None):
     return out
 def put(G,o,P): G[o]=MultiPolygon(polys(G[o])+list(P))
 def islands(G):
-    for n,(p,o) in WEST.items():
+    for n,(p,o) in {**WEST,**SINCE}.items():
         if owner(G,p)==o: continue
         m=take(G,lambda q:q.contains(Point(p))); assert len(m)==1 and m[0].area<8,n; put(G,o,m)
     for k,o in OCEAN.items():
@@ -78,6 +84,18 @@ def colony(F,prov):
         q=nearest_points(cut.exterior,Point(c[e]))[0]; c=[(q.x,q.y)]+c if e==0 else c+[(q.x,q.y)]; F['dep'][k]=(n,o,c); print(n,c[0],c[-1])
     print(prov,round(cut.area,1),'cays',[round(q.area,2) for q in cays],'crumbs',[round(q.area,3) for q in crumbs])
 def owner(G,p): return next((o for o,g in G.items() if g.contains(Point(p))),None)
+# The base map leaves Leukas fast to the mainland and presses Corfu against it, which did not show while all of it was Ottoman. Leukas comes off as province Epirus_12 draws it;
+# both then stand a third of a map unit off their places, so that the coast lines, .29 wide together, leave water between them
+LEUKAS=(778.45,186.75); STRAIT=.25; LEUKAS_OFF=(-.28,-.08); CORFU_OFF=(-.34,.08); WATER=.38
+def corfu(G):
+    P=polys(G['GB']); i=next(i for i,p in enumerate(P) if p.contains(Point(SINCE['科孚'][0])))
+    if P[i].distance(G['OT'])<WATER: P[i]=affinity.translate(P[i],*CORFU_OFF); G['GB']=MultiPolygon(P); print('Corfu stands off',round(P[i].distance(G['OT']),2))
+def leukas(G):
+    if owner(G,LEUKAS)=='GB': return
+    z=next(q for q in polys(provinces.shapes()['Epirus_12']) if q.distance(Point(LEUKAS))<.1)
+    P=polys(G['OT']); i=next(i for i,p in enumerate(P) if p.contains(Point(LEUKAS)))
+    rest=polys(P[i].difference(z.buffer(.08,join_style='mitre'),grid_size=.001)); big=max(rest,key=lambda q:q.area); assert all(q.area<.05 for q in rest if q is not big),[q.area for q in rest]
+    isle=affinity.translate(max(polys(z.difference(big.buffer(STRAIT))),key=lambda q:q.area),*LEUKAS_OFF); P[i]=big; G['OT']=MultiPolygon(P); put(G,'GB',[isle]); print('Leukas -> GB',round(isle.area,2))
 def check(G):
     """nothing left out, everything with its owner"""
     want=dict(WEST); want.update({n:(outline(c,at,k).representative_point().coords[0],o) for n,(c,at,k,o) in NEW.items()}); want.update({'圣马丁（法）':(MARTIN[0],'FR'),'圣马丁（荷）':(MARTIN[1],'NL')})
@@ -85,7 +103,10 @@ def check(G):
                  '弗洛勒斯':((1168.0,382.6),'PT'),'阿洛':((1183.7,381.5),'PT'),'西帝汶':((1180.0,388.6),'PT'),'东帝汶':((1187.5,383.8),'PT'),'洪都拉斯':((352.1,224.9),'GB'),'米斯基托王国':((371.0,239.5),'GB'),'葡属几内亚':((638.0,300.0),'PT'),'米斯基托以西':((367.5,237.5),'ES'),'马那瓜':((362.5,244.6),'ES'),'佩滕':((346.7,226.1),'ES'),'尤卡坦':((353.3,215.7),'ES'),'阿克里':((433.0,330.0),'ES'),'圣多明各':((423.0,217.5),'US'),'圣多曼格':((415.5,217.0),'FR'),
                  '奥祖':((765.95,260.55),'FR'),'萨拉':((783.1,261.1),'GB'),'欧韦纳特':((794.9,260.1),'GB'),'贾格布卜':((793.55,226.77),'GB'),'库夫拉':((788.85,250.75),'IT'),'加特':((737.8,247.3),'IT'),'图莫以北':((754.0,255.5),'IT'),'大弯以西':((291.0,173.4),'ES'),'大弯以东':((295.8,175.4),'US'),'基斯马尤':((863.2,350.2),'GB'),'摩加迪沙':((872.8,340.0),'IT'),'卡萨曼萨':(CASAMANCE[0],'PT'),'卡萨曼萨河口':(BAR,None),'澳门':(MACAO,'FR'),'冈比亚河口以北':((636.5,293.5),'FR'),'冈比亚':((640.5,295.2),'GB')}); want.update({n:(at,b) for n,(at,b,_) in BANKS.items()})
     want.update({k+str(i):(q.representative_point().coords[0],o) for k,o in OCEAN.items() for i,q in enumerate(polys(ocean(k)))})
+    want.update(SINCE); want.update({'莱夫卡达':(LEUKAS,'GB'),'沃尼察':(geo(20.89,38.92),'OT'),'马菲亚':((852.87,379.96),'DE'),'巴统':(geo(*BATUM),'OT'),'胡洛':(geo(42.31,41.65),'OT'),'奥祖尔格蒂':(geo(42.0,41.92),'RU'),
+                 '阿哈尔齐赫':(geo(42.99,41.64),'RU'),'伊德尔':(geo(*SURMALU),'RU'),'图兹卢卡':(geo(43.66,40.04),'RU'),'多乌巴亚泽特':(geo(44.08,39.55),'OT'),'卡古兹曼':(geo(43.13,40.15),'OT'),'奥利文萨':(geo(*OLIVENZA_TOWN),'PT'),'塔利加':(geo(-7.005,38.52),'PT'),'巴达霍斯':(geo(-6.9,38.88),'ES')})
     for n,(p,o) in want.items(): assert owner(G,p)==o,(n,owner(G,p),o)
+    for p in(SINCE['科孚'][0],LEUKAS): q=next(q for q in polys(G['GB']) if q.contains(Point(p))); assert q.distance(G['OT'])>WATER,('科孚、莱夫卡达的水道被盖住了',p,q.distance(G['OT']))
     assert all(G[o].distance(Point(p))<.01 for o in('GB','OT') for p in SUEZ),'苏伊士运河不在英奥分界上'
     assert all(G[o].boundary.distance(Point(p))<.001 for o in('US','ES') for p in RIO+COLORADO),'格兰德河、科罗拉多河不在美西分界上'
     return len(want)
@@ -185,5 +206,45 @@ def mexico(F):
         for o,e in east.items():
             line=[west]+river+([e] if e else []); P=polys(G[o]); i=min(range(len(P)),key=lambda k:P[k].exterior.distance(Point(west)) if P[k].area>20 else 99); q=follow(P[i],line); print(n,o,round(q.area-P[i].area,2)); P[i]=q; G[o]=MultiPolygon(P)
         F['riv']=[r for r in F['riv'] if r[0]!=n]+[(n,None,river)]
+# The frontier of the treaty of Adrianople (1829) ran up the Choloki and along the Adjarian mountains, and but for the war of 1877 it stands: Batum and its country are Ottoman.
+# The north and east sides of today's Adjara (Natural Earth 1:10m), from the sea to the frontier of Turkey
+BATUM=(41.64,41.65)
+def batum(G):
+    from ne import a1,shared
+    at=geo(*BATUM)
+    if owner(G,at)=='OT': return
+    T=a1('GEO'); c=shared(dict(T)['Ajaria'],unary_union([g for n,g in T if n!='Ajaria']))[0].coords; L=[geo(x,y) for x,y,*_ in c]; L=L if L[0][0]<L[-1][0] else L[::-1]
+    L=smooth(despur(L),.13,tol=.045); (x0,y0),(x1,y1)=L[0],L[-1]
+    cede(G,'巴统',at,'OT',[(x0-1,y0),*L,(x1-.2,y1+1.7),(x0-1,y1+1.7)])
+# Surmalu, the country of Igdir between the Aras and Ararat, was Russian from the peace of Turkmenchay (1828). Turkey got it in 1920-21, after a war that was not fought here.
+# Today's province of Igdir (Natural Earth 1:10m) is much the same ground: 3,664 square kilometres against the 3,582 of the district
+SURMALU=(44.04,39.92)
+def surmalu(G):
+    from ne import a1
+    at=geo(*SURMALU)
+    if owner(G,at)=='RU': return
+    ring=[geo(x,y) for x,y,*_ in max(polys(dict(a1('TUR'))['Iğdir']),key=lambda q:q.area).exterior.coords]; u=max(polys(Polygon(smooth(ring,.13,tol=.03)).buffer(0)),key=lambda q:q.area)
+    ru=max(polys(G['RU']),key=lambda q:q.intersection(u.buffer(1)).area).intersection(u.buffer(1))
+    # as at Olivenza: what the base map's straight strokes leave Ottoman between the province and Russia goes with it
+    z=unary_union([u,ru]).buffer(.15).buffer(-.15).intersection(u.buffer(.3))
+    cede(G,'苏尔马卢',at,'RU',max(polys(z),key=lambda q:q.area))
+# Olivenza was taken from Portugal by the treaty of Badajoz (1801); at Vienna the powers bound themselves to help her get it back (article 105 of the final act), and here she has.
+# The two municipalities of today, Olivenza and Taliga, which was part of it. OpenStreetMap contributors (ODbL), thinned out to .003 degrees
+OLIVENZA=[(-7.011,38.486),(-7.028,38.527),(-7.066,38.573),(-7.121,38.576),(-7.123,38.584),(-7.132,38.587),(-7.148,38.584),(-7.166,38.597),(-7.19,38.593),
+          (-7.188,38.6),(-7.192,38.604),(-7.207,38.607),(-7.212,38.604),(-7.213,38.608),(-7.219,38.605),(-7.218,38.611),(-7.227,38.61),(-7.229,38.604),
+          (-7.232,38.607),(-7.245,38.602),(-7.248,38.61),(-7.26,38.606),(-7.259,38.612),(-7.244,38.624),(-7.247,38.628),(-7.266,38.627),(-7.272,38.638),
+          (-7.267,38.7),(-7.258,38.714),(-7.259,38.725),(-7.213,38.745),(-7.19,38.77),(-7.15,38.786),(-7.151,38.779),(-7.145,38.779),(-7.137,38.77),
+          (-7.128,38.77),(-7.095,38.748),(-7.072,38.748),(-7.053,38.733),(-7.035,38.702),(-7.022,38.69),(-7.022,38.683),(-7.028,38.678),(-7.023,38.67),
+          (-7.031,38.667),(-7.027,38.649),(-7.019,38.645),(-7.025,38.631),(-7.02,38.63),(-7.019,38.619),(-7.01,38.617),(-7.01,38.612),(-7.003,38.607),
+          (-6.995,38.612),(-6.996,38.608),(-6.987,38.605),(-6.989,38.598),(-6.979,38.598),(-6.957,38.587),(-6.968,38.58),(-6.953,38.559),(-6.965,38.505),
+          (-6.973,38.488),(-6.967,38.466),(-6.97,38.461),(-6.982,38.462),(-6.987,38.454)]
+OLIVENZA_TOWN=(-7.1,38.68)
+def olivenza(G):
+    at=geo(*OLIVENZA_TOWN)
+    if owner(G,at)=='PT': return
+    ring=[geo(*p) for p in OLIVENZA]; u=max(polys(Polygon(smooth(ring+ring[:1],.13,tol=.02)).buffer(0)),key=lambda q:q.area); pt=max(polys(G['PT']),key=lambda q:q.intersection(u.buffer(1)).area).intersection(u.buffer(1))
+    # the base map's frontier is a few straight strokes: what it leaves Spanish between this ground and Portugal, along the Guadiana, goes with it
+    z=unary_union([u,pt]).buffer(.12).buffer(-.12).intersection(u.buffer(.25))
+    cede(G,'奥利文萨',at,'PT',max(polys(z),key=lambda q:q.area))
 if __name__=='__main__':
-    F=geomio.load(); islands(F['G']); [colony(F,p) for p in COLONY]; acre(F); spain(F); africa(F); exchange(F); suez(F); mexico(F); check(F['G']); geomio.save(F); print('written')
+    F=geomio.load(); islands(F['G']); [colony(F,p) for p in COLONY]; acre(F); spain(F); africa(F); exchange(F); suez(F); mexico(F); leukas(F['G']); corfu(F['G']); batum(F['G']); surmalu(F['G']); olivenza(F['G']); check(F['G']); geomio.save(F); print('written')
