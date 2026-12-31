@@ -37,7 +37,7 @@ import sys,os,subprocess
 HERE=os.path.dirname(os.path.abspath(__file__)); T=os.path.join(HERE,'tools')
 def do(name,*a):
     print('---',name,*a,flush=True); subprocess.run([sys.executable,os.path.join(T,name+'.py'),*a],check=True)
-STEPS=dict(svg=['build3'],check=['check'],png=['png'],preview=['preview'],fetch=['fetch'],islands=['islands'],jingjin=['jingjin'],midasia=['midasia'],arabia=['arabia'],geometry=['east2','geom4','china','geom5','islands','midasia','arabia'])
+STEPS=dict(svg=['build3'],check=['check'],png=['png'],preview=['preview'],fetch=['fetch'],islands=['islands'],jingjin=['jingjin'],midasia=['midasia'],arabia=['arabia'],geometry=['geometry'])
 if __name__=='__main__':
     if len(sys.argv)<2 or sys.argv[1] not in STEPS: print(__doc__); sys.exit(0 if len(sys.argv)<2 else 2)
     for s in STEPS[sys.argv[1]]: do(s,*sys.argv[2:])

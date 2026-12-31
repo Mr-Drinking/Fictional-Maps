@@ -49,13 +49,23 @@ BALUCH_WEST=[(60.55,29.84),(60.28,29.82),(60.04,29.8),(59.93,29.7),(59.9,29.5),(
 BALUCH_EAST=[(66.66,24.7),(66.704,24.896),(66.991,25.067),(67.138,25.276),(67.221,25.501),(67.374,25.673),(67.435,25.831),(67.437,26.111),(67.291,26.355),(67.162,26.605),(67.15,26.929),(67.135,27.253),(67.193,27.532),(67.301,27.696),(67.402,27.864),(67.671,27.923),(67.925,28.023),(68.185,28.241),(68.382,28.35),(68.473,28.455),(68.775,28.465),(69.08,28.477),(69.385,28.487),(69.332,28.577),(69.471,28.693),(69.531,28.825),(69.52,28.938),
      (69.707,29.13),(69.743,29.307),(69.662,29.401),(69.57,29.436),(69.6,29.647),(69.839,29.812),(69.94,30.014),(70.029,30.252),(69.93,30.289),(70.073,30.697),(70.238,30.822),(70.232,31.1),(70.258,31.392),(70.22,31.486),(70.025,31.33),(70.004,31.454),(69.915,31.515),(69.932,31.705),(69.944,31.895),(69.844,31.871),(69.822,32.058),(69.662,32.031),(69.536,31.941),(69.3,31.939)]
 # ------------------------------------------------------------------ drawing
+def blunt(p,w=2e-6):
+    """polygon p without needles of no width (out and straight back). A cut along a line that the border follows already can leave one; rounded to the six decimals of geometry.json it would cross itself"""
+    def ring(r):
+        V=[q[:2] for q in r.coords[:-1]]; i=still=0
+        while still<len(V)>3:
+            a,b,c=V[i-1],V[i],V[(i+1)%len(V)]; u=(a[0]-b[0],a[1]-b[1]); v=(c[0]-b[0],c[1]-b[1]); m=max(math.hypot(*u),math.hypot(*v))
+            if m<w or u[0]*v[0]+u[1]*v[1]>0 and abs(u[0]*v[1]-u[1]*v[0])<w*m: V.pop(i); i=(i-1)%len(V); still=0
+            else: i=(i+1)%len(V); still+=1
+        return V
+    return Polygon(ring(p.exterior),[ring(h) for h in p.interiors])
 def hand_over(G,a,b,z,home):
     """what country a holds inside z goes to b, whose mainland holds the point home. All other vertices stay as they are"""
     P=polys(G[a]); left=[]; take=[]; isles=[]
     for p in P:
         c=[q for q in polys(p.intersection(z)) if q.area>.02] if p.intersects(z) else []
         if not c: left.append(p); continue
-        r=sorted(polys(p.difference(z)),key=lambda q:-q.area); left+=r[:1]; crumbs=r[1:]; assert sum(q.area for q in crumbs)<.6,[round(q.area,2) for q in crumbs]
+        r=sorted(polys(p.difference(z)),key=lambda q:-q.area); left+=map(blunt,r[:1]); crumbs=r[1:]; assert sum(q.area for q in crumbs)<.6,[round(q.area,2) for q in crumbs]
         if r: take+=c+crumbs
         else: isles.append(p)
     if not take+isles: return 0
@@ -63,7 +73,7 @@ def hand_over(G,a,b,z,home):
     add=unary_union([q.buffer(.004) for q in take]).difference(rest); new=max(polys(unary_union([Q[j],add])),key=lambda q:q.area)
     # hairline cracks along the old border are filled, nothing else is touched
     seam=add.boundary.buffer(.05); fill=new.intersection(add.buffer(.3)).buffer(.03,join_style='mitre').buffer(-.03,join_style='mitre').intersection(seam).difference(rest); new=max(polys(unary_union([new,fill])),key=lambda q:q.area)
-    Q[j]=Polygon(new.exterior,[h for h in new.interiors if Polygon(h).area>.05 or Polygon(h).distance(add)>.05]); G[a]=MultiPolygon(left); G[b]=MultiPolygon(Q+isles); return sum(q.area for q in take+isles)
+    Q[j]=blunt(Polygon(new.exterior,[h for h in new.interiors if Polygon(h).area>.05 or Polygon(h).distance(add)>.05])); G[a]=MultiPolygon(left); G[b]=MultiPolygon(Q+isles); return sum(q.area for q in take+isles)
 def line(L,t=TOL): return smooth(L,SIG,tol=t)
 def onto(p,g):
     q=nearest_points(g,Point(p))[0]; return (q.x,q.y)
