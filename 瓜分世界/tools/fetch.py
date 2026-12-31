@@ -1,8 +1,8 @@
 """downloads what is not kept in the repository, into work/.
   geo     Natural Earth 1:10m, v5.1.2 (public domain)
-  chgis   provinces of 1911, CHGIS V5 (academic, non-commercial use; may not be passed on, which is why it is not in the repository)
+  chgis   provinces (CHGIS V5) and prefectures (V6) of 1911 (academic, non-commercial use; may not be passed on, which is why they are not in the repository)
   fonts   Shanggu Serif 1.028 (SIL OFL)"""
-import sys,os,hashlib,shutil,subprocess,urllib.request
+import sys,os,hashlib,shutil,subprocess,urllib.request,urllib.error
 from paths import repo
 NE='https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/'
 SHANGGU_URL='https://github.com/GuiWonder/Shanggu/releases/download/1.028/ShangguSerifOTFs.7z'
@@ -17,7 +17,8 @@ SETS=dict(
   ('ne_10m_admin_0_countries.geojson','239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255'),
   ('ne_10m_admin_1_states_provinces.geojson','22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5'),
   ('ne_10m_rivers_lake_centerlines.geojson','bb854a900ecbd3b408df46d5e16e3e0f974ba55993f9d8b5c26e855273c0905a'))],
- chgis=[('work/chgis/1911_province_polygons.kml','https://raw.githubusercontent.com/fusiwei339/chgis-1911-topojson/37143856b2f7274450febcd5f691a596e3cc39b5/dataprocessing/1911_province_polygons.kml','cd22c72e3d1bc0f26c36295d478f233977269fc31f6b5c8122b9d62ee748ec1e')])
+ chgis=[('work/chgis/1911_province_polygons.kml','https://raw.githubusercontent.com/fusiwei339/chgis-1911-topojson/37143856b2f7274450febcd5f691a596e3cc39b5/dataprocessing/1911_province_polygons.kml','cd22c72e3d1bc0f26c36295d478f233977269fc31f6b5c8122b9d62ee748ec1e'),
+  ('work/chgis/pref1911/v6_1911_pref_pgn_utf.zip','https://dataverse.harvard.edu/api/access/datafile/:persistentId?persistentId=doi:10.7910/DVN/HHVVHX/WRT149','93fc7652ea8595fe64076a1c70373b9a4ef4dfc4b8698037ff9f61319067ed2e')])
 def sha(f):
     h=hashlib.sha256()
     with open(f,'rb') as s:
@@ -52,7 +53,9 @@ def get(sets):
         for p,u,h in SETS[k]:
             f=repo(p); os.makedirs(os.path.dirname(f),exist_ok=True)
             if os.path.exists(f) and sha(f)==h: print('have',p); continue
-            print('get ',p,flush=True); urllib.request.urlretrieve(u,f+'.part')
+            print('get ',p,flush=True)
+            try: urllib.request.urlretrieve(u,f+'.part')
+            except urllib.error.HTTPError as e: raise SystemExit('%s 回应 %d。请用浏览器打开下面的地址，把文件存为 %s，再跑一次：\n%s'%(u.split('/')[2],e.code,p,u))          # Harvard turns scripts away, not browsers
             if sha(f+'.part')!=h: os.remove(f+'.part'); raise SystemExit('checksum differs: '+u)
             os.replace(f+'.part',f)
 if __name__=='__main__': get(sys.argv[1:] or ['geo','chgis'])

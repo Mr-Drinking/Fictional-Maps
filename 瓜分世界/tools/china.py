@@ -56,6 +56,7 @@ DWP=Polygon([(96,30)]+[(100.72,30)]+[(100.72,27.78),(101.9,27.3)]+REDL+[(104.3,2
 # the Niulan river parts Chaotung (Szechwan side) from the rest of Yunnan
 NIU=wig([(102.70,26.72),(102.90,26.66),(103.16,26.74),(103.40,26.80),(103.58,26.92),(103.76,26.92),(104.0,26.90)],27,amp=.1)
 ZTP=Polygon(NIU+[(105.6,26.9),(105.6,29.2),(102.5,29.2),(102.5,26.72)])
+# the border at Shanghai, roughly: yangtze.py lays it along the Whangpoo
 SHL=wig([(120.86,30.98),(121.05,30.95),(121.22,30.98),(121.40,31.02),(121.47,31.12),(121.50,31.23),(121.53,31.30),(121.51,31.39),(121.9,31.50),(122.6,31.5)],25,amp=.08)
 SHN=Polygon(SHL+[(122.6,33),(120.85,33)])
 MCHB=Polygon(W2+[(121,40),(123,46),(116.45,46)]); MCHB=MCHB if MCHB.is_valid else shapely.make_valid(MCHB)

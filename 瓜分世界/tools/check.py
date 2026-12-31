@@ -35,6 +35,8 @@ import midasia
 print('Persia, Khiva, Bukhara, Kalat checked',midasia.check(B.F))
 import arabia
 print('Arabia checked',arabia.check(B.F))
+import yangtze
+print('Yangtze checked',yangtze.check(B.F))
 for t,k,*_ in HANDSET: assert any(c['sid']==t and c['k']==k for c in R),t
 assert (B.POW['Goa_1'],B.POW['French_India_1'])==('PT','FR')
 # every town wears the marker and the lettering of its rank; the small stars are those of SMALL_AT and no others
@@ -49,7 +51,7 @@ known={*COUNTRY,*SEAT,*APART,*JOINT,*B.austria.STATES,*(t for t,*_ in B.ISLES),'
 loose=[t for t in L if t not in known]; assert not loose,('不是政权，也不是岛或飞地，不该上图',loose)
 used=[]
 for t,seat in SEAT.items():
-    c=[c for c in R if c['sid']==seat and c['k']=='P' and c['own']==L[t]['o']]; assert len(c)==1,(t,seat,'应有一颗星',len(c)); used.append(id(c[0]))
+    c=[c for c in R if c['sid']==seat and (c['own'] if c['k']=='P' else c['lo'] if c['k']=='E' else None)==L[t]['o']]; assert len(c)==1,(t,seat,'应有一颗星',len(c)); used.append(id(c[0]))
     print(t,'→',c[0]['t'],round(min(math.dist(c[0]['m'][:2],p) for p in ground(L[t])),1),end='; ')
 assert len(set(used))==len(used),'两个政权共用一个首府'
 spare=[c['sid'] for c in R if c['k']=='P' and id(c) not in used and c['sid'] not in [s for _,s in B.austria.STATES.values()]]; assert not spare,('有星而无政权',spare)

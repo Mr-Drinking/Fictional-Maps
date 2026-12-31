@@ -14,6 +14,7 @@
   python3 run.py islands          只重划各处小岛、西属南美洲的分界、非洲的战前界线与美墨河界，写回 data/geometry.json
   python3 run.py midasia          只重划波斯、希瓦、布哈拉、卡拉特的分界，写回 data/geometry.json
   python3 run.py arabia           只重划阿拉伯各国的分界，写回 data/geometry.json
+  python3 run.py yangtze          只做长江下游的英日互换（苏北、宁波舟山、江西南部）与上海的英日分界，写回 data/geometry.json（先 fetch）
 
 要改什么，去哪里改：
   标注体例：哪些地方上图、哪里是首府、什么时候写“某属”    tools/polities.py
@@ -28,6 +29,7 @@
   加勒比、小巽他各岛的归属，西属南美洲的分界，非洲几处没有大战就不会改的界线，卡萨曼萨与澳门的对换，苏伊士运河，美国与墨西哥之间的格兰德河、科罗拉多河  tools/islands.py（改后跑 islands）；小岛的符号与题字在 tools/towns.py 的 HANDSET
   波斯三家的分界、希瓦、布哈拉、卡拉特  tools/midasia.py（改后跑 midasia）
   英奥在阿拉伯的分界，科威特、哈伊勒、内志、也门、卡塔尔  tools/arabia.py（改后跑 arabia）
+  苏北、宁波舟山、江西南部归谁，长江与黄浦江上的英日分界  tools/yangtze.py（界线取自府界和河道，不手描；改换地范围后跑 geometry，只改黄浦江跑 yangtze）
   海洋名称的位置                  tools/seanames.py
   国家颜色                        tools/colors.py
   国界、邦界属地界、境内界河的粗细  tools/build1.py 的 KEY_W、BAND_O、DEP_*、RIN_*（国界须重于境内各线）；图例的样子在 tools/build3.py
@@ -40,7 +42,7 @@ import sys,os,subprocess
 HERE=os.path.dirname(os.path.abspath(__file__)); T=os.path.join(HERE,'tools')
 def do(name,*a):
     print('---',name,*a,flush=True); subprocess.run([sys.executable,os.path.join(T,name+'.py'),*a],check=True)
-STEPS=dict(svg=['build3'],check=['check'],png=['png'],preview=['preview'],fetch=['fetch'],islands=['islands'],jingjin=['jingjin'],midasia=['midasia'],arabia=['arabia'],geometry=['geometry'])
+STEPS=dict(svg=['build3'],check=['check'],png=['png'],preview=['preview'],fetch=['fetch'],islands=['islands'],jingjin=['jingjin'],midasia=['midasia'],arabia=['arabia'],yangtze=['yangtze'],geometry=['geometry'])
 if __name__=='__main__':
     if len(sys.argv)<2 or sys.argv[1] not in STEPS: print(__doc__); sys.exit(0 if len(sys.argv)<2 else 2)
     for s in STEPS[sys.argv[1]]: do(s,*sys.argv[2:])
