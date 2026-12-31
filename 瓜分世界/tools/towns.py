@@ -81,7 +81,9 @@ LEASE=[('威海卫',122.12,37.45,'GB')]
 # the smaller seats of Portuguese and French India (dot on a coloured disc).
 # geom5.py cuts the soil under them out of British India: run geometry after a change here or to their ADJ
 INDIA=[('达曼',72.83,20.41,'PT'),('第乌',70.99,20.71,'PT'),('马埃',75.54,11.70,'FR'),('加里加尔',79.83,10.92,'FR'),('亚南',82.21,16.73,'FR'),('金德讷格尔',88.36,22.87,'FR')]
-ENCLAVE=[('三门湾',121.65,29.10,'IT'),('直布罗陀',-5.35,36.14,'GB'),('澳门',113.55,22.2,'PT')]
+ENCLAVE=[('三门湾',121.65,29.10,'IT'),('直布罗陀',-5.35,36.14,'GB')]
+# French since the exchange for the Casamance (islands.py): seat of a member of the Indochinese federation, a dot like the others (polities.py, INDOCHINA). It stands last, where it stood as an enclave, so that the automatic lettering moves no other name
+MACAO=[('澳门',113.55,22.2,'FR')]
 # --- towns whose marker and lettering are set by hand (map units): islands so small that the marker stands beside them and not on top, and seats added later.
 # name, kind, owner, marker (x, y), centre of the name
 HANDSET=[('博拉马','P','PT',(637.05,302.95),(631.9,305.4)),('伯利兹','P','GB',(354,223.2),(360.4,223.2)),('布卢菲尔兹','P','GB',(371.9,244.6),(379.51,244.9)),

@@ -27,8 +27,8 @@ SEAT=_t('''
 突尼斯保护国=突尼斯城 利比亚=的黎波里 厄立特里亚=阿斯马拉 意属东非=亚的斯亚贝巴 意属索马里=摩加迪沙 多德卡尼斯群岛=罗得
 格陵兰=戈特霍布 斯属西印度=夏洛特阿马利亚 俄属波斯=德黑兰 希瓦汗国=希瓦 布哈拉埃米尔国=布哈拉 陕甘联省自治政府=西安 科威特酋长国=科威特城 哈伊勒酋长国=哈伊勒 内志酋长国=利雅得 也门教长国=萨那 希腊公国=雅典 塞尔维亚公国=贝尔格莱德 瓦拉几亚公国=布加勒斯特 摩尔达维亚公国=雅西''')
 # members of the Indochinese federation = their seats. Hanoi, seat of the federation too, has the star. The first five and Kwangchowwan are the members of 1938;
-# Yunnan, southern Kwangsi and Siam east of the Menam are French on this map only, and so are western Kwangtung and Hainan, which go with Kwangchowwan (Bangkok is held jointly, so Siam has its seat at Chantaboon, which France held from 1893 to 1904; Pattaya was a fishing village then)
-INDOCHINA=_t('北圻=河内 中圻=顺化 南圻=西贡 柬埔寨=金边 老挝=万象 广州湾=湛江 云南=昆明 广西=南宁 暹罗=尖竹汶')
+# Yunnan, southern Kwangsi, Siam east of the Menam and Macao (had for the Casamance) are French on this map only, and so are western Kwangtung and Hainan, which go with Kwangchowwan (Bangkok is held jointly, so Siam has its seat at Chantaboon, which France held from 1893 to 1904; Pattaya was a fishing village then)
+INDOCHINA=_t('北圻=河内 中圻=顺化 南圻=西贡 柬埔寨=金边 老挝=万象 广州湾=湛江 云南=昆明 广西=南宁 暹罗=尖竹汶 澳门=澳门')
 # ground of a homeland, or of a dependency lettered elsewhere, that lies apart: the bare name, and dots for its towns. Japan counts Korea and Karafuto as homeland, Formosa as a colony
 APART='阿拉斯加 夏威夷 冰岛 爱尔兰 朝鲜 海南 科摩罗 索科特拉'.split()
 # the ground that five powers hold jointly round Peking and Tientsin (jingjin.py): the words stand beside it on the sea, and it has no seat

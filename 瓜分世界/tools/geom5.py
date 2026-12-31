@@ -161,7 +161,7 @@ def patch(o,p,r,frm):
     z=Point(p).buffer(r).intersection(uu([G[k] for k in frm])); z=max(polys(z),key=lambda q:q.area)
     for k in frm: G[k]=MultiPolygon([r for q in polys(G[k].difference(z)) for r in(polys(despike(q)) if q.distance(z)<.01 else [q])])          # the grid leaves hairs along the rim
     G[o]=uu([G[o],z]); print('enclave',o,p,round(z.area,2)); return z
-ENC=dict(GIB=patch('GB',(677.35,198.05),.62,['ES']),MAC=patch('PT',(1140.15,259.35),.62,['FR','GB']))
+ENC=dict(GIB=patch('GB',(677.35,198.05),.62,['ES']))          # Macao is French like the ground behind it: nothing to cut out
 # Portuguese and French India: Goa and Pondicherry are provinces of the base map, the other seats are small enclaves
 import provinces
 from towns import INDIA,ADJ

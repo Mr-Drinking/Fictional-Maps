@@ -1,4 +1,4 @@
-"""geometry, last stage: small islands of the West Indies, the Lesser Sundas and the oceans, British Honduras and the Miskito Kingdom, the divisions of Spanish South America, the African frontiers that only the Great War moved, the border along the Suez canal, and the rivers between the United States and Mexico. Works on data/geometry.json itself and may be run again and again
+"""geometry, last stage: small islands of the West Indies, the Lesser Sundas and the oceans, British Honduras and the Miskito Kingdom, the divisions of Spanish South America, the African frontiers that only the Great War moved, the exchange of the Casamance for Macao, the border along the Suez canal, and the rivers between the United States and Mexico. Works on data/geometry.json itself and may be run again and again
 (run.py islands); whoever holds an island before, it ends up with the owner named here."""
 import math
 from shapely.geometry import Point,Polygon,MultiPolygon,LineString,box
@@ -83,7 +83,7 @@ def check(G):
     want=dict(WEST); want.update({n:(outline(c,at,k).representative_point().coords[0],o) for n,(c,at,k,o) in NEW.items()}); want.update({'圣马丁（法）':(MARTIN[0],'FR'),'圣马丁（荷）':(MARTIN[1],'NL')})
     want.update({'龙目':((1151.1,383.0),'NL'),'松巴哇':((1155.4,383.5),'NL'),'松巴':((1165.1,387.2),'NL'),'萨武':((1172.6,390.5),'NL'),'韦塔':((1189.8,379.5),'NL'),'坎格安':((1147.2,376.0),'NL'),
                  '弗洛勒斯':((1168.0,382.6),'PT'),'阿洛':((1183.7,381.5),'PT'),'西帝汶':((1180.0,388.6),'PT'),'东帝汶':((1187.5,383.8),'PT'),'洪都拉斯':((352.1,224.9),'GB'),'米斯基托王国':((371.0,239.5),'GB'),'葡属几内亚':((638.0,300.0),'PT'),'米斯基托以西':((367.5,237.5),'ES'),'马那瓜':((362.5,244.6),'ES'),'佩滕':((346.7,226.1),'ES'),'尤卡坦':((353.3,215.7),'ES'),'阿克里':((433.0,330.0),'ES'),'圣多明各':((423.0,217.5),'US'),'圣多曼格':((415.5,217.0),'FR'),
-                 '奥祖':((765.95,260.55),'FR'),'萨拉':((783.1,261.1),'GB'),'欧韦纳特':((794.9,260.1),'GB'),'贾格布卜':((793.55,226.77),'GB'),'库夫拉':((788.85,250.75),'IT'),'加特':((737.8,247.3),'IT'),'图莫以北':((754.0,255.5),'IT'),'大弯以西':((291.0,173.4),'ES'),'大弯以东':((295.8,175.4),'US'),'基斯马尤':((863.2,350.2),'GB'),'摩加迪沙':((872.8,340.0),'IT')}); want.update({n:(at,b) for n,(at,b,_) in BANKS.items()})
+                 '奥祖':((765.95,260.55),'FR'),'萨拉':((783.1,261.1),'GB'),'欧韦纳特':((794.9,260.1),'GB'),'贾格布卜':((793.55,226.77),'GB'),'库夫拉':((788.85,250.75),'IT'),'加特':((737.8,247.3),'IT'),'图莫以北':((754.0,255.5),'IT'),'大弯以西':((291.0,173.4),'ES'),'大弯以东':((295.8,175.4),'US'),'基斯马尤':((863.2,350.2),'GB'),'摩加迪沙':((872.8,340.0),'IT'),'卡萨曼萨':(CASAMANCE[0],'PT'),'卡萨曼萨河口':(BAR,None),'澳门':(MACAO,'FR'),'冈比亚河口以北':((636.5,293.5),'FR'),'冈比亚':((640.5,295.2),'GB')}); want.update({n:(at,b) for n,(at,b,_) in BANKS.items()})
     want.update({k+str(i):(q.representative_point().coords[0],o) for k,o in OCEAN.items() for i,q in enumerate(polys(ocean(k)))})
     for n,(p,o) in want.items(): assert owner(G,p)==o,(n,owner(G,p),o)
     assert all(G[o].distance(Point(p))<.01 for o in('GB','OT') for p in SUEZ),'苏伊士运河不在英奥分界上'
@@ -150,6 +150,20 @@ def africa(F):
     ends={'埃及|苏丹':lambda L:[(E24+.2,P22)]+[p for p in L if p[0]>795.5],'西非|赤道非洲':lambda L:[p for p in L if p[1]>258.5]+[TCHAD],'东非|索马里':lambda L:[DOLO]+[p for p in L if p[0]>862]}          # dependency lines run on, or stop short, at the new borders
     F['dep']=[(n,o,ends[n](L) if n in ends else L) for n,o,L in F['dep']]
     if not any(n=='朱巴河' for n,*_ in F['riv']): F['riv'].append(('朱巴河',None,JUBA))
+# Portugal and France have exchanged Macao for the Casamance. The Casamance is the sixth province of Senegal on the base map: all French ground south of the Gambia, as far east as the outline below; the rest of the outline runs through the Gambia, the sea and Portuguese Guinea.
+# It joins that colony, with which it was Portuguese until the convention of 1886, and no line parts the two.
+# Macao lies on the French shore of the estuary, and is a member of the Indochinese federation, marked with a dot (towns.py, MACAO) without ground of its own; what an earlier version cut out for it goes back
+CASAMANCE=((639.0,297.0),'PT',[(643.95,295.1),(644.06,295.09),(644.38,295.22),(644.69,295.61),(645.07,296.78),(645.0,297.6),(644.85,298.1),(644.6,298.55),(644.48,298.95),(643.0,300.0),(631.0,300.0),(631.0,296.2),(632.8,296.0),(634.5,296.2),(636.5,295.9),(638.0,295.5),(640.1,295.1),(641.2,295.8),(643.7,295.7)]); MACAO=(1140.15,258.9)
+# the mouth of the Casamance river, open on the base map; the old border ran across it
+MOUTH=[(634.0,298.14),(635.3,298.12),(635.3,298.46),(634.0,298.48)]; BAR=(634.7,298.3)
+def exchange(F):
+    G=F['G']; cede(G,'卡萨曼萨',*CASAMANCE)
+    if owner(G,BAR)=='PT':
+        P=polys(G['PT']); i=next(i for i,p in enumerate(P) if p.contains(Point(BAR))); q=sorted(polys(P[i].difference(Polygon(MOUTH),grid_size=.001)),key=lambda q:q.area); assert not q[-1].interiors and sum(c.area for c in q[:-1])<.001,'卡萨曼萨河口'; P[i]=q[-1]; G['PT']=MultiPolygon(P)
+    m=take(G,lambda q:q.area<1 and q.contains(Point(MACAO)),but='FR')
+    if m:
+        P=polys(G['FR']); i=min(range(len(P)),key=lambda k:P[k].distance(m[0]) if P[k].area>20 else 99); q=unary_union([P[i]]+[q.buffer(.03,join_style='mitre') for q in m]); assert q.geom_type=='Polygon','澳门'
+        P[i]=Polygon(q.exterior,[h for h in q.interiors if Polygon(h).area>.2]); G['FR']=MultiPolygon(P); print('澳门 -> FR',round(m[0].area,2))
 def suez(F):
     for n,(at,b,z) in BANKS.items(): cede(F['G'],n,at,b,z)
 # The United States and Mexico part along two rivers, both after Natural Earth, evened out like the other rivers (gt.py): the Rio Grande from 31 47 N above El Paso to the Gulf, and the Colorado for the few miles below Yuma.
@@ -172,4 +186,4 @@ def mexico(F):
             line=[west]+river+([e] if e else []); P=polys(G[o]); i=min(range(len(P)),key=lambda k:P[k].exterior.distance(Point(west)) if P[k].area>20 else 99); q=follow(P[i],line); print(n,o,round(q.area-P[i].area,2)); P[i]=q; G[o]=MultiPolygon(P)
         F['riv']=[r for r in F['riv'] if r[0]!=n]+[(n,None,river)]
 if __name__=='__main__':
-    F=geomio.load(); islands(F['G']); [colony(F,p) for p in COLONY]; acre(F); spain(F); africa(F); suez(F); mexico(F); check(F['G']); geomio.save(F); print('written')
+    F=geomio.load(); islands(F['G']); [colony(F,p) for p in COLONY]; acre(F); spain(F); africa(F); exchange(F); suez(F); mexico(F); check(F['G']); geomio.save(F); print('written')
