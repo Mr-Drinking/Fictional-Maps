@@ -84,7 +84,7 @@ INKED={'五国共管':('#3a2224','#fdf3d8',215,.8)}
 order=sorted(LAB,key=lambda l:-l['s'])
 for l in order:
     pts_=[(a_,b_) for a_,b_,*c_ in l['pts']] if l['pts'] else [(l['x']+u*math.cos(math.radians(l['th']))-v*math.sin(math.radians(l['th'])),l['y']+u*math.sin(math.radians(l['th']))+v*math.cos(math.radians(l['th']))) for u,v,r in path_pos(len(l['t']),l['sp'],l['k'],l['mode'],l['th'])]
-    onland=sum(G[l['o']].distance(Point(p_))<.35 for p_ in pts_)/len(pts_); LC,HC,HW,HO=INKED[l['sid']] if l['sid'] in INKED else (LABC[l['o']],HALC[l['o']],89,.47) if onland>=.5 else (hx(mul(PAL[l['o']]['duo'],.62 if PAL[l['o']]['dark'] else .34)),'#f4f2e2',89,.47)
+    onland=sum(DRAW[l['o']].distance(Point(p_))<.35 for p_ in pts_)/len(pts_); LC,HC,HW,HO=INKED[l['sid']] if l['sid'] in INKED else (LABC[l['o']],HALC[l['o']],89,.47) if onland>=.5 else (hx(mul(PAL[l['o']]['duo'],.62 if PAL[l['o']]['dark'] else .34)),'#f4f2e2',89,.47)
     if l['pts']: LABG.append(text(l['t'],[(a,b,(c[0] if c else 0)) for a,b,*c in l['pts']],l['s'],l['w'],LC,HC,hw=HW,ho=HO,now=note(l['sid'])))
     else: LABG.append(text(l['t'],path_pos(len(l['t']),l['sp'],l['k'],l['mode'],l['th']),l['s'],l['w'],LC,HC,hw=HW,ho=HO,x=l['x'],y=l['y'],th=l['th'],now=note(l['sid'])))
 LABELS='<g id="territory-labels" inkscape:groupmode="layer" inkscape:label="国名与属地" >\n<title>国名与属地</title>\n'+'\n'.join(LABG)+'</g>\n'

@@ -8,7 +8,7 @@ from PIL import Image
 from paths import repo
 Image.MAX_IMAGE_PIXELS=None
 # name: window x y w h, pixels per unit, colour step (2: every second level, keeps the file small), crop
-SHEETS={'':((0,0,1400,550),8000/1400,2,None),'_美洲':((0,0,600,550),80/7,3,None),'_欧洲非洲':((575,0,405,525),80/7,2,(4583,6000)),'_亚洲大洋洲':((934,0,466,550),80/7,2,None)}
+SHEETS={'':((32,0,1414,605),8000/1414,2,None),'_美洲':((32,0,568,605),80/7,3,None),'_欧洲非洲':((575,0,405,525),80/7,2,(4583,6000)),'_亚洲大洋洲':((934,0,512,605),80/7,2,None)}
 def render(box,k,out):
     x,y,w,h=box; W,H=round(w*k),round(h*k); s=open(repo('瓜分世界.svg'),encoding='utf-8').read(); i=s.index('<svg'); j=s.index('>',i); t=s[i:j+1]
     for a,v in(('width','%d'%W),('height','%d'%H),('viewBox','%g %g %g %g'%(x,y,w,h))): t=re.sub(r'\b%s="[^"]*"'%a,'%s="%s"'%(a,v),t,count=1)

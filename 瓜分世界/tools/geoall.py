@@ -35,7 +35,13 @@ def region(lo,la):
     if lo>32 and la>12 or lo>52 and la>0: return 'SAsia_Arabia'
     if lo>110: return 'Oceania'
     return 'Africa'
+# East of 147°E, and across 180°, the base map bends Asia off to the north-west; fareast.py draws that land where it lies, and towns there go by the same rule
+SEAM,FADE,OFF=147,153,(0,-.6)          # the little by which the base map is off where the two meet, taken out again over a few degrees
+def far(lo,la):
+    lo=np.atleast_1d(np.asarray(lo,float))%360; w=np.clip((FADE-lo)/(FADE-SEAM),0,1)
+    return base(PJ['EAsia'],lo,np.atleast_1d(np.asarray(la,float)))+np.c_[w*OFF[0],w*OFF[1]]
 def geo(lo,la,reg=None):
+    if reg is None and la>45 and (lo>=SEAM or lo<-169 and la>60): return tuple(round(float(v),2) for v in far(lo,la)[0])
     r=reg or region(lo,la)
     if r in AFF: return tuple(round(v,2) for v in apply(r,lo,la))
     if r=='Greenland': r='NAmerica'

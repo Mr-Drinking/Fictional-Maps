@@ -39,6 +39,8 @@ import yangtze
 print('Yangtze checked',yangtze.check(B.F))
 import malaya
 print('Malaya and Sarawak checked',malaya.check(B.F))
+import fareast
+print('Far east checked, Chukotka reaches',fareast.check(B.G))
 for t,k,*_ in HANDSET: assert any(c['sid']==t and c['k']==k for c in R),t
 assert (B.POW['Goa_1'],B.POW['French_India_1'])==('PT','FR')
 # every town wears the marker and the lettering of its rank; the small stars are those of SMALL_AT and no others

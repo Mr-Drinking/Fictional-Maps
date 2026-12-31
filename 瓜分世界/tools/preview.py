@@ -1,4 +1,4 @@
-"""quick look at data/geometry.json without building the map: owners, dependency lines (dark), river borders (blue).
+"""quick look at data/geometry.json without building the map (base-map coordinates: the New World not yet lowered, see shift.py): owners, dependency lines (dark), river borders (blue).
   preview.py x0 y0 x1 y1 scale [out.png]        window in map units, e.g. 1060 150 1200 270 10"""
 import sys
 from PIL import Image,ImageDraw

@@ -21,7 +21,7 @@ def run(G,F,LAB,CF,HYD,special,path_pos,extra=[],nodes=[],out=repo('work/place.j
             q=nearest_points(G[o],Point(p))[0]; v=(q.x-p[0],q.y-p[1]); n=math.hypot(*v) or 1; p=(q.x+v[0]/n*.12,q.y+v[1]/n*.12)
         return (round(p[0],2),round(p[1],2)),d,o
     for t,(lo,la) in LL.items():
-        e=CFd.get(t); kind='C' if t in CAPS else 'S' if t in HOME or t in KIND_S else 'P'
+        e=CFd.get(t); kind='C' if t in CAPS else 'S' if t in HOME or t in KIND_S else 'T' if t in KIND_T else 'P'
         p=geo(lo,la); (q,d,o)=snap(t,p)
         if e:
             m=e['m']; dm,om=own(m[:2]); off=math.dist(q,m[:2])

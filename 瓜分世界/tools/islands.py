@@ -98,11 +98,12 @@ def leukas(G):
     isle=affinity.translate(max(polys(z.difference(big.buffer(STRAIT))),key=lambda q:q.area),*LEUKAS_OFF); P[i]=big; G['OT']=MultiPolygon(P); put(G,'GB',[isle]); print('Leukas -> GB',round(isle.area,2))
 def check(G):
     """nothing left out, everything with its owner"""
-    want=dict(WEST); want.update({n:(outline(c,at,k).representative_point().coords[0],o) for n,(c,at,k,o) in NEW.items()}); want.update({'圣马丁（法）':(MARTIN[0],'FR'),'圣马丁（荷）':(MARTIN[1],'NL')})
+    want=dict(WEST)     # Attu is left to fareast.check, which redraws it later
+    want.update({n:(outline(c,at,k).representative_point().coords[0],o) for n,(c,at,k,o) in NEW.items()}); want.update({'圣马丁（法）':(MARTIN[0],'FR'),'圣马丁（荷）':(MARTIN[1],'NL')})
     want.update({'龙目':((1151.1,383.0),'NL'),'松巴哇':((1155.4,383.5),'NL'),'松巴':((1165.1,387.2),'NL'),'萨武':((1172.6,390.5),'NL'),'韦塔':((1189.8,379.5),'NL'),'坎格安':((1147.2,376.0),'NL'),
                  '弗洛勒斯':((1168.0,382.6),'PT'),'阿洛':((1183.7,381.5),'PT'),'西帝汶':((1180.0,388.6),'PT'),'东帝汶':((1187.5,383.8),'PT'),'洪都拉斯':((352.1,224.9),'GB'),'米斯基托王国':((371.0,239.5),'GB'),'葡属几内亚':((638.0,300.0),'PT'),'米斯基托以西':((367.5,237.5),'ES'),'马那瓜':((362.5,244.6),'ES'),'佩滕':((346.7,226.1),'ES'),'尤卡坦':((353.3,215.7),'ES'),'阿克里':((433.0,330.0),'ES'),'圣多明各':((423.0,217.5),'US'),'圣多曼格':((415.5,217.0),'FR'),
                  '奥祖':((765.95,260.55),'FR'),'萨拉':((783.1,261.1),'GB'),'欧韦纳特':((794.9,260.1),'GB'),'贾格布卜':((793.55,226.77),'GB'),'库夫拉':((788.85,250.75),'IT'),'加特':((737.8,247.3),'IT'),'图莫以北':((754.0,255.5),'IT'),'大弯以西':((291.0,173.4),'ES'),'大弯以东':((295.8,175.4),'US'),'基斯马尤':((863.2,350.2),'GB'),'摩加迪沙':((872.8,340.0),'IT'),'卡萨曼萨':(CASAMANCE[0],'PT'),'卡萨曼萨河口':(BAR,None),'澳门':(MACAO,'FR'),'冈比亚河口以北':((636.5,293.5),'FR'),'冈比亚':((640.5,295.2),'GB')}); want.update({n:(at,b) for n,(at,b,_) in BANKS.items()})
-    want.update({k+str(i):(q.representative_point().coords[0],o) for k,o in OCEAN.items() for i,q in enumerate(polys(ocean(k)))})
+    want.update({k+str(i):(q.representative_point().coords[0],o) for k,o in OCEAN.items() if k!='Attu_Island' for i,q in enumerate(polys(ocean(k)))})
     want.update(SINCE); want.update({'莱夫卡达':(LEUKAS,'GB'),'沃尼察':(geo(20.89,38.92),'OT'),'马菲亚':((852.87,379.96),'DE'),'巴统':(geo(*BATUM),'OT'),'胡洛':(geo(42.31,41.65),'OT'),'奥祖尔格蒂':(geo(42.0,41.92),'RU'),
                  '阿哈尔齐赫':(geo(42.99,41.64),'RU'),'伊德尔':(geo(*SURMALU),'RU'),'图兹卢卡':(geo(43.66,40.04),'RU'),'多乌巴亚泽特':(geo(44.08,39.55),'OT'),'卡古兹曼':(geo(43.13,40.15),'OT'),'奥利文萨':(geo(*OLIVENZA_TOWN),'PT'),'塔利加':(geo(-7.005,38.52),'PT'),'巴达霍斯':(geo(-6.9,38.88),'ES')})
     for n,(p,o) in want.items(): assert owner(G,p)==o,(n,owner(G,p),o)

@@ -3,7 +3,7 @@ from lib import *
 from geo import *
 from fontTools.pens.basePen import BasePen
 import collections,html,shapely
-import geomio,oldmap,provinces,austria
+import geomio,oldmap,provinces,austria,arctic
 from oldnames import tr
 F=geomio.load(); G=F['G']; CP=oldmap.load(); PV=provinces.shapes()
 def desliver(G):
@@ -73,9 +73,10 @@ def linepath(V,r=.34,f=.42):
     return ''.join(out)+'L'+fp(V[-1])
 OLD={k:{frozenset(v):t for t,v in d['rings']} for k,d in CP.items()}
 stat={}
+DRAW=arctic.drawn(G)     # what is painted: the frontiers, with the north that the base map leaves off
 def outline(o):
     parts=[]; same=0
-    for p in sorted(polys(G[o]),key=lambda p:-p.area):
+    for p in sorted(polys(DRAW[o]),key=lambda p:-p.area):
         for l in [p.exterior]+list(p.interiors):
             V=[(round(a,2),round(b,2)) for a,b in l.coords[:-1]]; key=frozenset(V)
             if key in OLD[o]: parts.append(OLD[o][key].strip()); same+=1
@@ -97,7 +98,7 @@ def prov_owner():
         R[k]=max(b,key=b.get) if b else None
     return R
 POW=prov_owner(); CNT=collections.Counter(v for v in POW.values() if v)
-CHG=[o for o in G if not (len(polys(G[o]))==len(CP[o]['polys']) and abs(G[o].area-sum(p.area for p,_ in CP[o]['polys']))<1e-6)]
+CHG=[o for o in G if not (len(polys(DRAW[o]))==len(CP[o]['polys']) and abs(DRAW[o].area-sum(p.area for p,_ in CP[o]['polys']))<1e-6)]
 for o in G:
     if o in CHG:
         d=outline(o); m=re.search(r'(<path d=")[^"]+(" id="outline-%s")|(<path[^>]*?id="outline-%s"[^>]*? d=")[^"]+(")'%(o,o),S)

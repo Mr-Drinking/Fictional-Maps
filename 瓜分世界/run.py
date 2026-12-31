@@ -16,6 +16,8 @@
   python3 run.py arabia           只重划阿拉伯各国的分界，写回 data/geometry.json
   python3 run.py yangtze          只做长江下游的英日互换（苏北、宁波舟山、赣州一带）与上海的英日分界，写回 data/geometry.json（先 fetch）
   python3 run.py malaya           只重划马来亚的北界，写回 data/geometry.json（先 fetch）
+  python3 run.py fareast          只重画东经 147 度以东的俄国远东（底图在这一带画歪了），写回 data/geometry.json（先 fetch）
+  python3 run.py arctic           重做底图北缘以外的陆地，写回 data/arctic.json（先 fetch）
 
 要改什么，去哪里改：
   标注体例：哪些地方上图、哪里是首府、什么时候写“某属”    tools/polities.py
@@ -33,10 +35,12 @@
   苏北、江浦六合、宁波舟山、赣州一带归谁，长江与黄浦江上的英日分界  tools/yangtze.py（界线取自府界和河道，不手描；改换地范围后跑 geometry，只改黄浦江跑 yangtze）
   马来亚的北界（北大年一带与沙敦归马来亚）  tools/malaya.py（取府界，不手描；改后跑 malaya）
   香港一块（粤东北、桂北与赣州一带，中间不画界线）  tools/geom5.py 的 NM 与 tools/yangtze.py
-  海洋名称的位置                  tools/seanames.py
+  海洋名称的位置与字体（左斜宋）  tools/seanames.py
   国家颜色                        tools/colors.py
   国界、邦界属地界、境内界河的粗细  tools/build1.py 的 KEY_W、BAND_O、DEP_*、RIN_*（国界须重于境内各线）；图例的样子在 tools/build3.py
   图例、年份、航线、说明文字      tools/build3.py
+  新大陆下移到原纬度、画幅高度    tools/shift.py（最后一步；各工具和数据里的坐标仍是底图坐标，美洲在其中偏北）
+  北极一带与阿拉斯加西端的补画    tools/arctic.py（改后跑 arctic）
   分歧点与世界观                  世界观与分歧点.md；图内说明开头的摘要在 tools/build3.py，两处一起改
   国界、附属界、河界              data/geometry.json 直接改点；或改 tools/geom5.py（1938 年版的改动）、
                                   tools/china.py（中国）、tools/balkans.py（巴尔干）后跑 geometry
@@ -46,7 +50,7 @@ import sys,os,subprocess
 HERE=os.path.dirname(os.path.abspath(__file__)); T=os.path.join(HERE,'tools')
 def do(name,*a):
     print('---',name,*a,flush=True); subprocess.run([sys.executable,os.path.join(T,name+'.py'),*a],check=True)
-STEPS=dict(svg=['build3'],check=['check'],png=['png'],preview=['preview'],fetch=['fetch'],islands=['islands'],jingjin=['jingjin'],midasia=['midasia'],arabia=['arabia'],yangtze=['yangtze'],malaya=['malaya'],geometry=['geometry'])
+STEPS=dict(fareast=['fareast'],arctic=['arctic'],svg=['build3'],check=['check'],png=['png'],preview=['preview'],fetch=['fetch'],islands=['islands'],jingjin=['jingjin'],midasia=['midasia'],arabia=['arabia'],yangtze=['yangtze'],malaya=['malaya'],geometry=['geometry'])
 if __name__=='__main__':
     if len(sys.argv)<2 or sys.argv[1] not in STEPS: print(__doc__); sys.exit(0 if len(sys.argv)<2 else 2)
     for s in STEPS[sys.argv[1]]: do(s,*sys.argv[2:])

@@ -28,7 +28,7 @@ GR={'GB':{
 '尼泊尔':'Nepal','锡金':'Sikkim','不丹':'Bhutan',
 '甘丹颇章':'Chamdo Gannan Ganzi Golog Haixi Nagqu Ngari Qinghai Shigatse Gansu_6 Gansu_7 Gansu_8 Gansu_9 Gansu_10',
 '印支':'Arakan Central_Siam_2 Bangkok_2 Dali Federated_Shan_States Irrawaddy Kentung_and_Yawnghwe Lanna Liangshan Magwe Mandalay Pegu Sagaing Siam Tenasserim Yunnan',
-'新几内亚':'Kaiser-Wilhelmsland','巴布亚':'Interior_Papua Papua'},
+'新几内亚':'Kaiser-Wilhelmsland Interior_Papua Papua'},
 'FR':{'西非':'Bamako Dahomey Gao Guinea Ivory_Coast Kayes_Koulikoro Mauritania Mauritanian_Desert Niger Portuguese_Guinea Senegal Southern_Sahara Tombouctou Upper_Volta','赤道非洲':'Borkou_Ennedi_Tibesti Chad Equatorial_Africa Gabon Middle_Congo','阿尔及利亚':'Algerian_Desert Algiers Constantine Tlemcen','摩洛哥':'Casablanca Marrakech Sidi_Ifni','圣多曼格':'Haiti','圣多明各':'Dominican_Republic'},
 'ES':{'墨西哥':'Baja_California Chiapas Chihuahua Coahuila Durango Guerrero Jalisco Mexico_City Oaxaca Sonora Tamaulipas Veracruz Yucatan','中美洲':'British_Honduras Costa_Rica El_Salvador Guatemala Honduras Nicaragua',
 '新格拉纳达':'Panamá Panamá_Canal La_Libertad Zulia Miranda Bolivar Cundinamarca Meta Ecuador Pastaza','秘鲁':'Loreto Lima Ucayali Santa_Cruz Arequipa La_Paz Tacna_Moquegua',
