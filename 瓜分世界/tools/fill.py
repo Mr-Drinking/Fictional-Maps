@@ -3,7 +3,7 @@ import math
 import numpy as np
 from shapely.geometry import Point,box as Box
 from shapely.strtree import STRtree
-from towns import MORE,NUDGE,SIDE,TEXT_AT,rank
+from towns import MORE,NUDGE,SIDE,TEXT_AT,CLOSE,rank
 from oldnames import tr,note
 GAP=dict(S=5.2,T=6.4,G=3.3)      # least distance to the next marker, in map units. G: great cities, which may stand closer to others; drawn like T
 ANGLE=((0,0),(180,.25),(22,.15),(338,.12),(158,.35),(202,.35),(270,.35),(90,.45),(45,.4),(315,.35),(135,.55),(225,.5))
@@ -27,7 +27,7 @@ def fill(res,snap,geo,glyphs,sea,near_border,near_coast,LAND,nodes,verbose=True)
         if d>1.2: left.append((t,'off the land %.1f'%d)); continue
         if not(1.5<p[0]<1398.5 and 1.5<p[1]<546): left.append((t,'off the sheet')); continue
         q=min(math.hypot(p[0]-x,p[1]-y)-(0 if r_<2 else 1) for x,y,r_ in mark)
-        if q<GAP[kind]: left.append((t,'%.1f from the next town'%q)); continue
+        if q<GAP['G' if t in CLOSE else kind]: left.append((t,'%.1f from the next town'%q)); continue
         if any(glyphs[j].intersection(Point(p).buffer(r+.15)).area>.01 for j in T0.query(Point(p).buffer(r+.15))): left.append((t,'marker under lettering')); continue
         if any(z.intersects(Point(p).buffer(r+.05)) for z in text): left.append((t,'marker under the name of a town')); continue
         w=(len(n)-1)*size*1030+s; h=s*.98; best=None

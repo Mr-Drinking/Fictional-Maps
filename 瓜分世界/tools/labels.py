@@ -43,16 +43,14 @@ add('陕甘联省自治政府','RU',1113.8,203.3,2,.0025,2.85,0,'a','Bold')
 add('山西','JP',1134.2,195.0,0,.0034,4.5,0,'a','Bold'); add('自治政府 山西','JP',1134.2,198.5,0,.0023,2.5,0,'a','Bold')
 add('五国共管','JP',1166.2,184.4,0,.00182,1.93)          # on the sea beside the joint ground (jingjin.py), whose stripes are too narrow for letters of a readable size; Japan is only the nearest owner
 add('华北联省','JP',1139.7,207.7,0,.0027,3.1,0,'a','Bold'); add('自治政府 华北','JP',1139.7,211.1,0,.0025,2.9,0,'a','Bold')
-add('浙赣联省自治政府','JP',1155.3,231.35,-21.5,.0024,2.5,0,'a','Bold')
+add('浙赣联省自治政府','JP',1153.7,233.3,-21.5,.0025,2.7,0,'a','Bold')
 GLP('福建','JP',[(1157.9,240.8),(1156.1,245.5)],.0034,'Bold')          # upright and parallel to Formosa across the strait
 add('德属东亚','DE',1155.6,200.4,-2,.0034,4.0,0,'a','Bold')
 add('长江联省','GB',1133.4,217.7,0,.0028,3.6,0,'a','Bold'); add('自治政府 长江','GB',1133.4,221.3,0,.0025,2.9,0,'a','Bold')
 add('四川自治政府','GB',1112.4,219.3,0,.0028,3.3,0,'a','Bold')
 add('湖南自治政府','GB',1132.1,236.8,0,.0023,2.42,0,'a','Bold')
 add('贵州自治政府','GB',1113.7,243.2,0,.0023,2.42,0,'a','Bold')
-add('英属广西','GB',1125.3,250.7,8,.0024,2.6,0,'a','Bold')
-add('英属广东','GB',1144.6,251.8,0,.003,3.6,0,'a','Bold')
-GLP('英属江西','GB',[(1144.25,238.4),(1147.05,238.4),(1144.25,241.15),(1147.05,241.15)],.0025,'Bold')
+add('香港','GB',1140.9,250.7,0,.0038,7.6,0,'a','Bold')          # the colony, up to Kweilin and Kanchow; its seat has the same name
 GLP('宁波','GB',[(1171.3,226.9),(1174.35,227.55)],.0020,'Bold')          # half on its ground, half on the sea
 # beside its seat, with a leader (LABEL_LEADERS), like Bahrain
 GLP('意属东亚','IT',[(1175.0,233.45),(1176.95,233.45),(1175.0,235.4),(1176.95,235.4)],.0018,'Bold')

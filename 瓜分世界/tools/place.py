@@ -30,7 +30,7 @@ def run(G,F,LAB,CF,HYD,special,path_pos,extra=[],nodes=[],out=repo('work/place.j
         q=(round(q[0]+ADJ.get(t,(0,0))[0],2),round(q[1]+ADJ.get(t,(0,0))[1],2))
         put(t,kind,q)
     for t,(lo,la) in STAR_NEW.items():
-        q,d,o=snap(t,geo(lo,la)); q=(round(q[0]+ADJ.get(t,(0,0))[0],2),round(q[1]+ADJ.get(t,(0,0))[1],2)); put(t,'P',q)
+        q,d,o=snap(t,geo(lo,la)); q=(round(q[0]+ADJ.get(t,(0,0))[0],2),round(q[1]+ADJ.get(t,(0,0))[1],2)); put(t,'S' if t in KIND_S else 'P',q)
     for L in(HAND,WORLD):
         for t,lo,la in L:
             q,d,o=snap(t,geo(lo,la)); q=(round(q[0]+ADJ.get(t,(0,0))[0],2),round(q[1]+ADJ.get(t,(0,0))[1],2)); put(t,'P' if t in KIND_P else 'T' if t in KIND_T else 'S',q)

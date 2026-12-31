@@ -22,7 +22,7 @@ def provinces():
     return {k:unary_union(v) for k,v in R.items()}
 def prefectures(province):
     """the prefectures of one province, name -> shape. The shapefile is in metres (Xian 1980, Gauss-Krueger, central meridian 111 E) and read straight from the archive.
-    It puts Suchow under Anhwei by mistake, but Kiangsu is not asked for here: its outer border comes from provinces()"""
+    It puts Suchow under Anhwei by mistake: the outer border of Kiangsu comes from provinces(), and only the line between Kiangning and Yangchow from here"""
     z=zipfile.ZipFile(repo('work/chgis/pref1911/v6_1911_pref_pgn_utf.zip')); d,s=[z.read('v6_1911_pref_pgn_utf.'+e) for e in('dbf','shp')]
     n,head,size=struct.unpack('<IHH',d[4:12]); at=1; field={}
     for p in range(32,head-1,32): field[d[p:p+11].split(b'\0')[0].decode()]=(at,at+d[p+16]); at+=d[p+16]

@@ -93,8 +93,8 @@ HUANG=RV('Huang'); JIN=RV('Jinsha')
 D5=[]; R5=[]
 def dl(a,b,o,L): D5.append((a+'|'+b,o,L))
 def rl(n,o,L): R5.append((n,o,L))
-NM=dict(CH='四川',CJ='长江',DW='印支',GN='贵州',TB='甘丹颇章',XI='湖南',GE='广东',GX='广西',HB='华北',JX='山西',MC='满洲',FJ='福建',ZG='浙赣',RUD='俄',SG='陕甘')
-for a,b in PAIR:
+NM=dict(CH='四川',CJ='长江',DW='印支',GN='贵州',TB='甘丹颇章',XI='湖南',GE='香港',GX='香港',HB='华北',JX='山西',MC='满洲',FJ='福建',ZG='浙赣',RUD='俄',SG='陕甘')
+for a,b in PAIR:          # Kwangtung and Kwangsi, as far as they are British, are one colony, Hong Kong: no line between them
     if OW[a]!=OW[b] or {a,b}=={'GX','GE'} or {a,b}=={'GN','GX'} or {a,b}=={'DW','TB'}: continue
     L=PAIR[(a,b)]; o=OW[a]
     if {a,b}=={'HB','JX'}:
@@ -108,8 +108,7 @@ ft=P2('DW','TB',pj(100.72,27.78)); W=[pj(97.95,28.34),pj(97.62,28.46),(1076.87,2
 fr=G['FR']
 def british(L,start):
     L=P2(*L,start); x=ls(L).difference(fr.buffer(.12)); m=max(lines(linemerge(x) if x.geom_type.startswith('Multi') else x),key=lambda l:l.length); c=list(m.coords); q=nearest_points(fr.boundary,Point(c[-1]))[0]; return (c if math.dist(c[0],start)<math.dist(c[-1],start) else c[::-1])[:]+[(q.x,q.y)]
-PAIR[('GE','GX')]=despur(PAIR[('GE','GX')],w=1.35,maxlen=14)          # Hwaitsi, a loop of Kwangsi inside Kwangtung, is straightened out
-g1=british(('GN','GX'),pj(109.48,26.03)); g2=british(('GE','GX'),pj(112.02,24.74)); print('Kwangsi lines end',g1[-1],g2[-1]); dl('贵州','广西','GB',g1); dl('广西','广东','GB',g2)
+g1=british(('GN','GX'),pj(109.48,26.03)); print('Kwangsi line ends',g1[-1]); dl('贵州','香港','GB',g1)
 # rivers between owners
 ysh=arc('JX','SG'); r,d=on_river(ysh,HUANG,buf=.35,minl=2,gap=2.5); print('Yellow river Shansi',[round(ls(x).length,1) for x in r]); [rl('黄河',None,x) for x in r]
 yc=arc('CH','YN'); print('CH|YN',yc[0],yc[-1],round(ls(yc).length,1)); rl('金沙江-牛栏江',None,yc if yc[0][0]<yc[-1][0] else yc[::-1])
