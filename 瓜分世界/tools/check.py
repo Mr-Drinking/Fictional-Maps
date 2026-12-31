@@ -42,7 +42,7 @@ from towns import rank,SMALL_AT
 odd=[(c['t'],c['k'],c['m'][2],c['s'],c['w']) for c in R if (c['m'][2],c['s'],c['w'])!=rank(c['sid'],c['k'])]; assert not odd,('符号或字号与等级不符',odd)
 assert SMALL_AT<={c['sid'] for c in R if c['k']=='P'},'小号只用于星标'
 # --- the rules of polities.py
-from polities import COUNTRY,SEAT,APART,JOINT,STATE,TITLE,PREFIX,OWNED
+from polities import COUNTRY,SEAT,APART,JOINT,STATE,TITLE,PREFIX,OWNED,INDOCHINA
 ground=lambda l:[p[:2] for p in l['pts']] if l['pts'] else [(l['x'],l['y'])]
 gone=[t for t in [*COUNTRY,*SEAT,*APART,*JOINT] if t not in L]; assert not gone,('没有标出',gone)
 known={*COUNTRY,*SEAT,*APART,*JOINT,*B.austria.STATES,*(t for t,*_ in B.ISLES),'自治政府'}
@@ -53,6 +53,7 @@ for t,seat in SEAT.items():
     print(t,'→',c[0]['t'],round(min(math.dist(c[0]['m'][:2],p) for p in ground(L[t])),1),end='; ')
 assert len(set(used))==len(used),'两个政权共用一个首府'
 spare=[c['sid'] for c in R if c['k']=='P' and id(c) not in used and c['sid'] not in [s for _,s in B.austria.STATES.values()]]; assert not spare,('有星而无政权',spare)
+dots={c['sid'] for c in R if c['k']=='S' and c['own']=='FR' and c['m'][0]>1050}; seats=set(INDOCHINA.values())-{SEAT['法属印度支那联邦']}; assert dots==seats,('印度支那的一级圆点应恰为联邦各主体的首府',dots^seats)
 assert set(STATE)<=set(SEAT) and all(t.endswith(tuple(TITLE)) for t in STATE),('有君主或政府的附属国要写国号',[t for t in STATE if t not in SEAT or not t.endswith(tuple(TITLE))])
 owned={t for t in L if t[1:2]=='属' and t[0] in OWNED}; assert len(PREFIX)==len(set(PREFIX)) and owned==set(PREFIX),('“某属”与名单对不上',owned^set(PREFIX))
 print(); print('stars',sum(c['k'] in('P','E') for c in R),'dots',sum(c['k']=='S' for c in R),'towns',sum(c['k']=='T' for c in R),'capitals',sum(c['k']=='C' for c in R),'joint',sum(c['k']=='D' for c in R),'outposts',sum(c['k']=='N' for c in R))

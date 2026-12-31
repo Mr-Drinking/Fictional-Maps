@@ -3,6 +3,7 @@
 1  Nothing inside a homeland or a dependency is lettered: a name needs ground of its own, bounded by a dependency line, by the sea or by another country.
 2  A dependency has exactly one seat, marked with a star, and a star stands for nothing else. Whether an island is a colony of its own or merely part of one
    follows its administration in 1938, whoever owns it on this map; so does the seat. Islands that are part of a colony or of a homeland carry their name, and a dot at most.
+   In the Indochinese federation the dots of the first level are the seats of its members (INDOCHINA) and no others; its other towns are ordinary ones.
 3  A state with a ruler or a government of its own is lettered with its full name (kingdom, sultanate, khanate, dominion, autonomous government ...), a colony under direct rule
    with the bare name of the country. 'X-owned' comes before a colony's name only if that name is used by several powers on this map or is that of a whole region,
    or if the country itself is divided between powers (Kwangtung and Kwangsi, British to the north and French to the south);
@@ -25,6 +26,9 @@ SEAT=_t('''
 多哥=洛美 喀麦隆=布埃亚 德属东非=达累斯萨拉姆 桑给巴尔苏丹国=桑给巴尔 德属西南非=温得和克 山东自治政府=济南
 突尼斯保护国=突尼斯城 利比亚=的黎波里 厄立特里亚=阿斯马拉 意属东非=亚的斯亚贝巴 意属索马里=摩加迪沙 多德卡尼斯群岛=罗得
 格陵兰=戈特霍布 斯属西印度=夏洛特阿马利亚 俄属波斯=德黑兰 希瓦汗国=希瓦 布哈拉埃米尔国=布哈拉 陕甘联省自治政府=西安 科威特酋长国=科威特城 哈伊勒酋长国=哈伊勒 内志酋长国=利雅得 也门教长国=萨那 希腊公国=雅典 塞尔维亚公国=贝尔格莱德 瓦拉几亚公国=布加勒斯特 摩尔达维亚公国=雅西''')
+# members of the Indochinese federation = their seats. Hanoi, seat of the federation too, has the star. The first five and Kwangchowwan are the members of 1938;
+# Yunnan, southern Kwangsi and Siam east of the Menam are French on this map only, and so are western Kwangtung and Hainan, which go with Kwangchowwan (Bangkok is held jointly, so Siam has its seat at Chantaboon, which France held from 1893 to 1904; Pattaya was a fishing village then)
+INDOCHINA=_t('北圻=河内 中圻=顺化 南圻=西贡 柬埔寨=金边 老挝=万象 广州湾=湛江 云南=昆明 广西=南宁 暹罗=尖竹汶')
 # ground of a homeland, or of a dependency lettered elsewhere, that lies apart: the bare name, and dots for its towns. Japan counts Korea and Karafuto as homeland, Formosa as a colony
 APART='阿拉斯加 夏威夷 冰岛 爱尔兰 朝鲜 海南 科摩罗 索科特拉'.split()
 # the ground that five powers hold jointly round Peking and Tientsin (jingjin.py): the words stand beside it on the sea, and it has no seat

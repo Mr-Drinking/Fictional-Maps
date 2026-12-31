@@ -20,6 +20,7 @@
   国名、附属国标注的位置和字号    tools/labels.py（新加、挪过的，海岛名在文末），data/label_fit.json（其余）
   大奥地利六邦的范围与邦府        tools/austria.py（改范围后需重算国界）
   译名                            tools/oldnames.py
+  法属印度支那联邦的各主体及其首府  tools/polities.py 的 INDOCHINA；境内其余城市在 tools/towns.py 的 KIND_T
   城市：增减、坐标、星或圆点      tools/towns.py（印度飞地也在这里，改后需重算国界）；共管城市在 tools/townmarks.py
   京津五国共管区：走向、宽度      tools/jingjin.py（改后跑 jingjin）
   各等级的符号大小、字号、字重    tools/towns.py 的 RANK（一级一行，别处不另设；地方太挤的小岛用小号，列在 SMALL_AT）
