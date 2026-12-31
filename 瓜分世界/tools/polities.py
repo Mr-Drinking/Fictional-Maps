@@ -28,7 +28,7 @@ SEAT=_t('''
 苏里南=帕拉马里博 库拉索=威廉斯塔德 荷属东印度=巴达维亚 比属刚果=利奥波德维尔
 巴西王国=里约热内卢 佛得角=普拉亚 葡属几内亚=博拉马 圣多美和普林西比=圣多美 安哥拉=罗安达 卡宾达=卡宾达 莫桑比克=洛伦索马贵斯 葡属印度=果阿 帝汶与索洛=帝力
 多哥=洛美 喀麦隆=布埃亚 德属东非=达累斯萨拉姆 德属西南非=温得和克 德属东亚=济南
-突尼斯保护国=突尼斯城 利比亚=的黎波里 厄立特里亚=阿斯马拉 意属东非=亚的斯亚贝巴 意属索马里=摩加迪沙 多德卡尼斯群岛=罗得 意属东亚=三门湾
+突尼斯贝伊国=突尼斯城 利比亚=的黎波里 厄立特里亚=阿斯马拉 意属东非=亚的斯亚贝巴 意属索马里=摩加迪沙 多德卡尼斯群岛=罗得 意属东亚=三门湾
 格陵兰=戈特霍布 斯属西印度=夏洛特阿马利亚 俄属波斯=德黑兰 希瓦汗国=希瓦 布哈拉埃米尔国=布哈拉 陕甘联省自治政府=西安 科威特酋长国=科威特城 哈伊勒酋长国=哈伊勒 内志酋长国=利雅得 也门教长国=萨那 希腊公国=雅典 塞尔维亚公国=贝尔格莱德 瓦拉几亚公国=布加勒斯特 摩尔达维亚公国=雅西''')
 # members of the Indochinese federation = their seats. Hanoi, seat of the federation too, has the star. The first five and Kwangchowwan are the members of 1938;
 # Yunnan, southern Kwangsi, Siam east of the Menam and Macao (had for the Casamance) are French on this map only, and so are western Kwangtung and Hainan, which go with Kwangchowwan (Bangkok is held jointly, so Siam has its seat at Chantaboon, which France held from 1893 to 1904; Pattaya was a fishing village then)
@@ -38,9 +38,9 @@ APART='阿拉斯加 夏威夷 冰岛 爱尔兰 朝鲜 海南 科摩罗 索科特
 # the ground that five powers hold jointly round Peking and Tientsin (jingjin.py): the words stand beside it on the sea, and it has no seat
 JOINT=['五国共管']
 # states with a ruler or a government of their own: the full name, which ends in one of TITLE
-TITLE='王国 帝国 苏丹国 汗国 埃米尔国 酋长国 教长国 公国 保护国 自治领 联邦 自治邦 自治政府 诸邦 颇章'.split()
+TITLE='王国 帝国 苏丹国 汗国 埃米尔国 贝伊国 酋长国 教长国 公国 保护国 自治领 联邦 自治邦 自治政府 诸邦 颇章'.split()
 STATE='''加拿大自治领 澳大利亚自治领 新西兰自治领 南非联邦 米斯基托王国 埃及王国 亚丁保护国 阿曼苏丹国 特鲁西尔诸邦 卡塔尔酋长国 巴林酋长国 卡拉特汗国 阿富汗王国 甘丹颇章 尼泊尔王国 锡金王国 不丹王国 马尔代夫苏丹国 砂拉越王国 四川自治政府 湖南自治政府 贵州自治政府
- 墨西哥自治邦 法属印度支那联邦 大满洲帝国 浙赣联省自治政府 巴西王国 桑给巴尔苏丹国 突尼斯保护国 希瓦汗国 布哈拉埃米尔国 陕甘联省自治政府 科威特酋长国 哈伊勒酋长国 内志酋长国 也门教长国 希腊公国 塞尔维亚公国 瓦拉几亚公国 摩尔达维亚公国'''.split()
+ 墨西哥自治邦 法属印度支那联邦 大满洲帝国 浙赣联省自治政府 巴西王国 桑给巴尔苏丹国 突尼斯贝伊国 希瓦汗国 布哈拉埃米尔国 陕甘联省自治政府 科威特酋长国 哈伊勒酋长国 内志酋长国 也门教长国 希腊公国 塞尔维亚公国 瓦拉几亚公国 摩尔达维亚公国'''.split()
 # colonies whose name is used by several powers on this map, or is that of a whole region
 PREFIX='''英属圭亚那 法属圭亚那 斯属西印度 英属背风群岛 英属向风群岛 英属维尔京 法属圣马丁 荷属圣马丁 西属中美洲 法属摩洛哥 西属摩洛哥 西属撒哈拉 法属西非 法属赤道非洲 英属东非 德属东非 意属东非 德属西南非 比属刚果 西属几内亚 葡属几内亚
  英属索马里兰 法属索马里 意属索马里 英属波斯 俄属波斯 英属印度 法属印度 葡属印度 英属印度支那 法属印度支那联邦 荷属东印度 日属南洋群岛 英属新几内亚 德属东亚 意属东亚'''.split()
