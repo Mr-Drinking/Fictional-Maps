@@ -29,7 +29,7 @@ def item(use,r,t,gap):
     global X_
     x=X_+r; w=len(t)*SPC; row.append('<g inkscape:label="%s"><use xlink:href="#%s" transform="translate(%s) scale(%s)"/>%s</g>'%(t,use,fp((x,Y)),n2(r),ktx(t,x+r+gap+w/2))); X_=x+r+gap+w+g_
 item('mark-capital',2.85,'首都',2.4); item('mark-puppet',2.25,'附属国、邦及属地首府',2.3); item('mark-seat',1.85,'一级行政中心',2.3); item('mark-town',1.35,'城市',2.2); item(duo('GB','FR'),2.6,'分治、共管',2.4); item(lease('DE'),1.95,'租借地、飞地',2.3)
-X_+=1.2; row.append('<g inkscape:label="邦界、属地界"><path d="M%s %sh9.2" fill="none" stroke="%s" stroke-width="2.95" stroke-opacity=".85"/><path d="M%s %sh9.2" fill="none" stroke="#ffe3bd" stroke-width="2.2"/><path d="M%s %sh8.4" fill="none" stroke="%s" stroke-width=".88"/>%s</g>'%(n2(X_),n2(Y),GLOW['GB'],n2(X_),n2(Y),n2(X_+.4),n2(Y),KEYC['GB'],ktx('邦界、属地界',X_+9.2+3.4+SPC*3))); X_+=9.2+3.4+SPC*6+g_
+X_+=1.2; row.append('<g inkscape:label="邦界、属地界"><path d="M%s %sh9.2" fill="none" stroke="%s" stroke-width="2.95"/><path d="M%s %sh9.2" fill="none" stroke="#ffe3bd" stroke-width="1.6" stroke-opacity=".45"/><path d="M%s %sh8.4" fill="none" stroke="%s" stroke-width=".62"/>%s</g>'%(n2(X_),n2(Y),hx(PAL['GB']['duo']),n2(X_),n2(Y),n2(X_+.4),n2(Y),KEYC['GB'],ktx('邦界、属地界',X_+9.2+3.4+SPC*3))); X_+=9.2+3.4+SPC*6+g_
 X_+=1.2; wv='M%s %sc1.75 -2.4 3.6 -2.05 5.1 -.4s3.1 2.25 4.8 -.4'%(n2(X_),n2(Y+.3))
 row.append('<g inkscape:label="河界"><path d="%s" fill="none" stroke="#ffe3bd" stroke-width="2.5"/><path d="%s" fill="none" stroke="#1f6d72" stroke-width="1.05"/>%s</g></g>'%(wv,wv,ktx('河界',X_+9.9+3.2+SPC))); print('legend row ends at',round(X_+9.9+3.2+SPC*2,1))
 i=K.rindex('</g>'); K=K[:i]+''.join(row)+K[i:]

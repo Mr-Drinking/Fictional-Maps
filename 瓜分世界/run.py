@@ -30,6 +30,7 @@
   英奥在阿拉伯的分界，科威特、哈伊勒、内志、也门、卡塔尔  tools/arabia.py（改后跑 arabia）
   海洋名称的位置                  tools/seanames.py
   国家颜色                        tools/colors.py
+  国界、邦界属地界、境内界河的粗细  tools/build1.py 的 KEY_W、BAND_O、DEP_*、RIN_*（国界须重于境内各线）；图例的样子在 tools/build3.py
   图例、年份、航线、说明文字      tools/build3.py
   国界、附属界、河界              data/geometry.json 直接改点；或改 tools/geom5.py（1938 年版的改动）、
                                   tools/china.py（中国）、tools/balkans.py（巴尔干）后跑 geometry

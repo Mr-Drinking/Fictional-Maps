@@ -110,6 +110,12 @@ for o,c in KEYOLD.items(): S=S.replace(c,KEYC[o])
 GLOW={o:re.search(r'<g id="country-%s".*?stroke="(#[0-9a-fA-F]+)"'%o,S,re.S).group(1) for o in KEYC}
 LABC={o:hx(p['label']) for o,p in PAL.items()}; HALC={o:hx(p['halo']) for o,p in PAL.items()}
 FILLC={o:re.search(r'<linearGradient id="tint-%s".*?stop-color="[^"]*".*?stop-color="(#[0-9A-Fa-f]+)"'%o,S,re.S).group(1) for o in KEYC}
+# ------------------------------------------------------------------ line weights: the border between two powers always outranks a line inside one
+KEY_W,BAND_O='.29','.6'                        # national border: ink line, light band inside it
+DEP_CASE,DEP_INK=('.46','.4'),('.165','.8')    # line between the lands of one power: light casing, ink (width, opacity)
+RIN_CASE,RIN_INK=('.52','.45'),('.22','.9')    # the same where it follows a river
+for a_,b_ in(('stroke-width=".225" stroke-opacity=".93"','stroke-width="%s" stroke-opacity=".93"'%KEY_W),('stroke="#fff2be" opacity=".42"','stroke="#fff2be" opacity="%s"'%BAND_O)):
+    assert S.count(a_)==len(G),(a_,S.count(a_)); S=S.replace(a_,b_)
 # ------------------------------------------------------------------ dependency, river and canal layers
 # One country in one colour; six named, unpainted views of the polygons bounded by the stored state lines.
 AH_AREAS=austria.areas(F,PV)
@@ -127,16 +133,16 @@ NAMEZ=dict(GB='英国',JP='日本',FR='法国',RU='俄国',AH='奥地利',ES='�
 for o,LL in by.items():
     d=''.join(linepath(L) for n,L in LL); DEFS.append('<path id="dependency-%s" d="%s"/>'%(o,d))
     u='<use xlink:href="#dependency-%s"'%o
-    DEPG.append('<g id="dependencies-%s" inkscape:label="%s" clip-path="url(#clip-%s)"><g stroke="%s">%s stroke-width="3.6" stroke-opacity=".07"/>%s stroke-width="2.5" stroke-opacity=".09"/>%s stroke-width="1.7" stroke-opacity=".12"/>%s stroke-width="1.15" stroke-opacity=".15"/></g>%s stroke="#ffe9c4" stroke-width=".66" stroke-opacity=".86"/>%s stroke="%s" stroke-width=".235" stroke-opacity=".93"/></g>'%(o,('大奥地利邦界' if o=='AH' else NAMEZ[o]+'属地界'),o,GLOW[o],u,u,u,u,u,u,KEYC[o]))
+    DEPG.append('<g id="dependencies-%s" inkscape:label="%s" clip-path="url(#clip-%s)"><g stroke="%s">%s stroke-width="1.7" stroke-opacity=".07"/>%s stroke-width="1.15" stroke-opacity=".09"/></g>%s stroke="#ffe9c4" stroke-width="%s" stroke-opacity="%s"/>%s stroke="%s" stroke-width="%s" stroke-opacity="%s"/></g>'%(o,('大奥地利邦界' if o=='AH' else NAMEZ[o]+'属地界'),o,GLOW[o],u,u,u,*DEP_CASE,u,KEYC[o],*DEP_INK))
 RIVG=[]
 land=shapely.union_all([g.buffer(.01) for g in G.values()]) if 'shapely' in globals() else None
 rd=[]
 for n,o,L in F['riv']: rd.append((n,o,linepath(L,r=.3)))
-DEFS.append('<path id="river-lines" d="%s"/>'%''.join(d for n,o,d in rd)); rin=collections.OrderedDict()
+DEFS.append('<path id="river-lines" d="%s"/>'%''.join(d for n,o,d in rd if not o)); rin=collections.OrderedDict()
 for n,o,d in rd:
     if o: rin.setdefault(o,[]).append(d)
 for o,d in rin.items(): DEFS.append('<path id="river-lines-%s" d="%s"/>'%(o,''.join(d)))
-RGL=''.join('<g clip-path="url(#clip-%s)" stroke="%s">'%(o,GLOW[o])+''.join('<use xlink:href="#river-lines-%s" stroke-width="%s" stroke-opacity="%s"/>'%(o,w,a) for w,a in(('3.6','.07'),('2.5','.09'),('1.7','.12')))+'</g>' for o in rin)
+RGL=''.join('<g clip-path="url(#clip-%s)">'%o+''.join('<use xlink:href="#river-lines-%s" stroke="%s" stroke-width="%s" stroke-opacity="%s"/>'%(o,c,w,a) for c,(w,a) in((GLOW[o],('1.7','.07')),(GLOW[o],('1.15','.09')),('#ffe9c4',RIN_CASE),('#1f6d72',RIN_INK)))+'</g>' for o in rin)
 from oldnames import RNAME
 RIV='<g id="river-borders" inkscape:groupmode="layer" inkscape:label="河界" fill="none"><title>河界</title><desc>%s</desc>%s<use xlink:href="#river-lines" stroke="#ffe9c4" stroke-width=".8" stroke-opacity=".88"/><use xlink:href="#river-lines" stroke="#1f6d72" stroke-width=".345" stroke-opacity=".96"/></g>'%('、'.join(dict.fromkeys(RNAME.get(n,n) for n,o,d in rd)),RGL)
 DEP='<g id="dependencies" inkscape:groupmode="layer" inkscape:label="邦界、属地界" fill="none"><title>邦界、属地界</title>'+''.join(DEPG)+'</g>'
@@ -157,5 +163,5 @@ JINGJIN=('<g id="jingjin-corridor" inkscape:groupmode="layer" inkscape:label="�
          '<title>京津共管區 · 五國共管</title><desc>英、法、德、俄、日五國，即一九一三年善後大借款之五國銀行團，借款以鹽稅為抵押。範圍依一九〇一年《辛丑條約》第九款，自北京沿鐵路經天津、塘沽至山海關，取十二處駐地，連同鐵路以南至海之長蘆鹽灘。條約定鐵路兩側各二英里，圖上加寬，僅為示意。</desc>'
          '<use xlink:href="#jingjin-outline" fill="url(#jingjin-stripes)"/>'
          # its border is that of any country: a light band inside, the ink line on top
-         '<g clip-path="url(#clip-jingjin)"><use xlink:href="#jingjin-outline" stroke="#fff2be" stroke-width=".83" opacity=".42"/></g>'
-         '<use xlink:href="#jingjin-outline" stroke="%s" stroke-width=".225" stroke-opacity=".93"/></g>')%KEYC['JP']
+         '<g clip-path="url(#clip-jingjin)"><use xlink:href="#jingjin-outline" stroke="#fff2be" stroke-width=".83" opacity="%s"/></g>'
+         '<use xlink:href="#jingjin-outline" stroke="%s" stroke-width="%s" stroke-opacity=".93"/></g>')%(BAND_O,KEYC['JP'],KEY_W)
