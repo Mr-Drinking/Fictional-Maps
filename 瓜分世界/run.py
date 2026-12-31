@@ -8,7 +8,7 @@
   python3 run.py preview 1060 150 1200 270 10
                                   快速看一块国界：左、上、右、下（地图坐标）与放大倍数
   python3 run.py fetch [geo] [chgis] [fonts]
-                                  下载底图资料；没有 Noto Serif CJK 字体时加 fonts
+                                  下载底图资料；没有 Shanggu Serif 字体时加 fonts
   python3 run.py geometry         从头重算国界，写回 data/geometry.json（先 fetch）
   python3 run.py jingjin          只重划京津五国共管区，写回 data/geometry.json
   python3 run.py islands          只重划各处小岛、西属南美洲的分界、非洲的战前界线与美墨河界，写回 data/geometry.json

@@ -48,19 +48,17 @@ h=S2.index('<g id="hydronyms"'); e=S2.index('<g id="territory-labels"'); H=S2[h:
 for t,p in MV.items():
     H,k=re.subn(r'<g transform="translate\([-\d.]+ [-\d.]+\)([^>]*aria-label="%s")'%re.escape(t),lambda m:'<g transform="translate(%s)%s'%(fp(p),m.group(1)),H); assert k==1,(t,k)
 SEAW='Regular'
-def seaglyph(ch):
-    k='glyph-zh-%d'%ord(ch)
-    if k+'"' not in S2 and k not in NEWG:
-        f,cm,gs=face(SEAW); g=gs[cm[ord(ch)]]; p=SP(gs); g.draw(p); NEWG[k]=''.join(p.o)
-    return k
-NEWG={}
 def seaswap(m):
     t=m.group(2); n=tr(html.unescape(t))
-    if not re.search('[\u4e00-\u9fff]',t) or n==t: return m.group(0)
-    assert len(n)==len(t),(t,n); body=m.group(0).replace('aria-label="%s"'%t,'aria-label="%s"'%n).replace('<title>%s</title>'%t,'<title>%s</title>'%(n+('（%s）'%note(t) if note(t) else '')))
-    it=iter(list(n)*2); return re.sub(r'xlink:href="#glyph-zh-\d+"',lambda _:'xlink:href="#%s"'%seaglyph(next(it)),body)
-H=re.sub(r'(<g transform="[^"]*"[^>]*aria-label="([^"]*)"[^>]*>.*?</g>(?:<use [^>]*/>)*</g>)',seaswap,H,flags=re.S)
-S2=S2[:h]+H+S2[e:]; print('new sea glyphs',len(NEWG))
+    if not re.search('[\u4e00-\u9fff]',t): return m.group(0)
+    assert len(n)==len(t),(t,n)
+    body=m.group(0) if n==t else m.group(0).replace('aria-label="%s"'%t,'aria-label="%s"'%n).replace('<title>%s</title>'%t,'<title>%s</title>'%(n+('（%s）'%note(t) if note(t) else '')))
+    it=iter(list(n)*2); return re.sub(r'xlink:href="#glyph-zh-\d+"',lambda _:'xlink:href="#%s"'%gl(next(it),SEAW),body)
+H=re.sub(r'(<g transform="[^"]*"[^>]*aria-label="([^"]*)"[^>]*>(?:(?!<g transform).)*?</g>(?:<use [^>]*/>)*</g>)',seaswap,H,flags=re.S)
+assert 'xlink:href="#glyph-zh-' not in H
+S2=S2[:h]+H+S2[e:]
+# cartouche title (瓜分世界) also switches from the legacy base glyphs to the current Bold face
+S2=re.sub(r'xlink:href="#glyph-zb-(\d+)"',lambda m:'xlink:href="#%s"'%gl(chr(int(m.group(1))),'Bold'),S2)
 # ------------------------------------------------------------------ lanes: smaller nodes, Panama passage through the canal itself
 h=S2.index('<g id="lanes"'); e=S2.index('<g id="political"'); L_=S2[h:e]
 L_=re.sub(r'(<circle [^>]*?)r="1\.39"',r'\1r=".97"',L_); L_=re.sub(r'(<circle [^>]*?)r="\.5"',r'\1r=".36"',L_)
@@ -71,7 +69,7 @@ L_=L_.replace(p2,'M389.5 264.5L387.8 259.3L387.35 258.35L386.4 257.35L386.05 256
 S2=S2[:h]+L_+S2[e:]
 # ------------------------------------------------------------------ defs
 G_='\n'.join('<path id="%s" d="%s"/>'%(i,d) for i,d,w in USED.values())
-S2=S2.replace('</defs>','\n'.join('<path id="%s" d="%s"/>'%kv for kv in NEWG.items())+'\n'+'\n'.join(DEFS)+'\n'+'\n'.join(MD)+'\n'+G_+'\n</defs>',1)
+S2=S2.replace('</defs>','\n'.join(DEFS)+'\n'+'\n'.join(MD)+'\n'+G_+'\n</defs>',1)
 # drop glyph definitions nobody uses any more
 ref=set(re.findall(r'xlink:href="#([^"]+)"',S2))
 dead=[m for m in re.finditer(r'<path[^>]*?id="(glyph-[^"]+)"[^>]*?/>\s?',S2) if m.group(1) not in ref]
