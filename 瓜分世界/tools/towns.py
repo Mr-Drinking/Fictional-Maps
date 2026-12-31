@@ -5,7 +5,7 @@ import json
 LL={k:tuple(v) for k,v in json.load(open(repo('data/town_lonlat.json'),encoding='utf-8')).items()}
 LL.update({'斯坦利':(-57.85,-51.7),'顺化':(107.58,16.46),'万象':(102.6,17.97),'尖竹汶':(102.1,12.61),'金边':(104.92,11.56),'湛江':(110.4,21.25),'檀香山':(-157.86,21.31),'阿皮亚':(-171.76,-13.83),'帕皮提':(-149.57,-17.54)})
 CAPS='华盛顿 伦敦 巴黎 阿姆斯特丹 布鲁塞尔 伯尔尼 柏林 维也纳 罗马 君士坦丁堡 里斯本 马德里 斯德哥尔摩 圣彼得堡 东京'.split()
-HOME='京城 藻德济 吉隆坡 阿布扎比 雷克雅未克 托尔斯港 檀香山 顺化 万象 金边 尖竹汶 湛江 博马'.split()
+HOME='京城 藻德济 吉隆坡 文莱城 阿布扎比 雷克雅未克 托尔斯港 檀香山 顺化 万象 金边 尖竹汶 湛江 博马'.split()
 STAR_NEW={'得土安':(-5.37,35.57),'梧州':(111.28,23.48),'西班牙港':(-61.51,10.65),'利奥波德维尔':(15.31,-4.32),'科威特城':(47.98,29.37),'朱比角':(-12.92,27.94),'沙迦':(55.39,25.36),'堪培拉':(149.13,-35.28),'果阿':(73.83,15.5),'本地治里':(79.83,11.93),'哈伊勒':(41.69,27.52),'卡拉特':(66.59,29.03),'萨那':(44.2,15.35)}
 # one row to a rank: radius of the marker, size of the name, weight. Nothing else sets these, and check.py holds every town to them
 RANK=dict(C=(1.48,.0029,'Bold'),D=(1.12,.0025,'Bold'),P=(.94,.0022,'Bold'),E=(.94,.0022,'Bold'),L=(.8,.0019,'SemiBold'),N=(.72,.0019,'SemiBold'),S=(.6,.0019,'SemiBold'),T=(.44,.00178,'SemiBold'))
@@ -72,7 +72,7 @@ TEXT_MOVE={'太子港':(413.3,222.3),'拿骚':(398.6,195.6),'伯尔尼':(725.0,1
 SUB_DX={'广州':-1.28}
 
 # --- rank after the draft of 30 Dec 2026: seats of dependencies take the star, former seats the dot
-KIND_P=set('加拉加斯 贵阳 成都 西安 杭州 长沙 福州 太原 济南 雅典 贝尔格莱德 布加勒斯特 雅西 布拉格 伦贝格 萨格勒布 威尼斯 德黑兰 设拉子'.split())
+KIND_P=set('古晋 加拉加斯 贵阳 成都 西安 杭州 长沙 福州 太原 济南 雅典 贝尔格莱德 布加勒斯特 雅西 布拉格 伦贝格 萨格勒布 威尼斯 德黑兰 设拉子'.split())
 KIND_S=set('重庆 河池 梧州 墨尔本 伊斯法罕'.split())
 # in French Indochina but not the seat of a member of the federation (polities.py, INDOCHINA): ordinary towns
 KIND_T=set('岘港 西哈努克市 防城港 西沙 海口'.split())
