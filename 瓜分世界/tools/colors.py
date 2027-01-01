@@ -1,7 +1,7 @@
-"""country colours taken from Victoria 3 (common/country_definitions), as listed on the official wiki"""
+"""country colours as Victoria 3 (1.15.3) shows them on the map for each government of this world. Defaults: common/country_definitions/00_countries.txt (GBR is written there as hsv, hue 0-1; SPA and NET as hsv360, hue in degrees). Government colours, common/dynamic_country_map_colors: FR is the republic (revolutionary_blue; default 20,50,210); AH is the United States of Greater Austria, tag KUK formed from AUS under a monarchy (usga_grey, hsv360 221 12 84; AUS is 211,220,240). JP is a constitutional empire and keeps the default: white is only for an emperor ruling as autocrat, or a military or fascist government"""
 import re,math
-V3=dict(GB=(230,72,69),US=(66,94,193),RU=(47,91,18),FR=(20,50,210),JP=(194,53,60),SC=(62,122,189),DE=(147,130,110),OT=(170,206,162),AH=(211,220,240),IT=(125,171,84),ES=(212,7,6),PT=(28,82,148),NL=(204,41,41),BE=(235,200,127),CH=(165,45,38))
-TAG=dict(GB='GBR',US='USA',RU='RUS',FR='FRA',JP='JAP',SC='SCA',DE='GER',OT='TUR',AH='AUS',IT='ITA',ES='SPA',PT='POR',NL='NET',BE='BEL',CH='SWI')
+V3=dict(GB=(230,69,78),US=(66,94,193),RU=(47,91,18),FR=(38,99,156),JP=(194,53,60),SC=(62,122,189),DE=(147,130,110),OT=(170,206,162),AH=(188,197,214),IT=(125,171,84),ES=(212,136,6),PT=(28,82,148),NL=(204,95,41),BE=(235,200,127),CH=(165,45,38))
+TAG=dict(GB='GBR',US='USA',RU='RUS',FR='FRA',JP='JAP',SC='SCA',DE='GER',OT='TUR',AH='KUK',IT='ITA',ES='SPA',PT='POR',NL='NET',BE='BEL',CH='SWI')
 def lin(v): v/=255; return v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4
 def unl(v): v=max(0,min(1,v)); return round(255*(12.92*v if v<=.0031308 else 1.055*v**(1/2.4)-.055))
 def lab(c):
