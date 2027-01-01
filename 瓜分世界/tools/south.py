@@ -141,7 +141,7 @@ def check(G):
     assert not G['GB'].intersects(box(1340,440,1405,480)),'新西兰原来的位置上还有陆地'
     assert not G['FR'].intersects(KG_OLD),'凯尔盖朗原来的位置上还有陆地'
     for a3,o,at in(('AUS','GB',south_pacific),('NZL','GB',south_pacific),('FLK','GB',south_america),('CHL','ES',south_america)):
-        for lo,la,_ in SMALL[a3]: assert G[o].distance(Point(at([lo],[la])[0]))<1.5,('原图上有的小岛不见了',a3,lo,la)
+        for lo,la,_ in SMALL[a3]: assert G[o].distance(Point(at([lo],[la])[0]))<.35,('原图上有的小岛不见了',a3,lo,la)
     au=max((p for p in polys(G['GB']) if AU_BOX.contains(p)),key=lambda p:p.area)
     for lo,la,i,want in((113.2,-26.0,0,'西'),(153.6,-28.6,2,'东')): assert abs(au.bounds[i]-geo(lo,la)[0])<1.5,('澳大利亚%s端应在原经度'%want,au.bounds[i],geo(lo,la)[0])
     assert not au.contains(Point(geo(146.5,-42.0))),'巴斯海峡应是通的'
