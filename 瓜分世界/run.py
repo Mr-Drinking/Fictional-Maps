@@ -16,6 +16,7 @@
   python3 run.py arabia           只重划阿拉伯各国的分界，写回 data/geometry.json
   python3 run.py yangtze          只做长江下游的英日互换（苏北、宁波舟山、赣州一带）与上海的英日分界，写回 data/geometry.json（先 fetch）
   python3 run.py malaya           只重划马来亚的北界，写回 data/geometry.json（先 fetch）
+  python3 run.py ladakh           只重划尼泊尔以西的印藏界线（底图在拉达克、斯比提一带画偏了），写回 data/geometry.json（先 fetch）
   python3 run.py fareast          只重画东经 147 度以东的俄国远东（底图在这一带画歪了），写回 data/geometry.json（先 fetch）
   python3 run.py south            只重画南美南部、澳大利亚、新西兰与凯尔盖朗（底图在这几处画走了样、挪了纬度），写回 data/geometry.json（先 fetch）
   python3 run.py jpisles          只重画南西诸岛（奄美以南）与小笠原、硫黄诸岛（底图画走了样），写回 data/geometry.json（先 fetch）
@@ -36,6 +37,7 @@
   英奥在阿拉伯的分界，科威特、哈伊勒、内志、也门、卡塔尔  tools/arabia.py（改后跑 arabia）
   苏北、江浦六合、宁波舟山、赣州一带归谁，长江与黄浦江上的英日分界  tools/yangtze.py（界线取自府界和河道，不手描；改换地范围后跑 geometry，只改黄浦江跑 yangtze）
   马来亚的北界（北大年一带与沙敦归马来亚）  tools/malaya.py（取府界，不手描；改后跑 malaya）
+  尼泊尔以西的印藏界线（拉达克、斯比提）  tools/ladakh.py（取 1911 年西藏省界，不手描；改后跑 ladakh）
   香港一块（粤东北、桂北与赣州一带，中间不画界线）  tools/geom5.py 的 NM 与 tools/yangtze.py
   海洋名称的位置与字体（左斜宋）  tools/seanames.py
   国家颜色                        tools/colors.py
@@ -54,7 +56,7 @@ import sys,os,subprocess
 HERE=os.path.dirname(os.path.abspath(__file__)); T=os.path.join(HERE,'tools')
 def do(name,*a):
     print('---',name,*a,flush=True); subprocess.run([sys.executable,os.path.join(T,name+'.py'),*a],check=True)
-STEPS=dict(fareast=['fareast'],south=['south'],jpisles=['jpisles'],arctic=['arctic'],svg=['build3'],check=['check'],png=['png'],preview=['preview'],fetch=['fetch'],islands=['islands'],jingjin=['jingjin'],midasia=['midasia'],arabia=['arabia'],yangtze=['yangtze'],malaya=['malaya'],geometry=['geometry'])
+STEPS=dict(fareast=['fareast'],south=['south'],jpisles=['jpisles'],arctic=['arctic'],svg=['build3'],check=['check'],png=['png'],preview=['preview'],fetch=['fetch'],islands=['islands'],jingjin=['jingjin'],midasia=['midasia'],arabia=['arabia'],yangtze=['yangtze'],malaya=['malaya'],ladakh=['ladakh'],geometry=['geometry'])
 if __name__=='__main__':
     if len(sys.argv)<2 or sys.argv[1] not in STEPS: print(__doc__); sys.exit(0 if len(sys.argv)<2 else 2)
     for s in STEPS[sys.argv[1]]: do(s,*sys.argv[2:])

@@ -39,6 +39,8 @@ import yangtze
 print('Yangtze checked',yangtze.check(B.F))
 import malaya
 print('Malaya and Sarawak checked',malaya.check(B.F))
+import ladakh
+print('India and Tibet checked',ladakh.check(B.F))
 import fareast
 print('Far east checked, Chukotka reaches',fareast.check(B.G))
 import south
