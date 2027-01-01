@@ -13,7 +13,7 @@ from ne import c0
 X=lambda lo:float(far(lo,62)[0][0])
 # where Natural Earth takes over: all the land from the seam eastwards, and the northern coast from 127°E (where it lies above the top of the sheet)
 REGION=unary_union([box(X(SEAM),-60,1600,150),box(X(127),-60,1600,30)])
-def land(a3,keep,beyond=False,within=None):
+def land(a3,keep,beyond=False,within=None,least=.25):
     out=[]
     for p in polys(c0()[a3]):
         rings=[np.array(r.coords)[:,:2] for r in [p.exterior,*p.interiors]]
@@ -21,13 +21,13 @@ def land(a3,keep,beyond=False,within=None):
         if not keep(rings[0]): continue
         q=Polygon(far(rings[0][:,0],rings[0][:,1]),[far(c[:,0],c[:,1]) for c in rings[1:]])
         q=q.simplify(.12)
-        if q.area>.25: out.append(make_valid(q))
+        if q.area>least: out.append(make_valid(q))
     return unary_union(out).intersection(within or REGION.buffer(.8,join_style=2))
 def redraw(G):
     kuril=lambda c:144<c[:,0].mean()<157 and c[:,1].max()<51
     # from Iturup to Shumshu; Kunashiri, under the shoulder of Hokkaido, stays as drawn
     far_kurils=box(X(146.7),90,X(157.5),175)
-    jp=land('RUS',lambda c:146.7<c[:,0].mean()<157 and c[:,1].max()<51,beyond=True,within=box(X(146.7)-1,90,X(157.5),175))
+    jp=land('RUS',lambda c:146.7<c[:,0].mean()<157 and c[:,1].max()<51,beyond=True,within=box(X(146.7)-1,90,X(157.5),175),least=.08)   # the middle Kurils are tiny
     ru=land('RUS',lambda c:c[:,0].max()>127 and not kuril(c),beyond=True)
     us=land('USA',lambda c:c[:,0].min()>160)                                           # Attu and its neighbours
     others=unary_union([g for o,g in G.items() if o not in('RU','US','JP')]+[G['JP'].difference(far_kurils)])

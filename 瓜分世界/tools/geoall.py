@@ -25,8 +25,7 @@ def region(lo,la):
         return 'NAmerica'
     if -25<lo<-13 and 63<la<67: return 'Iceland'
     if -8.3<lo<2 and 49.8<la<59 and not (lo>1.2 and la<51.1): return 'Ireland' if lo<-5.4 and la<55.4 else 'Britain'
-    if la<-10 and 112<lo<155: return 'Tasmania' if la<-39.5 else 'Australia'
-    if lo>165 and la<-34: return 'NZ'
+    if la<-10 and 112<lo<155 or lo>165 and la<-34 or la<-45 and 60<lo<80: return 'South'      # Australia, New Zealand, Kerguelen
     if la>=52 and lo<100: return 'North'
     if lo>=100 and la>42 or (lo>=130 and la>30): return 'Siberia'
     if la>34 and lo<44.5: return 'Europe'
@@ -40,17 +39,17 @@ SEAM,FADE,OFF=147,153,(0,-.6)          # the little by which the base map is off
 def far(lo,la):
     lo=np.atleast_1d(np.asarray(lo,float))%360; w=np.clip((FADE-lo)/(FADE-SEAM),0,1)
     return base(PJ['EAsia'],lo,np.atleast_1d(np.asarray(la,float)))+np.c_[w*OFF[0],w*OFF[1]]
-# South of 36.5°S the base map squeezes South America more and more (Cape Horn by some 28 units) and it sets New Zealand some 40 units north; south.py draws both where they lie,
-# and towns there go by the same rules. In South America the base map's corrections are taken out again from the first of these latitudes to the second
+# South of 36.5°S the base map squeezes South America more and more (Cape Horn by some 28 units); it sets New Zealand some 40 units north, pinches Australia in from east and west
+# and lifts its south coast, and puts Kerguelen far to the north-east. south.py draws all of them where they lie, and towns there go by the same rules. In South America the base map's corrections are taken out again from the first of these latitudes to the second
 CONE=(-36.5,-45)
 def cone(la): return np.clip((np.asarray(la,float)-CONE[1])/(CONE[0]-CONE[1]),0,1)
 def south_pacific(lo,la):
-    """New Zealand: the plain Miller of the Old World, equator at 349, as many units to the degree north-south as east-west"""
+    """Australia, New Zealand, Kerguelen: the plain Miller of the Old World, equator at 349, as many units to the degree north-south as east-west"""
     return np.c_[698.1+3.893*np.asarray(lo,float),349-3.893*180/np.pi*mil(la)]
 def geo(lo,la,reg=None):
     if reg is None and la>45 and (lo>=SEAM or lo<-169 and la>60): return tuple(round(float(v),2) for v in far(lo,la)[0])
     r=reg or region(lo,la)
-    if r=='NZ': return tuple(round(float(v),2) for v in south_pacific([lo],[la])[0])
+    if r=='South': return tuple(round(float(v),2) for v in south_pacific([lo],[la])[0])
     if r in AFF: return tuple(round(v,2) for v in apply(r,lo,la))
     if r=='Greenland': r='NAmerica'
     p=base(PJ[r],[lo],[la])[0]; dx,dy=rbf(r,lo,la)
