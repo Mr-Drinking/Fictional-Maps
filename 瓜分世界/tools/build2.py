@@ -41,7 +41,8 @@ DROP={'海地','圣多明各','葡属帝汶','日属台湾','法属印度支那�
       '古巴','利比里亚','关岛','萨摩亚','新赫布里底','摩洛哥','葡属安哥拉','英属尼日利亚','意属利比亚','日属朝鲜','英属索科特拉','英属新几内亚','巴布亚','西属几内亚',
       '斐济','毛里求斯','冈比亚','留尼汪','塔希提','百慕大','巴哈马','英属埃及','英属内志','锡金','阿富汗',
       '巴西王国','新格拉纳达','拉普拉塔','西属中美洲','布哈拉埃米尔国','希瓦汗国','荷属东印度','突尼斯','西属秘鲁','西属智利','德属多哥','德属喀麦隆','尼泊尔','不丹','阿曼',
-      '西属撒哈拉','马耳他','阿尔及利亚','贝专纳','莫桑比克','马达加斯加','英属圭亚那','苏里南','法属圭亚那','加拿大自治领','格陵兰','爱尔兰'}
+      '西属撒哈拉','马耳他','阿尔及利亚','贝专纳','莫桑比克','马达加斯加','英属圭亚那','苏里南','法属圭亚那','加拿大自治领','格陵兰','爱尔兰',
+      '法兰西','西班牙','意大利','葡萄牙'}
 # regions inside a homeland or a dependency, without a border of their own, are not lettered (the rule is in polities.py)
 DROP|={'巴塔哥尼亚','哈萨','穆桑代姆','北海道'}
 SHIFT={'英属印度支那':(-2.6,.2),'英属索马里兰':(2.0,-.4),'波多黎各':(-6.6,2.0),'德属西南非':(-1.6,0),'巴拿马':(0,0)}
@@ -56,6 +57,11 @@ for e in LF:
     if o is None: o=min(G,key=lambda o:min(p.distance(Point(x,y)) for p in polys(G[o])))
     x+=dx_; y+=dy_; s*=SIZE.get(e['t'],1); sp*=SIZE.get(e['t'],1)
     add(e['t'],o,round(x,1),round(y,1),th,round(s,5),round(sp,2),round(k,5),e['mode'],e['w'] if e['w']!='Medium' else 'SemiBold')
+# leading: the centres of two lines of a name stand LEAD times their letter size apart, everywhere on the map (the mean size, where the lines differ)
+LEAD=1.2
+def stack(y,s,sp,*rows):
+    '''letter centres of a name in several lines, the block centred on y: rows are (x of the middle of the line, letters in it)'''
+    return [(round(x+(i-(n-1)/2)*sp,2),round(y+(j-(len(rows)-1)/2)*LEAD*s*1000,2)) for j,(x,n) in enumerate(rows) for i in range(n)]
 GLP=lambda t,o,pts,s,w='SemiBold',mode='u': add(t,o,0,0,0,s,0,0,mode,w,pts)
 exec(open(repo('tools/labels.py')).read())
 from oldnames import tr,plain,note
@@ -152,6 +158,6 @@ for c in CITY:
             q=(a+(px-a)*gap/d,b+(py-b)*gap/d); LD.append('M%sL%s'%(fp(q),fp((px,py))))
     g=mark(c)+text(c['t'],pos,c['s'],c['w'],'#2b1719','#fdf3d8',hw=215,ho=.8,op=1,x=c['x'],y=c['y'],now=c['now'])
     if c['sub']:
-        m=len(c['sub']); ss=c['s']*.76; g+=text(c['sub'],[((i-(m-1)/2)*c['sp']*.8,0,0) for i in range(m)],ss,'SemiBold','#3a2224','#fdf3d8',hw=215,ho=.75,op=1,x=c['x']+c['dx'],y=c['y']+c['s']*1000*.98)
+        m=len(c['sub']); ss=c['s']*.76; g+=text(c['sub'],[((i-(m-1)/2)*c['sp']*.8,0,0) for i in range(m)],ss,'SemiBold','#3a2224','#fdf3d8',hw=215,ho=.75,op=1,x=c['x']+c['dx'],y=c['y']+LEAD*(c['s']*1000+ss*1000)/2)
     SEEN[c['t']]=SEEN.get(c['t'],0)+1; CG.append('<g id="city-%s" inkscape:label="%s">%s</g>'%(c['t']+('-%d'%SEEN[c['t']] if SEEN[c['t']]>1 else ''),c['t']+('（%s）'%c['sub'] if c['sub'] else ''),g))
 CITIES='<g id="cities" inkscape:groupmode="layer" inkscape:label="首都，附属国、邦及属地首府，一级行政中心">\n<title>首都，附属国、邦及属地首府，一级行政中心</title>\n<path id="city-leaders" d="%s" fill="none" stroke="#fdf0cf" stroke-width=".34" stroke-opacity=".8"/><path d="%s" fill="none" stroke="#4d3429" stroke-width=".115" stroke-opacity=".9"/>\n%s</g>\n'%(''.join(LD),''.join(LD),'\n'.join(CG))
