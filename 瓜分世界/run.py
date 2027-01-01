@@ -18,6 +18,7 @@
   python3 run.py malaya           只重划马来亚的北界，写回 data/geometry.json（先 fetch）
   python3 run.py fareast          只重画东经 147 度以东的俄国远东（底图在这一带画歪了），写回 data/geometry.json（先 fetch）
   python3 run.py south            只重画南美南部、澳大利亚、新西兰与凯尔盖朗（底图在这几处画走了样、挪了纬度），写回 data/geometry.json（先 fetch）
+  python3 run.py jpisles          只重画南西诸岛（奄美以南）与小笠原、硫黄诸岛（底图画走了样），写回 data/geometry.json（先 fetch）
   python3 run.py arctic           重做底图北缘以外的陆地，写回 data/arctic.json（先 fetch）
 
 要改什么，去哪里改：
@@ -43,6 +44,7 @@
   新大陆下移到原纬度、画幅高度    tools/shift.py（最后一步；各工具和数据里的坐标仍是底图坐标，美洲在其中偏北）
   北极一带与阿拉斯加西端的补画    tools/arctic.py（改后跑 arctic）
   南美南部、澳大利亚、新西兰等处的重画    tools/south.py（改后跑 south）
+  南西诸岛、小笠原的重画与放大倍数  tools/jpisles.py（改后跑 jpisles）
   分歧点与世界观                  世界观与分歧点.md；图内说明开头的摘要在 tools/build3.py，两处一起改
   国界、附属界、河界              data/geometry.json 直接改点；或改 tools/geom5.py（1938 年版的改动）、
                                   tools/china.py（中国）、tools/balkans.py（巴尔干）后跑 geometry
@@ -52,7 +54,7 @@ import sys,os,subprocess
 HERE=os.path.dirname(os.path.abspath(__file__)); T=os.path.join(HERE,'tools')
 def do(name,*a):
     print('---',name,*a,flush=True); subprocess.run([sys.executable,os.path.join(T,name+'.py'),*a],check=True)
-STEPS=dict(fareast=['fareast'],south=['south'],arctic=['arctic'],svg=['build3'],check=['check'],png=['png'],preview=['preview'],fetch=['fetch'],islands=['islands'],jingjin=['jingjin'],midasia=['midasia'],arabia=['arabia'],yangtze=['yangtze'],malaya=['malaya'],geometry=['geometry'])
+STEPS=dict(fareast=['fareast'],south=['south'],jpisles=['jpisles'],arctic=['arctic'],svg=['build3'],check=['check'],png=['png'],preview=['preview'],fetch=['fetch'],islands=['islands'],jingjin=['jingjin'],midasia=['midasia'],arabia=['arabia'],yangtze=['yangtze'],malaya=['malaya'],geometry=['geometry'])
 if __name__=='__main__':
     if len(sys.argv)<2 or sys.argv[1] not in STEPS: print(__doc__); sys.exit(0 if len(sys.argv)<2 else 2)
     for s in STEPS[sys.argv[1]]: do(s,*sys.argv[2:])

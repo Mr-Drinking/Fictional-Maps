@@ -1,7 +1,7 @@
 """all borders from scratch (run.py geometry). The stages hand work/geometry.json from one to the next; it takes the place of data/geometry.json only when every one of them has passed"""
 import os,subprocess,sys
 from paths import ROOT,repo
-STAGES=['east2','geom4','china','geom5','islands','midasia','arabia','yangtze','malaya','fareast','south']
+STAGES=['east2','geom4','china','geom5','islands','midasia','arabia','yangtze','malaya','fareast','south','jpisles']
 if __name__=='__main__':
     new=repo('work/geometry.json'); env=dict(os.environ,GEOMETRY_JSON=new)
     if os.path.exists(new): os.remove(new)
