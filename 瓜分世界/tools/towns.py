@@ -75,6 +75,7 @@ TEXT_MOVE['那霸']=(1192.3,243.35)          # west of the dot, a little low so 
 TEXT_AT.update({'贝尔法斯特':(678.35,105.16),'都柏林':(674.6,114.0)})
 TEXT_AT.update({'图利亚拉':(863.34,440.86),'陶拉纳鲁':(884.48,447.57)})          # both on the sea, clear of the last letter of Madagascar
 TEXT_AT['塞济斯菲厄泽']=(649.87,35.37)          # on the sea, so that Iceland has only its own name in the middle
+TEXT_AT['马德里']=(689.75,178.76)          # level with its star, between the two lines of the name of Spain
 # shift of the second line under a name, where the first was moved alone
 SUB_DX={'广州':-1.28}
 

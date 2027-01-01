@@ -59,9 +59,11 @@ for e in LF:
     add(e['t'],o,round(x,1),round(y,1),th,round(s,5),round(sp,2),round(k,5),e['mode'],e['w'] if e['w']!='Medium' else 'SemiBold')
 # leading: the centres of two lines of a name stand LEAD times their letter size apart, everywhere on the map (the mean size, where the lines differ)
 LEAD=1.2
-def stack(y,s,sp,*rows):
-    '''letter centres of a name in several lines, the block centred on y: rows are (x of the middle of the line, letters in it)'''
-    return [(round(x+(i-(n-1)/2)*sp,2),round(y+(j-(len(rows)-1)/2)*LEAD*s*1000,2)) for j,(x,n) in enumerate(rows) for i in range(n)]
+def stack(y,s,sp,*rows,k=0,th=0,town=0):
+    '''letter centres of a name in several lines, the block centred on y: rows are (x of the middle of the line, letters in it); with k every line is an arch, as in add(), th tilts the block, and the letters turn with both.
+    town: letter size of a town name that stands between the lines and counts as a line itself, so that the leading is kept from line to town and from town to line'''
+    P=[(x,(i-(n-1)/2)*sp,(j-(len(rows)-1)/2)*LEAD*(s+town)*1000) for j,(x,n) in enumerate(rows) for i in range(n)]; m=k*sum(u*u for x,u,v in P)/len(P); c,d=math.cos(math.radians(th)),math.sin(math.radians(th))
+    return [(round(x+c*u-d*(v+k*u*u-m),2),round(y+d*u+c*(v+k*u*u-m),2))+((round(th+math.degrees(math.atan(2*k*u)),1),) if k or th else ()) for x,u,v in P]
 GLP=lambda t,o,pts,s,w='SemiBold',mode='u': add(t,o,0,0,0,s,0,0,mode,w,pts)
 exec(open(repo('tools/labels.py')).read())
 from oldnames import tr,plain,note

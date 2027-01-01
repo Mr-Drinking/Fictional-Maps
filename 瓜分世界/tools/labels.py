@@ -4,9 +4,11 @@ GLP('尼亚萨兰','GB',[(829.78,392.75),(829.35,396.14),(829.17,399.56),(829.24
 # Europe
 # the dominion in two lines across the middle of its ground; the north of the island, which stayed in the United Kingdom, goes without a name (polities.py)
 GLP('爱尔兰自治领','GB',stack(113.25,.0033,3.8,(664.2,3),(664.2,3)),.0033,'Bold')
-# these four are lettered with their full titles
-GLP('法兰西共和国','FR',stack(150.25,.0058,7.5,(705.3,3),(705.3,3)),.0058)
-GLP('西班牙王国','ES',stack(171.8,.0052,8.0,(691.0,3),(691.0,2)),.0052)
+# these four are lettered with their full titles, in the middle of the country and bent as the country bends: the line halfway between the north and the south border
+# France: two low arches, highest in the middle; between the Gironde and the dot of Lyons
+GLP('法兰西共和国','FR',stack(149.1,.0056,6.7,(706.6,3),(706.6,3),k=.012),.0056)
+# Spain: in two lines with Madrid, which stands in the very centre, as a line of its own between them; both rise towards Aragon
+GLP('西班牙王国','ES',stack(178.83,.0052,7.4,(685.5,3),(685.5,2),k=-.0065,th=-5,town=.0029),.0052)
 GLP('意大利王国','IT',[(736.62,153.77),(741.65,160.12),(747.02,166.19),(752.71,171.95),(758.71,177.41)],.0036)          # evenly down the middle of the peninsula, and ending before it narrows
 # Portugal: the letters have the size its area asks for, like Ireland, which is as large (in Europe the size goes with the area to the power .32, 5.5 for Germany, 2.5 for the Netherlands); set 1.5 letters apart as Germany is, down the middle of the strip
 GLP('葡萄牙王国','PT',[(round(667.95-0.35*i,2),round(169.1+4.95*i,2),4) for i in range(5)],.00335,'Bold')
