@@ -1,4 +1,4 @@
-"""geometry, last stage: small islands of the West Indies, the Lesser Sundas and the oceans, British Honduras and the Miskito Kingdom, the divisions of Spanish South America, the African frontiers that only the Great War moved, the exchange of the Casamance for Macao, the border along the Suez canal, the rivers between the United States and Mexico, Zanzibar and the Ionian Islands, which are British, Batum, which is Ottoman, Igdir, which is Russian, and Olivenza, which is Portuguese. Works on data/geometry.json itself and may be run again and again
+"""geometry, last stage: small islands of the West Indies, the Lesser Sundas and the oceans, British Honduras and the Miskito Kingdom, the divisions of Spanish America, the African frontiers that only the Great War moved, the exchange of the Casamance for Macao, the border along the Suez canal, the rivers between the United States and Mexico, Zanzibar and the Ionian Islands, which are British, Batum, which is Ottoman, Igdir, which is Russian, and Olivenza, which is Portuguese. Works on data/geometry.json itself and may be run again and again
 (run.py islands); whoever holds an island before, it ends up with the owner named here."""
 import math
 from shapely import affinity
@@ -130,6 +130,11 @@ SPAIN={'委内瑞拉|新格拉纳达':[(419.7,246.6),(417.9,246.5),(416.3,247.5)
                        (395.7,310.4),(395.1,308.4),(395.6,306.2),(395.0,303.6),(395.4,301.2),(394.6,299.0),(394.9,297.2),(394.1,295.6),(394.6,294.0),(396.1,293.2),(397.4,291.9),(399.2,291.7),(400.8,290.9),(402.9,291.7),(404.6,291.6),(406.8,293.1),(409.0,293.4),(410.9,294.9),(413.4,295.1),(416.1,296.0),(418.2,297.5),(420.6,297.6),(422.6,299.1),(424.9,299.0),(427.03,299.72)],
        '秘鲁|拉普拉塔':[(428.0,323.59),(427.4,326.8),(427.9,329.6),(426.6,332.6),(426.9,335.4),(425.65,337.77),(426.4,337.9),(428.4,341.1),(429.9,344.1),(429.1,346.4),(428.3,348.7),(428.8,350.1),(427.9,352.1),(427.0,353.8),(427.8,355.1),(427.6,357.6),(428.6,359.2),(428.5,360.8),(426.3,362.3),(426.4,364.3),(428.4,366.9),(429.1,371.0),(430.0,371.1),(430.5,372.3),(430.0,373.8),(430.9,374.5),(429.8,376.1),(430.7,377.3),(430.6,378.2),(431.8,380.3),(430.2,381.9),(428.4,381.7),(427.0,380.9),(424.4,380.9)],
        '拉普拉塔|智利':[(423.27,397.78),(425.3,398.8),(427.0,399.2),(429.3,398.5)]}; AND=(430.54,398.7)
+# Mexico and Central America by the same rule. Chiapas, with Soconusco, was an intendancy of Guatemala until 1821 and went to Mexico only as a republic (1824, 1842); the line of 1882 is that of two republics.
+# The old limit of New Spain and Guatemala: the bar of Tonala at 16 N (1549), the Chilillo (its principal point in 1794), the Jineta and the Cerro de los Martinez, all four where the Supreme Court of Mexico placed them (controversia 121/2012, Diario Oficial of 25 March 2022),
+# then along Veracruz and Tabasco to the Usumacinta (state borders, Natural Earth). From there to British Honduras the line stays: Spain had set the north of Guatemala at 17 49 N in 1787
+CHIAPAS=[(331.28,229.61),(331.16,228.63),(330.79,228.14),(331.76,225.33),(332.84,224.59),(333.21,223.77),(333.63,223.24),(334.02,222.06),(334.22,221.91),(334.49,221.96),(334.88,222.22),(335.22,222.21),(335.26,222.51),(335.19,223.04),(335.29,223.62),(335.61,223.88),(335.92,224.31),
+         (336.18,224.43),(336.44,224.34),(337.56,223.38),(337.8,223.04),(338.77,222.68),(339.08,222.29),(339.79,222.35),(339.93,222.49),(339.98,222.91),(340.28,223.07),(340.38,223.2),(340.53,223.76),(340.97,224.01),(341.13,224.26),(341.42,224.47),(341.44,224.6),(341.49,224.751)]
 def spain(F):
     L=next(L for n,o,L in F['dep'] if n=='拉普拉塔|智利'); j=min(range(len(L)),key=lambda i:math.dist(L[i],AND)); assert math.dist(L[j],AND)<.1
     N={**SPAIN,'拉普拉塔|智利':SPAIN['拉普拉塔|智利']+[tuple(p) for p in L[j:]]}; land=max(polys(F['G']['ES']),key=lambda p:p.area)
@@ -137,6 +142,8 @@ def spain(F):
     for n,c in N.items():
         l=LineString(c); assert l.is_simple and all(land.exterior.distance(Point(c[i]))<.1 for i in(0,-1)),n
         F['dep'][k:k]=[(n,'ES',[tuple(p) for p in q.coords]) for q in getattr(l.intersection(land.buffer(.05)),'geoms',[l]) if q.length>.6]          # a line stops at the shores of Titicaca
+    k=next(i for i,d in enumerate(F['dep']) if d[0]=='墨西哥|中美洲'); L=F['dep'][k][2]; j=min(range(len(L)),key=lambda i:math.dist(L[i],CHIAPAS[-1])); c=CHIAPAS+[tuple(p) for p in L[j+1:]]
+    assert math.dist(L[j],CHIAPAS[-1])<.01 and LineString(c).is_simple and land.exterior.distance(Point(c[0]))<.1,'墨西哥|中美洲'; F['dep'][k]=('墨西哥|中美洲','ES',c)
 # The Great War was never fought, so Italy was never paid for it (article 13 of the treaty of London, 1915) and the African frontiers drawn on that account between 1919 and 1935 go back to where they were. Map units; the ground inside each outline goes to the country named.
 # French Equatorial Africa ends on the line of the Anglo-French declaration of 1899, from the Tropic of Cancer and 16 E to 19 30 N, 24 E, with Libya and then the Sudan beyond it; west of 16 E the border runs by 15 E, 23 N to Tummo. The Aouzou strip south of the line was promised to Italy in 1935, partly for its rights in Tunis,
 #   which is Italian here to begin with, and never handed over.
