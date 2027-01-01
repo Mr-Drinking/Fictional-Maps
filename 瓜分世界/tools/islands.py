@@ -1,4 +1,4 @@
-"""geometry, last stage: small islands of the West Indies, the Lesser Sundas and the oceans, British Honduras and the Miskito Kingdom, the divisions of Spanish America, the African frontiers that only the Great War moved, the exchange of the Casamance for Macao, the border along the Suez canal, the rivers between the United States and Mexico, Zanzibar and the Ionian Islands, which are British, Batum, which is Ottoman, Igdir, which is Russian, and Olivenza, which is Portuguese. Works on data/geometry.json itself and may be run again and again
+"""geometry, last stage: small islands of the West Indies, the Lesser Sundas and the oceans, British Honduras and the Miskito Kingdom, the divisions of Spanish America, the African frontiers that only the Great War moved, the exchange of the Casamance for Macao, the border along the Suez canal, the border of the United States and Mexico, Zanzibar and the Ionian Islands, which are British, Batum, which is Ottoman, Igdir, which is Russian, and Olivenza, which is Portuguese. Works on data/geometry.json itself and may be run again and again
 (run.py islands); whoever holds an island before, it ends up with the owner named here."""
 import math
 from shapely import affinity
@@ -106,10 +106,11 @@ def check(G):
     want.update({k+str(i):(q.representative_point().coords[0],o) for k,o in OCEAN.items() if k!='Attu_Island' for i,q in enumerate(polys(ocean(k)))})
     want.update(SINCE); want.update({'莱夫卡达':(LEUKAS,'GB'),'沃尼察':(geo(20.89,38.92),'OT'),'马菲亚':((852.87,379.96),'DE'),'巴统':(geo(*BATUM),'OT'),'胡洛':(geo(42.31,41.65),'OT'),'奥祖尔格蒂':(geo(42.0,41.92),'RU'),
                  '阿哈尔齐赫':(geo(42.99,41.64),'RU'),'伊德尔':(geo(*SURMALU),'RU'),'图兹卢卡':(geo(43.66,40.04),'RU'),'多乌巴亚泽特':(geo(44.08,39.55),'OT'),'卡古兹曼':(geo(43.13,40.15),'OT'),'奥利文萨':(geo(*OLIVENZA_TOWN),'PT'),'塔利加':(geo(-7.005,38.52),'PT'),'巴达霍斯':(geo(-6.9,38.88),'ES')})
+    want.update({'图森':(geo(-110.97,32.22),'ES'),'梅西亚':(geo(-106.9,32.25),'ES'),'尤马以南':(geo(-114.5,32.5),'ES'),'凤凰城':(geo(-112.07,33.45),'US'),'圣丽塔':(geo(-108.07,32.8),'US'),'埃尔帕索':(geo(-106.4,31.85),'US'),'古巴':(geo(-79.5,22.0),'US')})
     for n,(p,o) in want.items(): assert owner(G,p)==o,(n,owner(G,p),o)
     for p in(SINCE['科孚'][0],LEUKAS): q=next(q for q in polys(G['GB']) if q.contains(Point(p))); assert q.distance(G['OT'])>WATER,('科孚、莱夫卡达的水道被盖住了',p,q.distance(G['OT']))
     assert all(G[o].distance(Point(p))<.01 for o in('GB','OT') for p in SUEZ),'苏伊士运河不在英奥分界上'
-    assert all(G[o].boundary.distance(Point(p))<.001 for o in('US','ES') for p in RIO+COLORADO),'格兰德河、科罗拉多河不在美西分界上'
+    assert all(G[o].boundary.distance(Point(p))<.001 for o in('US','ES') for p in MEXICO[1]),'格兰德河、希拉河不在美西分界上'
     return len(want)
 # Brazil ends in the south-west where Spain and Portugal drew the line in 1777 (San Ildefonso): up the Madeira to a point halfway to the Amazon, thence west to the Javari. Acre became Brazilian only in 1903
 MADEIRA=[(442.9,332.65),(444.7,332.1),(446.4,330.5),(448.5,328.8),(450.1,327.7),(451.1,326.4),(452.6,325.6),(452.5,324.1)]; JAVARI=(409.62,323.2)
@@ -195,25 +196,27 @@ def exchange(F):
         P[i]=Polygon(q.exterior,[h for h in q.interiors if Polygon(h).area>.2]); G['FR']=MultiPolygon(P); print('澳门 -> FR',round(m[0].area,2))
 def suez(F):
     for n,(at,b,z) in BANKS.items(): cede(F['G'],n,at,b,z)
-# The United States and Mexico part along two rivers, both after Natural Earth, evened out like the other rivers (gt.py): the Rio Grande from 31 47 N above El Paso to the Gulf, and the Colorado for the few miles below Yuma.
-# The base map only had chords between corners of provinces, up to .4 off. Both countries take these very points. Each river stands between two corners the border had before: the last one on land and the next one on land or coast
-RIO=[(282.62,163.54),(283.19,163.77),(283.6,164.49),(283.93,164.89),(284.76,165.32),(287.03,167.49),(287.86,167.91),(288.42,168.33),(288.84,168.75),(289.17,169.57),(289.72,170.44),(289.71,171.13),(289.82,171.59),(290.36,172.68),(290.54,172.9),(290.94,173.23),(291.44,173.44),(292.26,174.18),(293.2,174.48),(293.55,174.78),
+# The United States and Mexico part where the peace of 1848 drew the line. What the Mexican republic sold in 1853, south of the Gila, Spain never did.
+# From the Gulf up the Rio Grande to 32 22 N, on which the commissioners of both sides settled in 1851, three degrees west, north to the Gila, down it to the Colorado, then straight to the Pacific a league south of San Diego (this last stretch as the base map has it).
+# Both rivers after Natural Earth, evened out like the other rivers (gt.py). The base map has the line of 1853, in chords between corners of provinces. Both countries take these very points, between two corners they had before: one by Mexicali, the other the last before the Gulf or on its coast
+RIO=[(281.33,160.93),(281.39,161.22),(281.95,162.21),(282.25,163.12),(282.33,163.26),(282.62,163.54),(283.19,163.77),(283.6,164.49),(283.93,164.89),(284.76,165.32),(287.03,167.49),(287.86,167.91),(288.42,168.33),(288.84,168.75),(289.17,169.57),(289.72,170.44),(289.71,171.13),(289.82,171.59),(290.36,172.68),(290.54,172.9),(290.94,173.23),(291.44,173.44),(292.26,174.18),(293.2,174.48),(293.55,174.78),
      (294.14,175.01),(294.75,175.44),(295.36,175.63),(295.78,175.6),(296.37,174.9),(296.75,174.62),(296.75,174.31),(297.01,173.5),(297.52,172.52),(297.79,172.37),(298.56,172.21),(298.9,171.85),(299.08,171.84),(299.8,172.12),(300.8,172.14),(301.58,172.25),(301.95,172.17),(302.44,172.31),(302.93,172.95),(303.17,173.03),
      (303.35,173.35),(303.84,173.64),(304.15,174.02),(304.89,174.58),(305.38,175.23),(305.58,175.93),(305.93,176.47),(306.14,177.01),(306.62,177.74),(306.71,178.16),(306.95,178.73),(307.72,179.35),(308.34,180.27),(308.65,180.86),(309.16,181.36),(309.63,181.55),(309.83,181.73),(310.0,182.28),(309.93,182.86),(310.16,183.32),
      (310.15,183.98),(310.88,184.97),(311.22,186.04),(311.44,186.33),(311.56,186.69),(312.65,186.95),(313.17,187.37),(314.12,187.59),(314.68,188.03),(314.95,188.16),(315.58,188.24),(316.44,188.22),(317.03,188.36),(317.62,188.82),(318.07,189.07),(318.22,189.07),(318.37,188.84),(318.62,188.71),(318.81,188.68)]
-COLORADO=[(250.69,159.41),(250.6,159.62),(250.43,159.86),(250.39,160.14),(250.33,160.34)]
-MEXICO={'格兰德河':(RIO,(280.45,163.33),{'US':(319.02,188.58),'ES':None}),'科罗拉多河':(COLORADO,(249.73,159.38),{'US':(259.01,163.34),'ES':(259.01,163.34)})}
-def follow(p,line):
-    """polygon p with its outline laid along line, between the corners nearest to the two ends of line"""
+GILA=[(250.69,159.41),(251.61,159.34),(251.98,159.1),(252.11,159.15),(252.32,159.41),(252.53,159.5),(253.15,159.33),(253.52,159.35),(253.8,159.19),(254.2,159.1),(254.96,158.73),(255.35,158.62),(255.92,158.3),(256.46,158.1),(256.86,158.04),(257.2,157.79),(258.17,158.07),(258.4,158.07),(258.54,157.99),(258.59,157.78),(258.49,157.44),(258.26,157.04),
+      (258.28,156.84),(258.52,156.69),(259.22,156.55),(259.69,156.36),(260.02,156.46),(261.11,157.35),(261.67,157.43),(263.14,158.01),(263.49,157.94),(264.09,157.68),(264.86,157.55),(265.32,157.62),(265.63,157.85),(266.1,158.03),(266.44,157.7),(267.1,157.29),(267.81,157.22),(268.34,157.29),(268.61,157.4),(269.23,157.86),(269.65,158.5)]
+THIRD=(269.65,160.93)          # three degrees west of the Rio Grande, where the line along 32 22 N turns north
+MEXICO=((249.73,159.38),GILA+[THIRD]+RIO,{'US':(319.02,188.58),'ES':None})
+def follow(p,line,far=1):
+    """polygon p with its outline laid along line, between the corners nearest to the two ends of line; what it replaces ran within far of it"""
     c=[q[:2] for q in p.exterior.coords[:-1]]; n=len(c); i,j=[min(range(n),key=lambda k:math.dist(c[k],q)) for q in(line[0],line[-1])]; assert max(math.dist(c[i],line[0]),math.dist(c[j],line[-1]))<.02,(c[i],c[j]); l=LineString(line)
-    arc=lambda a,b:[c[(a+k)%n] for k in range((b-a)%n+1)]; near=lambda q:max(l.distance(Point(v)) for v in q)<1; a,b=arc(i,j),arc(j,i); assert near(a)!=near(b)
+    arc=lambda a,b:[c[(a+k)%n] for k in range((b-a)%n+1)]; near=lambda q:max(l.distance(Point(v)) for v in q)<far; a,b=arc(i,j),arc(j,i); assert near(a)!=near(b)
     q=Polygon(line+b[1:-1] if near(a) else line[::-1]+a[1:-1],p.interiors); assert q.is_valid; return q
 def mexico(F):
-    G=F['G']
-    for n,(river,west,east) in MEXICO.items():
-        for o,e in east.items():
-            line=[west]+river+([e] if e else []); P=polys(G[o]); i=min(range(len(P)),key=lambda k:P[k].exterior.distance(Point(west)) if P[k].area>20 else 99); q=follow(P[i],line); print(n,o,round(q.area-P[i].area,2)); P[i]=q; G[o]=MultiPolygon(P)
-        F['riv']=[r for r in F['riv'] if r[0]!=n]+[(n,None,river)]
+    G=F['G']; west,border,east=MEXICO
+    for o,e in east.items():
+        line=[west]+border+([e] if e else []); P=polys(G[o]); i=min(range(len(P)),key=lambda k:P[k].exterior.distance(Point(west)) if P[k].area>20 else 99); q=follow(P[i],line,8); print('美墨边界',o,round(q.area-P[i].area,2)); P[i]=q; G[o]=MultiPolygon(P)
+    F['riv']=[r for r in F['riv'] if r[0] not in('格兰德河','希拉河','科罗拉多河')]+[('格兰德河',None,RIO),('希拉河',None,GILA)]
 # The frontier of the treaty of Adrianople (1829) ran up the Choloki and along the Adjarian mountains, and but for the war of 1877 it stands: Batum and its country are Ottoman.
 # The north and east sides of today's Adjara (Natural Earth 1:10m), from the sea to the frontier of Turkey
 BATUM=(41.64,41.65)

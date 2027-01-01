@@ -23,7 +23,7 @@ SEAT=_t('''
 英属新几内亚=莫尔兹比港 所罗门群岛=图拉吉 新赫布里底=维拉港 斐济=苏瓦 吉尔伯特及埃利斯群岛=大洋岛 萨摩亚=阿皮亚 皮特凯恩=亚当斯敦 澳大利亚自治领=堪培拉 新西兰自治领=惠灵顿
 圣皮埃尔和密克隆=圣皮埃尔 圣多曼格=太子港 圣多明各=圣多明各 瓜德罗普=巴斯特尔 马提尼克=法兰西堡 法属圭亚那=卡宴 法属摩洛哥=拉巴特 阿尔及利亚=阿尔及尔 法属西非=达喀尔 法属赤道非洲=布拉柴维尔 法属索马里=吉布提 马达加斯加=塔那那利佛 留尼汪=圣但尼 法属印度=本地治里 法属印度支那联邦=河内 新喀里多尼亚=努美阿 塔希提=帕皮提
 墨西哥自治邦=墨西哥城 西属中美洲=危地马拉城 新格拉纳达=波哥大 委内瑞拉=加拉加斯 秘鲁=利马 智利=圣地亚哥 拉普拉塔=布宜诺斯艾利斯 西属摩洛哥=得土安 西属撒哈拉=朱比角 西属几内亚=圣伊莎贝尔
-古巴=哈瓦那 波多黎各=圣胡安 菲律宾=马尼拉 利比里亚=蒙罗维亚
+波多黎各=圣胡安 菲律宾=马尼拉 利比里亚=蒙罗维亚
 大满洲帝国=新京 华北联省=石家庄 山西=太原 浙赣联省自治政府=杭州 福建=福州 台湾=台北 日属南洋群岛=科罗尔 关岛=阿加尼亚 瑙鲁=亚伦
 苏里南=帕拉马里博 库拉索=威廉斯塔德 荷属东印度=巴达维亚 比属刚果=利奥波德维尔
 巴西王国=里约热内卢 佛得角=普拉亚 葡属几内亚=博拉马 圣多美和普林西比=圣多美 安哥拉=罗安达 卡宾达=卡宾达 莫桑比克=洛伦索马贵斯 葡属印度=果阿 帝汶与索洛=帝力
@@ -33,8 +33,8 @@ SEAT=_t('''
 # members of the Indochinese federation = their seats. Hanoi, seat of the federation too, has the star. The first five and Kwangchowwan are the members of 1938;
 # Yunnan, southern Kwangsi, Siam east of the Menam and Macao (had for the Casamance) are French on this map only, and so are western Kwangtung and Hainan, which go with Kwangchowwan (Bangkok is held jointly, so Siam has its seat at Chantaboon, which France held from 1893 to 1904; Pattaya was a fishing village then)
 INDOCHINA=_t('北圻=河内 中圻=顺化 南圻=西贡 柬埔寨=金边 老挝=万象 广州湾=湛江 云南=昆明 广西=南宁 暹罗=尖竹汶 澳门=澳门')
-# ground of a homeland, or of a dependency lettered elsewhere, that lies apart: the bare name, and dots for its towns. Japan counts Korea and Karafuto as homeland, Formosa as a colony
-APART='阿拉斯加 夏威夷 冰岛 爱尔兰 朝鲜 海南 科摩罗 索科特拉'.split()
+# ground of a homeland, or of a dependency lettered elsewhere, that lies apart: the bare name, and dots for its towns. Japan counts Korea and Karafuto as homeland, Formosa as a colony; Cuba is a state of the Union (世界观与分歧点.md)
+APART='阿拉斯加 夏威夷 古巴 冰岛 爱尔兰 朝鲜 海南 科摩罗 索科特拉'.split()
 # the ground that five powers hold jointly round Peking and Tientsin (jingjin.py): the words stand beside it on the sea, and it has no seat
 JOINT=['五国共管']
 # states with a ruler or a government of their own: the full name, which ends in one of TITLE
