@@ -21,6 +21,8 @@ _p('''赫尔辛基=赫星法斯; 维尔纽斯=維爾那; 敖德萨=敖得薩; �
 _p('''阿姆斯特丹=亞摩斯德登; 布鲁塞尔=勃魯塞爾; 雷克雅未克=雷克雅維克; 瓦莱塔=瓦列他; 都柏林=都伯林; 加的夫=加的福; 雷恩=勒恩; 阿雅克肖=阿雅佐; 慕尼黑=明興; 斯图加特=斯徒嘉特; 柯尼斯堡=哥尼斯堡; 布雷斯劳=布勒斯勞; 斯特拉斯堡=斯脫拉斯堡; 格拉茨=格拉茲; 的里雅斯特=的里雅斯德; 得土安=戴杜恩; 切尔诺维茨=徹諾維茲; 萨格勒布=阿格拉姆; 科洛斯堡=克勞森堡; 佛罗伦萨=佛羅稜薩; 那不勒斯=那波利; 巴勒莫=巴勒摩; 卡利亚里=加利亞利; 巴塞罗那=巴塞羅納; 塞维利亚=塞維爾; 拉斯帕尔马斯=拉斯巴爾馬斯; 波尔图=俄波爾多; 丰沙尔=芬沙爾; 蓬塔德尔加达=蓬他得爾加達; 科孚=哥甫''')
 # Oslo keeps the name it bore until 1925, Kristiania (the same table, p. 85); Corunna goes by the Portuguese Corunha, spelt out with the tables of the same book
 _p('''奥斯陆=克立斯坦尼亞''')
+# Belfast, Douglas, Man: the same table, pp. 44, 113 and 221, which has 貝爾發斯德 and 刀格剌斯 in brackets beside the first two
+_p('''贝尔法斯特=伯爾發斯特; 道格拉斯=答格剌士; 马恩岛=萌島''')
 # Hungary, under the German names: 標準漢譯外國人名地名表 (1924)
 _p('''普勒斯堡=普勒斯堡; 卡绍=卡紹; 特默斯发=特默斯發''')
 # --- Ottoman lands, Arabia, Persia, Afghanistan

@@ -41,6 +41,8 @@ import malaya
 print('Malaya and Sarawak checked',malaya.check(B.F))
 import ladakh
 print('India and Tibet checked',ladakh.check(B.F))
+import ireland
+print('Ireland checked',ireland.check(B.F))
 import fareast
 print('Far east checked, Chukotka reaches',fareast.check(B.G))
 import south
