@@ -44,7 +44,7 @@
   海洋名称的位置与字体（左斜宋）  tools/seanames.py
   国家颜色                        tools/colors.py
   国界、邦界属地界、境内界河的粗细  tools/build1.py 的 KEY_W、BAND_O、DEP_*、RIN_*（国界须重于境内各线）；图例的样子在 tools/build3.py
-  图例、年份、航线、说明文字      tools/build3.py
+  图例、年份、航线、说明文字      tools/build3.py；图例上十五国按国力排，竖着读，次序在 KEYORDER，改了次序列宽自动重排
   新大陆下移到原纬度、画幅高度    tools/shift.py（最后一步；各工具和数据里的坐标仍是底图坐标，美洲在其中偏北）
   北极一带与阿拉斯加西端的补画    tools/arctic.py（改后跑 arctic）
   南美南部、澳大利亚、新西兰等处的重画    tools/south.py（改后跑 south）

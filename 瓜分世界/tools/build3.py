@@ -9,18 +9,24 @@ a=S.index('<g id="key"'); b=S.index('<g id="colophon"'); K=S[a:b]
 for o_,p_ in PAL.items():
     K=K.replace('fill="%s" stroke="%s"'%(p_['oldfill'],KEYC[o_]),'fill="%s" stroke="%s"'%(hx(p_['duo']),KEYC[o_])).replace('fill="none" stroke="%s" stroke-width=".75"'%p_['oldglow'],'fill="none" stroke="%s" stroke-width=".75"'%hx(p_['glow']))
 KT={'大不列颠及爱尔兰联合王国':'大不列颠及北爱尔兰联合王国','奥匈帝国':'大奥地利合众国','荷兰王国':'尼德兰王国','瑞士':'瑞士联邦','葡萄牙王国':'葡萄牙与巴西联合王国'}
-# the columns of the legend move, so that the long British and Portuguese titles have the size of all the others, with the same space on either side of both rules: old centre of the swatches, shift; the two rules between the columns
-KEYCOL={1:(167.5,1.65),2:(241.0,-6.6)}; KEYRULE={157:160.7,227:225.9}
-for x_,d_ in KEYCOL.values(): K=K.replace('translate(%g '%x_,'translate(%s '%n2(x_+d_))
-for x_,y_ in KEYRULE.items(): assert K.count('M%d '%x_)==3; K=K.replace('M%d '%x_,'M%s '%n2(y_))
-def kt(m):
-    x,y,t=float(m.group(1)),float(m.group(2)),m.group(3); nt=tr(KT.get(t,t)); sp=5.59
-    x0=x-(len(t)-1)/2*sp                                   # keep the left edge
-    if x>KEYCOL[2][0]: x0+=KEYCOL[2][1]
-    elif x>KEYCOL[1][0]: x0+=KEYCOL[1][1]
-    return text(nt,path_pos(len(nt),sp,0,'a',0),.00525,'SemiBold','#1b2f33','#f6edcc',hw=60,ho=.5,op=1,x=x0+(len(nt)-1)/2*sp,y=y)
-K=re.sub(r'<g transform="translate\(([\d.]+) ([\d.]+)\)" fill="#203438" opacity="1" aria-label="([^"]+)" >.*?</g><use.*?</g>',kt,K,flags=re.S)
-for o_,n_ in KT.items(): K=K.replace('<title>%s</title>'%o_,'<title>%s</title>'%n_)
+# The fifteen powers by strength, the strongest first, five to a column, read down the columns. From Austria down to Portugal the order was set by the author; the five above and the three below follow what each
+# can make and the people and land under its flag on this map, and Britain is first for its empire. Industry in 1913, Britain in 1900 = 100: US 298, DE 138, GB 127, RU 77, FR 57, AH 41, JP 25, IT 23
+# (Kennedy, The Rise and Fall of the Great Powers, table 17); by 1938 Japan had passed France, 88 to 74, but only after a war that did not happen here
+KEYORDER='GB US DE RU FR AH JP IT OT SC ES PT NL BE CH'.split()
+# the block keeps its outer edges; a column is as wide as its longest title, and there is the same space on either side of both rules
+KLEFT,KRIGHT=71,298.96; KTOP,KSTEP=467.2,10.34; KSP,KIN=5.59,11.625          # edges; first row, from row to row; letter spacing, from the middle of a swatch to the first letter
+KITEM=re.compile(r'<g transform="translate\([^)]+\)"><title>([^<]+)</title>((?:<path [^>]*/>)+)</g><g [^>]*aria-label="\1" >.*?</g><use.*?</g>\s*',re.S)
+KEY={next(o for o,c in KEYC.items() if 'stroke="%s" stroke-width=".36"'%c in m.group(2)):(tr(KT.get(m.group(1),m.group(1))),m.group(2)) for m in KITEM.finditer(K)}
+assert sorted(KEY)==sorted(KEYORDER),('图例上的国家与名单对不上',set(KEY)^set(KEYORDER))
+K=KITEM.sub('',K); KCOL=[KEYORDER[i:i+5] for i in(0,5,10)]
+KWIDE=[5+KIN+(max(len(KEY[o][0]) for o in c)-1)*KSP+2.625 for c in KCOL]; KGAP=(KRIGHT-KLEFT-sum(KWIDE))/4; x_=KLEFT; items=[]
+for c,w_,rule in zip(KCOL,KWIDE,(157,227,None)):
+    for r_,o in enumerate(c):
+        t,swatch=KEY[o]; p=(x_+5,KTOP+KSTEP*r_)
+        items.append('<g transform="translate(%s)"><title>%s</title>%s</g>'%(fp(p),t,swatch)+text(t,path_pos(len(t),KSP,0,'a',0),.00525,'SemiBold','#1b2f33','#f6edcc',hw=60,ho=.5,op=1,x=p[0]+KIN+(len(t)-1)/2*KSP,y=p[1]))
+    x_+=w_+KGAP
+    if rule: assert K.count('M%d '%rule)==3; K=K.replace('M%d '%rule,'M%s '%n2(x_)); x_+=KGAP
+i=K.index('<path '); K=K[:i]+'\n'.join(items)+'\n'+K[i:]
 K=re.sub(r'<title>([^<]*国[^<]*|[^<]*联邦)</title>',lambda m:'<title>%s</title>'%tr(m.group(1)),K)
 Y=531.6; SPC=3.77
 def ktx(t,x): t=tr(t); return text(t,path_pos(len(t),SPC,0,'a',0),.00368,'SemiBold','#1b2f33','#f6edcc',hw=70,ho=.55,op=1,x=x,y=Y)
