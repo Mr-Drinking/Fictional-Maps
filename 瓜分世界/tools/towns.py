@@ -140,6 +140,9 @@ HANDSET+=[
  ('洛伦高','S','GB',(1272.44,357.24),(1276.30,357.2)),
  ('安加罗亚','S','ES',(345.13,424.77),(349.6,422.9)),
 ]
+# Godhavn, seat of North Greenland, on Disko (South Greenland's is Godthaab, which has the star). It stands on land that the base map does not reach (arctic.py)
+HANDSET+=[('戈德港','S','SC',(488.96,-7.2),(489.4,-9.4))]
+UNLED.add('戈德港')
 
 # --- set into the gaps after everything else (fill.py): S seat of a first-level division, T ordinary town, G great city, or a town wanted beside another (as T, but may stand closer to others).
 # The order is the order in which room is given out; a name without room is left out and listed by run.py svg. Towns of about 1938 under the names of today; the old ones are in oldnames.py

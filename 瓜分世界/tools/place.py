@@ -133,8 +133,11 @@ def run(G,F,LAB,CF,HYD,special,path_pos,extra=[],nodes=[],out=repo('work/place.j
         if co>2.6 or ov: bad.append((round(co,1),c['t'],c['k'],ov))
         d=dict(c); d.update(x=p[0],y=p[1],leader=ring>0); res.append(d)
         if c['sid'] in TEXT_MOVE: d.update(x=TEXT_MOVE[c['sid']][0],y=TEXT_MOVE[c['sid']][1],leader=False)
+    from arctic import load as north          # a town beyond the top edge of the base map stands on land that only the drawing has
     for t,k,o_,m,p,*v in HANDSET:
-        d,o=own(m); assert o==o_ and d<.9 or k=='D' and G[v[1][0]].distance(Point(m))<.9>G[v[1][1]].distance(Point(m)),(t,o,d); r,s,w=rank(t,k)
+        d,o=own(m)
+        if d>=.9: d,o=min((g.distance(Point(m)),a) for a,g in north()[0].items())
+        assert o==o_ and d<.9 or k=='D' and G[v[1][0]].distance(Point(m))<.9>G[v[1][1]].distance(Point(m)),(t,o,d); r,s,w=rank(t,k)
         res.append(dict(t=tr(t),sid=t,k=k,lo=o_,m=(*m,r),s=s,w=w,now=note(t),own=o_,x=p[0],y=p[1],leader=t not in UNLED,**(dict(sub=v[0] and tr(v[0]),duo=v[1]) if v else {})))
     from fill import fill
     res+=fill(res,snap,geo,GB_,HB,lambda b:nin(kB,b,BP),lambda b:nin(kC,b,CO),G,nodes,verbose)
