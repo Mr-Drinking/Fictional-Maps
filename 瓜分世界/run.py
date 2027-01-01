@@ -45,7 +45,7 @@
   北极一带与阿拉斯加西端的补画    tools/arctic.py（改后跑 arctic）
   南美南部、澳大利亚、新西兰等处的重画    tools/south.py（改后跑 south）
   南西诸岛、小笠原的重画与放大倍数  tools/jpisles.py（改后跑 jpisles）
-  分歧点与世界观                  世界观与分歧点.md；图内说明开头的摘要在 tools/build3.py，两处一起改
+  分歧点与世界观                  世界观与分歧点.md；写成文章的一篇是 威海卫交还前夜.md；图内说明开头的摘要在 tools/build3.py，三处一起改
   国界、附属界、河界              data/geometry.json 直接改点；或改 tools/geom5.py（1938 年版的改动）、
                                   tools/china.py（中国）、tools/balkans.py（巴尔干）后跑 geometry
 城市名的摆放是自动排的（tools/place.py），改了标注或城市之后，附近的字可能跟着挪。
