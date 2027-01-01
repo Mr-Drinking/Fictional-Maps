@@ -1,14 +1,15 @@
 # new or moved territory labels ------------------------------------------------
 add('尼德兰','NL',720.65,121.8,-25,.0025,2.85,0,'a','Bold')
-GLP('尼亚萨兰','GB',[(828.9,391.2),(829.5,394.9),(830.2,398.6),(831.0,402.4)],.0024,'Bold')
+GLP('尼亚萨兰','GB',[(829.78,392.75),(829.35,396.14),(829.17,399.56),(829.24,402.98)],.0018,'Bold')          # small enough to stand between the border and the lake
 # Europe
 # the dominion in two lines across the middle of its ground; the north of the island, which stayed in the United Kingdom, goes without a name (polities.py)
 GLP('爱尔兰自治领','GB',stack(113.25,.0033,3.8,(664.2,3),(664.2,3)),.0033,'Bold')
 # these four are lettered with their full titles
 GLP('法兰西共和国','FR',stack(150.25,.0058,7.5,(705.3,3),(705.3,3)),.0058)
 GLP('西班牙王国','ES',stack(171.8,.0052,8.0,(691.0,3),(691.0,2)),.0052)
-GLP('意大利王国','IT',[(737.0,158.0),(742.9,166.0),(749.7,168.0),(755.4,172.8),(760.6,179.1)],.0040)
-GLP('葡萄牙王国','PT',[(round(667.37-0.286*i,2),round(167.8+5.45*i,2),3) for i in range(5)],.0041)
+GLP('意大利王国','IT',[(736.62,153.77),(741.65,160.12),(747.02,166.19),(752.71,171.95),(758.71,177.41)],.0036)          # evenly down the middle of the peninsula, and ending before it narrows
+# Portugal: the letters have the size its area asks for, like Ireland, which is as large (in Europe the size goes with the area to the power .32, 5.5 for Germany, 2.5 for the Netherlands); set 1.5 letters apart as Germany is, down the middle of the strip
+GLP('葡萄牙王国','PT',[(round(667.95-0.35*i,2),round(169.1+4.95*i,2),4) for i in range(5)],.00335,'Bold')
 add('瑞士','CH',733.1,148.4,0,.0026,3.1,0,'a','Bold')
 # The six states, including the narrow Venetian plain and Dalmatian coast.
 add('奥地利','AH',754.3,144.6,-3,.00299,3.65,0,'a','Bold')
@@ -37,7 +38,7 @@ GLP('美利坚合众国','US',[(247.1,118.7),(274.9,123.7),(304.4,127.3),(334.3,
 GLP('科威特酋长国','OT',stack(233.95,.0024,2.4,(882.85,3),(882.85,3)),.0024,'Bold')
 add('厄立特里亚','IT',857.2,283.9,44,.0027,3.2,.0055,'a')
 add('英属波斯','GB',913.2,231.9,0,.0050,7.0,0,'a')
-add('卡拉特汗国','GB',944.0,239.4,-11,.0054,5.9,0,'a')
+GLP('卡拉特汗国','GB',[(934,241.3,-9),(939.25,240.45,-9),(944.5,239.6,-9),(949.75,238.75,-9),(955,237.9,-9)],.0043)
 GLP('法属印度支那联邦','FR',[(1101.5,260.6),(1102.7,266.2),(1104.0,271.8),(1105.3,277.4),(1106.7,283.0),(1108.2,288.6),(1109.7,294.2),(1111.2,299.9)],.0043)
 GLP('南非联邦','GB',[(796.2,456.4),(791.0,464.2),(786.4,472.2),(782.0,480.4)],.0062)
 GLP('台湾','JP',[(1169.55,250.95),(1168.1,254.75)],.0030,'Bold')
@@ -80,7 +81,15 @@ add('贝专纳','GB',792.6,440.0,0,.0048,10.8,0,'a')          # in the widest pa
 # down the length of the country, from the north coast to the far south: apart from the name of the Channel beside it
 GLP('莫桑比克','PT',[(845.0,404.2),(838.1,418.6),(830.6,431.2),(828.4,444.6)],.0046)
 # down the spine of the island, each character turned as the island runs
-GLP('马达加斯加','FR',[(887.5,409.1,26.7),(883.3,418.0,23.8),(879.6,427.0,20.6),(876.4,436.3,17.3),(873.8,445.7,13.7)],.0065)
+GLP('马达加斯加','FR',[(886.3,411.6,24),(882.4,419,21),(879.6,427.2,18),(877.1,435.3,15),(875.1,443.4,12)],.0046)
+# four names that the fit to the old sheet had put on a coast or a border, or made too large (left out of label_fit.json by DROP in build2.py)
+# India: clear of the coast of Kathiawar, in the broadest part
+GLP('英属印度','GB',[(983.5,250.5,-2),(999.7,249.9,-2),(1015.9,249.3,-2),(1032.1,248.7,-2)],.0082,'Bold')
+# New Zealand: read from north to south, three letters to an island, so that none stands in Cook Strait
+GLP('新西兰自治领','GB',[(1381.6,504.8),(1382.35,509.45),(1382.65,514.1),(1366.8,528.3),(1362.9,531.9),(1359.1,535.6)],.0036,'Bold')
+# Belgium: between the star of Brussels and the French border
+GLP('比利时','BE',[(715.85,130.8,-12),(718.3,130.2,-7),(720.8,130,-2)],.002,'Bold')
+GLP('冰岛','SC',[(623.5,37.8),(633.1,37.8)],.0042,'Bold')          # in the middle of the body of the island, the north-western fjords not counted
 # ------------------------------------------------------------------ West Indies and the Lesser Sundas
 GLP('圣多曼格','FR',stack(216.44,.00162,1.67,(415.72,2),(415.72,2)),.00162,'Bold')
 GLP('圣多明各','US',stack(217.58,.0022,2.3,(421.3,2),(421.3,2)),.0022,'Bold')
@@ -118,11 +127,11 @@ add('秘鲁','ES',415.1,347.1,58,.0085,17.0,0,'u')
 add('智利','ES',423.35,413.6,90,.0033,8.0,0,'u','Bold')
 add('巴西王国','PT',496.1,331.0,-7,.01403,24.6,-.00166,'a','Bold')
 add('新格拉纳达','ES',415.6,282.7,-12,.0056,7.1,-.0028,'a')
-GLP('委内瑞拉','ES',[(425.0,257.1,-4.4),(435.5,257.3,7.0),(446.0,259.6,17.8),(456.0,263.8,27.1)],.0068)          # arched as the coast is, from Maracaibo to the Orinoco
+GLP('委内瑞拉','ES',[(428.3,265.7,-3),(437.2,265.6,1),(446.1,265.9,3),(455.0,266.6,5)],.005)          # a low arch across the open interior, south of San Fernando and Angostura and north of the upper Orinoco
 # the three Guianas, each down its own length
-GLP('英属圭亚那','GB',[(465.2,265.7,-14.6),(466.4,270.3,-14.5),(467.6,274.9,-14.5),(468.8,279.5,-14.4),(470.0,284.1,-14.4)],.0041)
-GLP('苏里南','NL',[(477.5,273.7,-31.6),(479.8,277.4,-31.5),(482.1,281.2,-31.4)],.0038)
-GLP('法属圭亚那','FR',[(488.1,273.8,-16.9),(488.8,276.1,-16.3),(489.5,278.5,-15.7),(490.1,280.9,-15.1),(490.8,283.2,-14.5)],.0021,'Bold')
+GLP('英属圭亚那','GB',[(465.98,266.49,-9.5),(466.75,270.89,-10.3),(467.58,275.29,-11.2),(468.48,279.67,-12.1),(469.45,284.04,-12.9)],.0032,'Bold')
+GLP('苏里南','NL',[(477.7,273.9,-31.5),(479.9,277.3,-31.5),(482.1,280.7,-31.5)],.0028,'Bold')
+GLP('法属圭亚那','FR',[(488.2,273.82,-12.5),(488.74,276.18,-13.5),(489.33,278.53,-14.5),(489.96,280.88,-15.5),(490.63,283.21,-16.5)],.0022,'Bold')
 GLP('拉普拉塔','ES',[(461.0,385.0),(457.5,403.0),(454.0,420.0),(445.5,436.0)],.0078)
 add('西属中美洲','ES',355.2,236.2,26.5,.0038,5.8,0,'a')          # from Peten to the Miskito border, now that Chiapas belongs to it
 # the Dominion from the Rockies to Quebec, sagging under Hudson Bay; Greenland level across its widest part on the sheet
