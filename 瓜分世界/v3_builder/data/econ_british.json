@@ -1,0 +1,6023 @@
+{
+ "meta": {
+  "mix_by_owner": "可选扩展:分属州里各主人的民族/宗教构成差别大时给出,state 级的 cultures/religions 是按人口加权的合计。生成器应优先按 region_state 用 mix_by_owner;忽略它也不违反约定格式。",
+  "manufacturing_world_share_pct": "各区块独立估计,五表相加可能超过100,生成器应归一化后再分配工业。"
+ },
+ "countries": {
+  "GBR": {
+   "literacy": 0.97,
+   "sol_target": 17,
+   "wage_job_share": 0.92,
+   "gdp_gbp_million_1938": 5700,
+   "industry_mix": {
+    "coal": 14,
+    "iron": 3,
+    "steel": 9,
+    "tools": 5,
+    "textiles": 13,
+    "food": 12,
+    "chemicals": 7,
+    "engines_machinery": 10,
+    "arms": 4,
+    "shipyards": 5,
+    "electricity": 6,
+    "oil": 1,
+    "automobiles": 6,
+    "consumer_other": 9
+   },
+   "manufacturing_world_share_pct": 10.5,
+   "army_peacetime_personnel": 230000,
+   "navy": {
+    "battleship": 28,
+    "carrier": 6,
+    "cruiser": 70,
+    "destroyer": 180,
+    "submarine": 60
+   },
+   "naval_base_states": [
+    "STATE_HOME_COUNTIES",
+    "STATE_WEST_COUNTRY",
+    "STATE_LOWLANDS",
+    "STATE_HIGHLANDS",
+    "STATE_UPPER_ANDALUSIA"
+   ],
+   "institutions": {
+    "institution_schools": 4,
+    "institution_police": 4,
+    "institution_health_system": 3,
+    "institution_social_security": 3,
+    "institution_workplace_safety": 4,
+    "institution_home_affairs": 2,
+    "institution_colonial_affairs": 4,
+    "institution_environmental_policy": 1
+   },
+   "treasury_pct_gdp": -25,
+   "tech_level": 5,
+   "notes": "实际1938年GDP约52亿镑。没有一战:战债和约80万军人死亡都没有,海外投资保住,人口约4870万(含北爱尔兰),GDP上调到57亿,世界制造业份额由约9%调到10.5%。没有华盛顿条约,对德造舰竞赛没有停,按对德约六成优势:主力舰28(史实15)。海外舰队基地另在马耳他、香港、新加坡(马来亚)、锡兰、百慕大,分属各属地。陆军不含印度军。"
+  },
+  "CAN": {
+   "literacy": 0.96,
+   "sol_target": 17,
+   "wage_job_share": 0.72,
+   "gdp_gbp_million_1938": 1150,
+   "industry_mix": {
+    "coal": 4,
+    "iron": 1,
+    "steel": 6,
+    "tools": 4,
+    "textiles": 9,
+    "food": 19,
+    "chemicals": 6,
+    "engines_machinery": 7,
+    "arms": 1,
+    "shipyards": 1,
+    "electricity": 14,
+    "oil": 2,
+    "automobiles": 10,
+    "consumer_other": 16
+   },
+   "manufacturing_world_share_pct": 2.0,
+   "army_peacetime_personnel": 20000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 1,
+    "destroyer": 6,
+    "submarine": 0
+   },
+   "naval_base_states": [
+    "STATE_NEW_BRUNSWICK",
+    "STATE_BRITISH_COLUMBIA"
+   ],
+   "institutions": {
+    "institution_schools": 4,
+    "institution_police": 3,
+    "institution_health_system": 2,
+    "institution_social_security": 2,
+    "institution_workplace_safety": 3,
+    "institution_home_affairs": 2
+   },
+   "treasury_pct_gdp": -30,
+   "tech_level": 4,
+   "notes": "造纸与木材加工归入consumer_other。常备军按正规军加部分民兵计。"
+  },
+  "NEW": {
+   "literacy": 0.9,
+   "sol_target": 13,
+   "wage_job_share": 0.55,
+   "gdp_gbp_million_1938": 14,
+   "industry_mix": {
+    "iron": 18,
+    "food": 38,
+    "electricity": 10,
+    "consumer_other": 34
+   },
+   "manufacturing_world_share_pct": 0.02,
+   "army_peacetime_personnel": 500,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 2,
+    "institution_police": 2,
+    "institution_health_system": 1,
+    "institution_social_security": 1
+   },
+   "treasury_pct_gdp": -80,
+   "tech_level": 3,
+   "notes": "1934年史实已因债务停摆自治,这里仍给重债。渔业归food。"
+  },
+  "BMU": {
+   "literacy": 0.93,
+   "sol_target": 15,
+   "wage_job_share": 0.85,
+   "gdp_gbp_million_1938": 5,
+   "industry_mix": {
+    "shipyards": 30,
+    "food": 20,
+    "electricity": 10,
+    "consumer_other": 40
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 1200,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [
+    "STATE_BERMUDA"
+   ],
+   "institutions": {
+    "institution_schools": 2,
+    "institution_police": 2,
+    "institution_health_system": 1
+   },
+   "treasury_pct_gdp": 5,
+   "tech_level": 3,
+   "notes": ""
+  },
+  "BAH": {
+   "literacy": 0.85,
+   "sol_target": 10,
+   "wage_job_share": 0.45,
+   "gdp_gbp_million_1938": 3,
+   "industry_mix": {
+    "food": 60,
+    "consumer_other": 40
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 200,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 2,
+    "institution_police": 2,
+    "institution_health_system": 1
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 2,
+   "notes": ""
+  },
+  "JAM": {
+   "literacy": 0.68,
+   "sol_target": 9,
+   "wage_job_share": 0.45,
+   "gdp_gbp_million_1938": 28,
+   "industry_mix": {
+    "food": 65,
+    "textiles": 5,
+    "electricity": 5,
+    "consumer_other": 25
+   },
+   "manufacturing_world_share_pct": 0.02,
+   "army_peacetime_personnel": 1000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [
+    "STATE_JAMAICA"
+   ],
+   "institutions": {
+    "institution_schools": 2,
+    "institution_police": 2,
+    "institution_health_system": 1
+   },
+   "treasury_pct_gdp": -10,
+   "tech_level": 2,
+   "notes": ""
+  },
+  "TTB": {
+   "literacy": 0.7,
+   "sol_target": 11,
+   "wage_job_share": 0.62,
+   "gdp_gbp_million_1938": 28,
+   "industry_mix": {
+    "oil": 58,
+    "food": 30,
+    "electricity": 3,
+    "consumer_other": 9
+   },
+   "manufacturing_world_share_pct": 0.04,
+   "army_peacetime_personnel": 600,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 2,
+    "institution_police": 2,
+    "institution_health_system": 1
+   },
+   "treasury_pct_gdp": 5,
+   "tech_level": 2,
+   "notes": "1938年产油约250万吨,是帝国境内最大油源之一,见resources。"
+  },
+  "BGU": {
+   "literacy": 0.75,
+   "sol_target": 9,
+   "wage_job_share": 0.55,
+   "gdp_gbp_million_1938": 11,
+   "industry_mix": {
+    "food": 70,
+    "consumer_other": 30
+   },
+   "manufacturing_world_share_pct": 0.01,
+   "army_peacetime_personnel": 500,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_police": 2,
+    "institution_health_system": 1
+   },
+   "treasury_pct_gdp": -10,
+   "tech_level": 2,
+   "notes": "人口在STATE_GUAYANA里(他域区块),约34万。铝土矿与甘蔗。"
+  },
+  "BLZ": {
+   "literacy": 0.7,
+   "sol_target": 9,
+   "wage_job_share": 0.4,
+   "gdp_gbp_million_1938": 1.5,
+   "industry_mix": {
+    "food": 40,
+    "consumer_other": 60
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 200,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_police": 1,
+    "institution_health_system": 1
+   },
+   "treasury_pct_gdp": -15,
+   "tech_level": 2,
+   "notes": "人口在STATE_GUATEMALA里(他域区块),约6万。"
+  },
+  "MIS": {
+   "literacy": 0.25,
+   "sol_target": 8,
+   "wage_job_share": 0.1,
+   "gdp_gbp_million_1938": 0.8,
+   "industry_mix": {
+    "food": 60,
+    "consumer_other": 40
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 300,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_police": 1
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 1,
+   "notes": "保护国。人口在STATE_NICARAGUA里,约11万。"
+  },
+  "LWI": {
+   "literacy": 0.7,
+   "sol_target": 9,
+   "wage_job_share": 0.55,
+   "gdp_gbp_million_1938": 4,
+   "industry_mix": {
+    "food": 75,
+    "consumer_other": 25
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 200,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_police": 1,
+    "institution_health_system": 1
+   },
+   "treasury_pct_gdp": -5,
+   "tech_level": 2,
+   "notes": ""
+  },
+  "WWI": {
+   "literacy": 0.6,
+   "sol_target": 9,
+   "wage_job_share": 0.45,
+   "gdp_gbp_million_1938": 5,
+   "industry_mix": {
+    "food": 75,
+    "consumer_other": 25
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 250,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_police": 1,
+    "institution_health_system": 1
+   },
+   "treasury_pct_gdp": -5,
+   "tech_level": 2,
+   "notes": ""
+  },
+  "BRB": {
+   "literacy": 0.88,
+   "sol_target": 9,
+   "wage_job_share": 0.65,
+   "gdp_gbp_million_1938": 7,
+   "industry_mix": {
+    "food": 75,
+    "consumer_other": 25
+   },
+   "manufacturing_world_share_pct": 0.01,
+   "army_peacetime_personnel": 250,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 2,
+    "institution_police": 2,
+    "institution_health_system": 1
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 2,
+   "notes": ""
+  },
+  "FLK": {
+   "literacy": 0.97,
+   "sol_target": 14,
+   "wage_job_share": 0.85,
+   "gdp_gbp_million_1938": 0.5,
+   "industry_mix": {
+    "food": 60,
+    "consumer_other": 40
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 200,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [
+    "STATE_SOUTH_ATLANTIC_ISLANDS"
+   ],
+   "institutions": {
+    "institution_schools": 2,
+    "institution_police": 1,
+    "institution_health_system": 1
+   },
+   "treasury_pct_gdp": 10,
+   "tech_level": 3,
+   "notes": ""
+  },
+  "SHL": {
+   "literacy": 0.85,
+   "sol_target": 9,
+   "wage_job_share": 0.5,
+   "gdp_gbp_million_1938": 0.2,
+   "industry_mix": {
+    "food": 60,
+    "consumer_other": 40
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 100,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_police": 1,
+    "institution_health_system": 1
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 2,
+   "notes": ""
+  },
+  "IRE": {
+   "literacy": 0.95,
+   "sol_target": 13,
+   "wage_job_share": 0.5,
+   "gdp_gbp_million_1938": 160,
+   "industry_mix": {
+    "food": 44,
+    "textiles": 16,
+    "chemicals": 4,
+    "engines_machinery": 3,
+    "tools": 2,
+    "electricity": 8,
+    "consumer_other": 23
+   },
+   "manufacturing_world_share_pct": 0.15,
+   "army_peacetime_personnel": 12000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 3,
+    "institution_police": 3,
+    "institution_health_system": 2,
+    "institution_social_security": 2,
+    "institution_workplace_safety": 2,
+    "institution_home_affairs": 2
+   },
+   "treasury_pct_gdp": -10,
+   "tech_level": 3,
+   "notes": "自治领,26郡。没有独立战争与内战,经济与史实自由邦相近,没有对英关税战,略好。"
+  },
+  "IOM": {
+   "literacy": 0.97,
+   "sol_target": 15,
+   "wage_job_share": 0.75,
+   "gdp_gbp_million_1938": 5,
+   "industry_mix": {
+    "food": 35,
+    "consumer_other": 65
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 100,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 3,
+    "institution_police": 2,
+    "institution_health_system": 2,
+    "institution_social_security": 2
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 3,
+   "notes": ""
+  },
+  "MLT": {
+   "literacy": 0.65,
+   "sol_target": 11,
+   "wage_job_share": 0.75,
+   "gdp_gbp_million_1938": 12,
+   "industry_mix": {
+    "shipyards": 40,
+    "food": 25,
+    "textiles": 5,
+    "electricity": 8,
+    "consumer_other": 22
+   },
+   "manufacturing_world_share_pct": 0.01,
+   "army_peacetime_personnel": 3500,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [
+    "STATE_MALTA"
+   ],
+   "institutions": {
+    "institution_schools": 2,
+    "institution_police": 3,
+    "institution_health_system": 2,
+    "institution_social_security": 1
+   },
+   "treasury_pct_gdp": -5,
+   "tech_level": 3,
+   "notes": "地中海舰队船坞。驻军含皇家马耳他炮兵。"
+  },
+  "ION": {
+   "literacy": 0.6,
+   "sol_target": 10,
+   "wage_job_share": 0.35,
+   "gdp_gbp_million_1938": 6,
+   "industry_mix": {
+    "food": 60,
+    "textiles": 10,
+    "consumer_other": 30
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 1500,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [
+    "STATE_IONIAN_ISLANDS"
+   ],
+   "institutions": {
+    "institution_schools": 2,
+    "institution_police": 2,
+    "institution_health_system": 1
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 2,
+   "notes": "1864年没有让给希腊,人口按史实约23万。"
+  },
+  "ZAN": {
+   "literacy": 0.2,
+   "sol_target": 8,
+   "wage_job_share": 0.3,
+   "gdp_gbp_million_1938": 4,
+   "industry_mix": {
+    "food": 70,
+    "consumer_other": 30
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 300,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_police": 1,
+    "institution_schools": 1
+   },
+   "treasury_pct_gdp": 5,
+   "tech_level": 1,
+   "notes": "丁香种植园。人口在STATE_ZANZIBAR里,约25万。"
+  },
+  "GAM": {
+   "literacy": 0.07,
+   "sol_target": 8,
+   "wage_job_share": 0.12,
+   "gdp_gbp_million_1938": 2,
+   "industry_mix": {
+    "food": 60,
+    "consumer_other": 40
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 300,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_police": 1
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 1,
+   "notes": "人口在STATE_SENEGAL里(他域区块),约20万。"
+  },
+  "SIL": {
+   "literacy": 0.07,
+   "sol_target": 7,
+   "wage_job_share": 0.12,
+   "gdp_gbp_million_1938": 12,
+   "industry_mix": {
+    "iron": 30,
+    "food": 45,
+    "consumer_other": 25
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 700,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_police": 1,
+    "institution_schools": 1
+   },
+   "treasury_pct_gdp": -5,
+   "tech_level": 1,
+   "notes": ""
+  },
+  "GDC": {
+   "literacy": 0.14,
+   "sol_target": 9,
+   "wage_job_share": 0.3,
+   "gdp_gbp_million_1938": 55,
+   "industry_mix": {
+    "food": 55,
+    "electricity": 3,
+    "consumer_other": 42
+   },
+   "manufacturing_world_share_pct": 0.01,
+   "army_peacetime_personnel": 2500,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_police": 2,
+    "institution_health_system": 1
+   },
+   "treasury_pct_gdp": 10,
+   "tech_level": 1,
+   "notes": "可可与金矿,财政盈余。西邻法属西非,东邻德属多哥。"
+  },
+  "NIG": {
+   "literacy": 0.09,
+   "sol_target": 7,
+   "wage_job_share": 0.12,
+   "gdp_gbp_million_1938": 130,
+   "industry_mix": {
+    "coal": 8,
+    "food": 55,
+    "textiles": 14,
+    "consumer_other": 23
+   },
+   "manufacturing_world_share_pct": 0.04,
+   "army_peacetime_personnel": 6000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_police": 2,
+    "institution_health_system": 1
+   },
+   "treasury_pct_gdp": -8,
+   "tech_level": 1,
+   "notes": "不含史实的英属喀麦隆(这里全归德属)。本区块两州合计约2290万。"
+  },
+  "EGY": {
+   "literacy": 0.16,
+   "sol_target": 9,
+   "wage_job_share": 0.28,
+   "gdp_gbp_million_1938": 200,
+   "industry_mix": {
+    "textiles": 42,
+    "food": 34,
+    "chemicals": 5,
+    "tools": 1,
+    "electricity": 3,
+    "oil": 3,
+    "consumer_other": 12
+   },
+   "manufacturing_world_share_pct": 0.2,
+   "army_peacetime_personnel": 22000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_police": 3,
+    "institution_health_system": 1,
+    "institution_home_affairs": 2
+   },
+   "treasury_pct_gdp": -40,
+   "tech_level": 2,
+   "notes": "保护国。1937年普查1590万。仍背外债(赫迪夫时代)。利比亚东缘另有约7万人在他域州内。"
+  },
+  "SUD": {
+   "literacy": 0.08,
+   "sol_target": 7,
+   "wage_job_share": 0.12,
+   "gdp_gbp_million_1938": 35,
+   "industry_mix": {
+    "textiles": 20,
+    "food": 55,
+    "consumer_other": 25
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 5000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_police": 1,
+    "institution_health_system": 1
+   },
+   "treasury_pct_gdp": -10,
+   "tech_level": 1,
+   "notes": "苏丹国防军。杰济拉棉花是主要现金收入。"
+  },
+  "BSL": {
+   "literacy": 0.03,
+   "sol_target": 7,
+   "wage_job_share": 0.08,
+   "gdp_gbp_million_1938": 1.5,
+   "industry_mix": {
+    "food": 50,
+    "consumer_other": 50
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 700,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_police": 1
+   },
+   "treasury_pct_gdp": -10,
+   "tech_level": 1,
+   "notes": "骆驼兵团。人口在STATE_SOMALILAND里,约37万。"
+  },
+  "BUG": {
+   "literacy": 0.2,
+   "sol_target": 8,
+   "wage_job_share": 0.12,
+   "gdp_gbp_million_1938": 35,
+   "industry_mix": {
+    "food": 60,
+    "textiles": 15,
+    "consumer_other": 25
+   },
+   "manufacturing_world_share_pct": 0.01,
+   "army_peacetime_personnel": 1200,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_police": 1,
+    "institution_health_system": 1
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 1,
+   "notes": ""
+  },
+  "BEA": {
+   "literacy": 0.1,
+   "sol_target": 7,
+   "wage_job_share": 0.16,
+   "gdp_gbp_million_1938": 48,
+   "industry_mix": {
+    "food": 58,
+    "textiles": 5,
+    "tools": 2,
+    "electricity": 3,
+    "consumer_other": 32
+   },
+   "manufacturing_world_share_pct": 0.03,
+   "army_peacetime_personnel": 3000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_police": 2,
+    "institution_health_system": 1
+   },
+   "treasury_pct_gdp": -15,
+   "tech_level": 1,
+   "notes": "含朱巴兰(1924年没有割给意大利),STATE_SOMALILAND里另有约13万人。东非无一战战场,少了搬运夫死亡。"
+  },
+  "RHO": {
+   "literacy": 0.18,
+   "sol_target": 8,
+   "wage_job_share": 0.28,
+   "gdp_gbp_million_1938": 68,
+   "industry_mix": {
+    "coal": 24,
+    "iron": 3,
+    "steel": 3,
+    "tools": 4,
+    "textiles": 8,
+    "food": 30,
+    "chemicals": 3,
+    "electricity": 9,
+    "consumer_other": 16
+   },
+   "manufacturing_world_share_pct": 0.08,
+   "army_peacetime_personnel": 3500,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_police": 3,
+    "institution_health_system": 1,
+    "institution_home_affairs": 2
+   },
+   "treasury_pct_gdp": -25,
+   "tech_level": 2,
+   "notes": "南北罗得西亚合一。铜带产量约占世界一成以上(游戏无独立铜工业类目)。白人约7.5万。"
+  },
+  "NYS": {
+   "literacy": 0.12,
+   "sol_target": 7,
+   "wage_job_share": 0.12,
+   "gdp_gbp_million_1938": 8,
+   "industry_mix": {
+    "food": 60,
+    "consumer_other": 40
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 1000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_police": 1,
+    "institution_health_system": 1
+   },
+   "treasury_pct_gdp": -20,
+   "tech_level": 1,
+   "notes": "本区块STATE_KAZEMBE内约85万,另有约80万在STATE_MOCAMBIQUE,合计约165万。"
+  },
+  "BEC": {
+   "literacy": 0.2,
+   "sol_target": 8,
+   "wage_job_share": 0.08,
+   "gdp_gbp_million_1938": 1.6,
+   "industry_mix": {
+    "food": 60,
+    "consumer_other": 40
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 300,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_police": 1,
+    "institution_schools": 1
+   },
+   "treasury_pct_gdp": -10,
+   "tech_level": 1,
+   "notes": ""
+  },
+  "SAF": {
+   "literacy": 0.42,
+   "sol_target": 11,
+   "wage_job_share": 0.45,
+   "gdp_gbp_million_1938": 450,
+   "industry_mix": {
+    "coal": 18,
+    "iron": 5,
+    "steel": 8,
+    "tools": 4,
+    "textiles": 6,
+    "food": 22,
+    "chemicals": 9,
+    "engines_machinery": 5,
+    "arms": 1,
+    "electricity": 9,
+    "automobiles": 2,
+    "consumer_other": 11
+   },
+   "manufacturing_world_share_pct": 0.5,
+   "army_peacetime_personnel": 14000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 2,
+    "submarine": 0
+   },
+   "naval_base_states": [
+    "STATE_CAPE_COLONY"
+   ],
+   "institutions": {
+    "institution_schools": 2,
+    "institution_police": 4,
+    "institution_health_system": 2,
+    "institution_social_security": 1,
+    "institution_workplace_safety": 2,
+    "institution_home_affairs": 3
+   },
+   "treasury_pct_gdp": -25,
+   "tech_level": 3,
+   "notes": "版图含史实的巴苏陀兰与斯威士兰(地图上没有单列)。识字率是全民口径(白人约95%,非洲人约20%)。金矿是主要收入,见resources。"
+  },
+  "SEY": {
+   "literacy": 0.55,
+   "sol_target": 9,
+   "wage_job_share": 0.4,
+   "gdp_gbp_million_1938": 0.8,
+   "industry_mix": {
+    "food": 60,
+    "consumer_other": 40
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 100,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_police": 1,
+    "institution_health_system": 1
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 1,
+   "notes": ""
+  },
+  "MAU": {
+   "literacy": 0.4,
+   "sol_target": 9,
+   "wage_job_share": 0.6,
+   "gdp_gbp_million_1938": 12,
+   "industry_mix": {
+    "food": 75,
+    "textiles": 5,
+    "consumer_other": 20
+   },
+   "manufacturing_world_share_pct": 0.01,
+   "army_peacetime_personnel": 500,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_police": 2,
+    "institution_health_system": 1
+   },
+   "treasury_pct_gdp": -10,
+   "tech_level": 2,
+   "notes": "含查戈斯群岛。蔗糖。"
+  },
+  "ADE": {
+   "literacy": 0.08,
+   "sol_target": 7,
+   "wage_job_share": 0.12,
+   "gdp_gbp_million_1938": 5,
+   "industry_mix": {
+    "food": 45,
+    "shipyards": 15,
+    "consumer_other": 40
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 1500,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_police": 1
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 1,
+   "notes": "亚丁港与哈德拉毛。STATE_NEJD里另有约2万人。"
+  },
+  "OMA": {
+   "literacy": 0.07,
+   "sol_target": 7,
+   "wage_job_share": 0.15,
+   "gdp_gbp_million_1938": 3,
+   "industry_mix": {
+    "food": 60,
+    "textiles": 15,
+    "consumer_other": 25
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 2000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_police": 1
+   },
+   "treasury_pct_gdp": -10,
+   "tech_level": 1,
+   "notes": ""
+  },
+  "ABU": {
+   "literacy": 0.07,
+   "sol_target": 8,
+   "wage_job_share": 0.35,
+   "gdp_gbp_million_1938": 1.2,
+   "industry_mix": {
+    "food": 60,
+    "consumer_other": 40
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 800,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_police": 1
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 1,
+   "notes": "采珠与渔业,尚无石油。"
+  },
+  "QTR": {
+   "literacy": 0.07,
+   "sol_target": 8,
+   "wage_job_share": 0.35,
+   "gdp_gbp_million_1938": 0.4,
+   "industry_mix": {
+    "food": 60,
+    "consumer_other": 40
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 200,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_police": 1
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 1,
+   "notes": "1938年尚未产油。"
+  },
+  "BHN": {
+   "literacy": 0.2,
+   "sol_target": 10,
+   "wage_job_share": 0.55,
+   "gdp_gbp_million_1938": 4,
+   "industry_mix": {
+    "oil": 85,
+    "consumer_other": 15
+   },
+   "manufacturing_world_share_pct": 0.02,
+   "army_peacetime_personnel": 400,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_police": 2,
+    "institution_health_system": 1
+   },
+   "treasury_pct_gdp": 10,
+   "tech_level": 2,
+   "notes": "1932年出油,1937年约110万吨。"
+  },
+  "BPE": {
+   "literacy": 0.12,
+   "sol_target": 9,
+   "wage_job_share": 0.2,
+   "gdp_gbp_million_1938": 75,
+   "industry_mix": {
+    "textiles": 40,
+    "food": 35,
+    "arms": 4,
+    "electricity": 2,
+    "consumer_other": 19
+   },
+   "manufacturing_world_share_pct": 0.05,
+   "army_peacetime_personnel": 18000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_police": 3,
+    "institution_health_system": 1,
+    "institution_home_affairs": 1
+   },
+   "treasury_pct_gdp": -10,
+   "tech_level": 2,
+   "notes": "波斯南部与东部;主要油田和阿巴丹在奥斯曼一侧。对俄属波斯设防。他域州(呼罗珊、伊斯法罕、洛雷斯坦)内另有约35万人。"
+  },
+  "KAL": {
+   "literacy": 0.06,
+   "sol_target": 7,
+   "wage_job_share": 0.1,
+   "gdp_gbp_million_1938": 8,
+   "industry_mix": {
+    "textiles": 35,
+    "food": 45,
+    "consumer_other": 20
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 3000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_police": 1
+   },
+   "treasury_pct_gdp": -5,
+   "tech_level": 1,
+   "notes": "含俾路支租地归还部分与原波斯西俾路支。"
+  },
+  "AFG": {
+   "literacy": 0.07,
+   "sol_target": 8,
+   "wage_job_share": 0.1,
+   "gdp_gbp_million_1938": 45,
+   "industry_mix": {
+    "textiles": 38,
+    "food": 32,
+    "arms": 15,
+    "consumer_other": 15
+   },
+   "manufacturing_world_share_pct": 0.01,
+   "army_peacetime_personnel": 50000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_police": 2,
+    "institution_home_affairs": 1
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 1,
+   "notes": "保护国,英国供军火与补贴;没有1919年第三次英阿战争。"
+  },
+  "TIB": {
+   "literacy": 0.09,
+   "sol_target": 7,
+   "wage_job_share": 0.08,
+   "gdp_gbp_million_1938": 16,
+   "industry_mix": {
+    "textiles": 55,
+    "food": 15,
+    "arms": 3,
+    "consumer_other": 27
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 12000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_police": 1
+   },
+   "treasury_pct_gdp": 2,
+   "tech_level": 1,
+   "notes": "含内藏(康区西部、青海大部)。本区块内约370万,另有约16万在甘肃、宁夏。"
+  },
+  "BIC": {
+   "literacy": 0.14,
+   "sol_target": 8,
+   "wage_job_share": 0.15,
+   "gdp_gbp_million_1938": 1900,
+   "industry_mix": {
+    "coal": 11,
+    "iron": 4,
+    "steel": 7,
+    "tools": 2,
+    "textiles": 40,
+    "food": 20,
+    "chemicals": 3,
+    "engines_machinery": 3,
+    "arms": 2,
+    "shipyards": 1,
+    "electricity": 3,
+    "oil": 1,
+    "consumer_other": 6
+   },
+   "manufacturing_world_share_pct": 1.6,
+   "army_peacetime_personnel": 230000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 6,
+    "submarine": 0
+   },
+   "naval_base_states": [
+    "STATE_SINDH"
+   ],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_police": 3,
+    "institution_health_system": 1,
+    "institution_workplace_safety": 1,
+    "institution_home_affairs": 2
+   },
+   "treasury_pct_gdp": -20,
+   "tech_level": 2,
+   "notes": "1938年人口约3.74亿(不含缅甸、果阿、法属印度)。印度军史实约20万,因俄国在新疆、波斯接壤而略增。皇家印度海军只有护卫舰,按驱逐舰计。黄麻归textiles。海军基地暂放信德(卡拉奇):当前地图上孟买州的港口点落在果阿手里,修图后可改回孟买。"
+  },
+  "NEP": {
+   "literacy": 0.05,
+   "sol_target": 7,
+   "wage_job_share": 0.07,
+   "gdp_gbp_million_1938": 30,
+   "industry_mix": {
+    "food": 40,
+    "textiles": 35,
+    "arms": 3,
+    "consumer_other": 22
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 30000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_police": 1
+   },
+   "treasury_pct_gdp": 5,
+   "tech_level": 1,
+   "notes": ""
+  },
+  "SIK": {
+   "literacy": 0.08,
+   "sol_target": 8,
+   "wage_job_share": 0.08,
+   "gdp_gbp_million_1938": 0.6,
+   "industry_mix": {
+    "food": 60,
+    "consumer_other": 40
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 300,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_police": 1
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 1,
+   "notes": ""
+  },
+  "BHU": {
+   "literacy": 0.04,
+   "sol_target": 8,
+   "wage_job_share": 0.05,
+   "gdp_gbp_million_1938": 1.2,
+   "industry_mix": {
+    "food": 60,
+    "consumer_other": 40
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 1000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_police": 1
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 1,
+   "notes": ""
+  },
+  "BUR": {
+   "literacy": 0.4,
+   "sol_target": 9,
+   "wage_job_share": 0.15,
+   "gdp_gbp_million_1938": 220,
+   "industry_mix": {
+    "oil": 24,
+    "food": 46,
+    "textiles": 8,
+    "tools": 1,
+    "shipyards": 2,
+    "electricity": 3,
+    "consumer_other": 16
+   },
+   "manufacturing_world_share_pct": 0.12,
+   "army_peacetime_personnel": 20000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_police": 2,
+    "institution_health_system": 1
+   },
+   "treasury_pct_gdp": -8,
+   "tech_level": 2,
+   "notes": "缅甸加暹罗西半(含马来半岛北段)和滇西,本区块约2520万。大米、柚木、石油。对法属印度支那以湄南河为界设防。"
+  },
+  "CEY": {
+   "literacy": 0.57,
+   "sol_target": 10,
+   "wage_job_share": 0.45,
+   "gdp_gbp_million_1938": 80,
+   "industry_mix": {
+    "textiles": 10,
+    "food": 58,
+    "chemicals": 4,
+    "shipyards": 3,
+    "electricity": 4,
+    "consumer_other": 21
+   },
+   "manufacturing_world_share_pct": 0.05,
+   "army_peacetime_personnel": 3500,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [
+    "STATE_CEYLON"
+   ],
+   "institutions": {
+    "institution_schools": 2,
+    "institution_police": 2,
+    "institution_health_system": 2,
+    "institution_social_security": 1,
+    "institution_workplace_safety": 1
+   },
+   "treasury_pct_gdp": 5,
+   "tech_level": 2,
+   "notes": "茶和橡胶。亭可马里为东印度舰队基地。"
+  },
+  "MLD": {
+   "literacy": 0.6,
+   "sol_target": 9,
+   "wage_job_share": 0.25,
+   "gdp_gbp_million_1938": 0.5,
+   "industry_mix": {
+    "food": 70,
+    "textiles": 10,
+    "consumer_other": 20
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 100,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_police": 1
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 1,
+   "notes": ""
+  },
+  "MLY": {
+   "literacy": 0.4,
+   "sol_target": 11,
+   "wage_job_share": 0.58,
+   "gdp_gbp_million_1938": 165,
+   "industry_mix": {
+    "iron": 8,
+    "food": 30,
+    "chemicals": 5,
+    "engines_machinery": 5,
+    "shipyards": 10,
+    "electricity": 6,
+    "textiles": 3,
+    "consumer_other": 33
+   },
+   "manufacturing_world_share_pct": 0.2,
+   "army_peacetime_personnel": 5000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [
+    "STATE_MALAYA"
+   ],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_police": 3,
+    "institution_health_system": 2,
+    "institution_workplace_safety": 1
+   },
+   "treasury_pct_gdp": 25,
+   "tech_level": 2,
+   "notes": "橡胶、锡(游戏无锡,归consumer_other)。新加坡军港。他域州STATE_EAST_JAVA内圣诞岛等约3千人。"
+  },
+  "SRW": {
+   "literacy": 0.18,
+   "sol_target": 9,
+   "wage_job_share": 0.22,
+   "gdp_gbp_million_1938": 12,
+   "industry_mix": {
+    "oil": 45,
+    "food": 25,
+    "consumer_other": 30
+   },
+   "manufacturing_world_share_pct": 0.01,
+   "army_peacetime_personnel": 1500,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_police": 1,
+    "institution_schools": 1
+   },
+   "treasury_pct_gdp": 10,
+   "tech_level": 1,
+   "notes": "布鲁克王国,含北婆罗洲与文莱。米里、诗里亚油田。"
+  },
+  "HKG": {
+   "literacy": 0.3,
+   "sol_target": 9,
+   "wage_job_share": 0.18,
+   "gdp_gbp_million_1938": 330,
+   "industry_mix": {
+    "textiles": 27,
+    "food": 20,
+    "chemicals": 5,
+    "tools": 3,
+    "engines_machinery": 4,
+    "arms": 2,
+    "shipyards": 10,
+    "electricity": 4,
+    "consumer_other": 25
+   },
+   "manufacturing_world_share_pct": 0.3,
+   "army_peacetime_personnel": 35000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [
+    "STATE_SHAOZHOU"
+   ],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_police": 3,
+    "institution_health_system": 1
+   },
+   "treasury_pct_gdp": 5,
+   "tech_level": 3,
+   "notes": "版图远大于史实香港:广东东部、广州(与法国分治)、桂北到桂林、赣南。本区块约2810万,另有约680万在广东、江西两州,合计约3500万。中国舰队以香港为基地,舰只计在GBR。"
+  },
+  "NBO": {
+   "literacy": 0.45,
+   "sol_target": 10,
+   "wage_job_share": 0.28,
+   "gdp_gbp_million_1938": 20,
+   "industry_mix": {
+    "textiles": 35,
+    "food": 28,
+    "shipyards": 8,
+    "electricity": 5,
+    "consumer_other": 24
+   },
+   "manufacturing_world_share_pct": 0.05,
+   "army_peacetime_personnel": 2500,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_police": 2,
+    "institution_health_system": 1
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 3,
+   "notes": "宁波与舟山。人口在STATE_ZHEJIANG里,约220万。当前地图上该州港口点在浙赣手里,故不设海军基地。"
+  },
+  "GUI": {
+   "literacy": 0.14,
+   "sol_target": 7,
+   "wage_job_share": 0.07,
+   "gdp_gbp_million_1938": 40,
+   "industry_mix": {
+    "coal": 10,
+    "food": 40,
+    "textiles": 18,
+    "arms": 6,
+    "consumer_other": 26
+   },
+   "manufacturing_world_share_pct": 0.03,
+   "army_peacetime_personnel": 45000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_police": 1,
+    "institution_home_affairs": 1
+   },
+   "treasury_pct_gdp": -30,
+   "tech_level": 1,
+   "notes": "军阀政权,英国顾问与借款。没有抗战内迁,几无现代工业。"
+  },
+  "SCG": {
+   "literacy": 0.24,
+   "sol_target": 8,
+   "wage_job_share": 0.1,
+   "gdp_gbp_million_1938": 270,
+   "industry_mix": {
+    "coal": 12,
+    "iron": 4,
+    "steel": 3,
+    "tools": 3,
+    "textiles": 30,
+    "food": 26,
+    "chemicals": 6,
+    "arms": 5,
+    "electricity": 2,
+    "consumer_other": 9
+   },
+   "manufacturing_world_share_pct": 0.2,
+   "army_peacetime_personnel": 180000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_police": 2,
+    "institution_home_affairs": 1
+   },
+   "treasury_pct_gdp": -30,
+   "tech_level": 2,
+   "notes": "丝、井盐(归chemicals)。川军按史实规模压到18万。约4600万人;没有抗战迁来的工厂。"
+  },
+  "HNA": {
+   "literacy": 0.24,
+   "sol_target": 8,
+   "wage_job_share": 0.1,
+   "gdp_gbp_million_1938": 160,
+   "industry_mix": {
+    "coal": 16,
+    "iron": 3,
+    "tools": 2,
+    "textiles": 18,
+    "food": 32,
+    "chemicals": 5,
+    "arms": 5,
+    "electricity": 2,
+    "consumer_other": 17
+   },
+   "manufacturing_world_share_pct": 0.1,
+   "army_peacetime_personnel": 100000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_police": 2,
+    "institution_home_affairs": 1
+   },
+   "treasury_pct_gdp": -30,
+   "tech_level": 2,
+   "notes": "锑、铅锌矿(游戏无对应类目,部分归consumer_other)。"
+  },
+  "CJS": {
+   "literacy": 0.27,
+   "sol_target": 9,
+   "wage_job_share": 0.15,
+   "gdp_gbp_million_1938": 520,
+   "industry_mix": {
+    "coal": 8,
+    "iron": 7,
+    "steel": 5,
+    "tools": 3,
+    "textiles": 34,
+    "food": 25,
+    "chemicals": 4,
+    "engines_machinery": 3,
+    "arms": 3,
+    "shipyards": 3,
+    "electricity": 4,
+    "consumer_other": 11
+   },
+   "manufacturing_world_share_pct": 0.7,
+   "army_peacetime_personnel": 150000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 2,
+    "destroyer": 4,
+    "submarine": 0
+   },
+   "naval_base_states": [
+    "STATE_SUZHOU"
+   ],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_police": 2,
+    "institution_health_system": 1,
+    "institution_workplace_safety": 1,
+    "institution_home_affairs": 1
+   },
+   "treasury_pct_gdp": -40,
+   "tech_level": 2,
+   "notes": "长江下游工业带(上海英占部分、汉阳钢铁厂、大冶铁矿)。本区块约5630万,另有约600万在皖北州内。舰只是长江与沿海旧舰。债务是沦为傀儡的起因,国库取重债。"
+  },
+  "NGB": {
+   "literacy": 0.08,
+   "sol_target": 7,
+   "wage_job_share": 0.1,
+   "gdp_gbp_million_1938": 9,
+   "industry_mix": {
+    "food": 60,
+    "consumer_other": 40
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 400,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [
+    "STATE_EASTERN_NEW_GUINEA"
+   ],
+   "institutions": {
+    "institution_police": 1
+   },
+   "treasury_pct_gdp": -10,
+   "tech_level": 1,
+   "notes": "含史实德属新几内亚。莫罗贝金矿见resources。"
+  },
+  "SLM": {
+   "literacy": 0.12,
+   "sol_target": 8,
+   "wage_job_share": 0.1,
+   "gdp_gbp_million_1938": 1,
+   "industry_mix": {
+    "food": 60,
+    "consumer_other": 40
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 100,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_police": 1
+   },
+   "treasury_pct_gdp": -5,
+   "tech_level": 1,
+   "notes": ""
+  },
+  "NHB": {
+   "literacy": 0.18,
+   "sol_target": 8,
+   "wage_job_share": 0.12,
+   "gdp_gbp_million_1938": 0.8,
+   "industry_mix": {
+    "food": 60,
+    "consumer_other": 40
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 100,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_police": 1
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 1,
+   "notes": ""
+  },
+  "FJI": {
+   "literacy": 0.55,
+   "sol_target": 9,
+   "wage_job_share": 0.35,
+   "gdp_gbp_million_1938": 6,
+   "industry_mix": {
+    "food": 75,
+    "consumer_other": 25
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 300,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [
+    "STATE_FIJI"
+   ],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_police": 2,
+    "institution_health_system": 1
+   },
+   "treasury_pct_gdp": -5,
+   "tech_level": 2,
+   "notes": ""
+  },
+  "GEI": {
+   "literacy": 0.7,
+   "sol_target": 8,
+   "wage_job_share": 0.1,
+   "gdp_gbp_million_1938": 0.4,
+   "industry_mix": {
+    "food": 60,
+    "consumer_other": 40
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 50,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_police": 1
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 1,
+   "notes": "人口在STATE_EAST_MICRONESIA里,约3.2万。"
+  },
+  "SAM": {
+   "literacy": 0.9,
+   "sol_target": 9,
+   "wage_job_share": 0.1,
+   "gdp_gbp_million_1938": 1.5,
+   "industry_mix": {
+    "food": 60,
+    "consumer_other": 40
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 150,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [
+    "STATE_TONGA"
+   ],
+   "institutions": {
+    "institution_police": 1,
+    "institution_schools": 2
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 1,
+   "notes": "含萨摩亚与汤加。"
+  },
+  "PTC": {
+   "literacy": 0.95,
+   "sol_target": 11,
+   "wage_job_share": 0.1,
+   "gdp_gbp_million_1938": 0.01,
+   "industry_mix": {
+    "food": 60,
+    "consumer_other": 40
+   },
+   "manufacturing_world_share_pct": 0,
+   "army_peacetime_personnel": 0,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 1,
+   "notes": "约200人。人口在STATE_TAHITI里。"
+  },
+  "AST": {
+   "literacy": 0.98,
+   "sol_target": 17,
+   "wage_job_share": 0.8,
+   "gdp_gbp_million_1938": 800,
+   "industry_mix": {
+    "coal": 10,
+    "iron": 3,
+    "steel": 9,
+    "tools": 4,
+    "textiles": 12,
+    "food": 21,
+    "chemicals": 6,
+    "engines_machinery": 7,
+    "arms": 2,
+    "shipyards": 1,
+    "electricity": 8,
+    "automobiles": 5,
+    "consumer_other": 12
+   },
+   "manufacturing_world_share_pct": 1.0,
+   "army_peacetime_personnel": 20000,
+   "navy": {
+    "battleship": 1,
+    "carrier": 0,
+    "cruiser": 6,
+    "destroyer": 6,
+    "submarine": 2
+   },
+   "naval_base_states": [
+    "STATE_NEW_SOUTH_WALES"
+   ],
+   "institutions": {
+    "institution_schools": 4,
+    "institution_police": 3,
+    "institution_health_system": 3,
+    "institution_social_security": 3,
+    "institution_workplace_safety": 3,
+    "institution_home_affairs": 2,
+    "institution_colonial_affairs": 1
+   },
+   "treasury_pct_gdp": -45,
+   "tech_level": 4,
+   "notes": "没有华盛顿条约,澳大利亚号战列巡洋舰未自沉,计1艘旧主力舰。没有一战,少6万阵亡。"
+  },
+  "NZL": {
+   "literacy": 0.98,
+   "sol_target": 17,
+   "wage_job_share": 0.76,
+   "gdp_gbp_million_1938": 190,
+   "industry_mix": {
+    "coal": 6,
+    "tools": 3,
+    "textiles": 10,
+    "food": 38,
+    "chemicals": 4,
+    "engines_machinery": 4,
+    "electricity": 12,
+    "automobiles": 3,
+    "consumer_other": 20
+   },
+   "manufacturing_world_share_pct": 0.15,
+   "army_peacetime_personnel": 6000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 2,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [
+    "STATE_NORTH_ISLAND"
+   ],
+   "institutions": {
+    "institution_schools": 4,
+    "institution_police": 3,
+    "institution_health_system": 4,
+    "institution_social_security": 4,
+    "institution_workplace_safety": 3,
+    "institution_home_affairs": 1
+   },
+   "treasury_pct_gdp": -50,
+   "tech_level": 4,
+   "notes": "1938年社会保障法,社保与医疗给高档。"
+  }
+ },
+ "states": {
+  "STATE_HOME_COUNTIES": {
+   "pop_1938": 14000000,
+   "cultures": {
+    "british": 0.915,
+    "irish": 0.03,
+    "ashkenazi": 0.023,
+    "scottish": 0.014,
+    "welsh": 0.013,
+    "french": 0.002,
+    "north_italian": 0.002,
+    "north_german": 0.001
+   },
+   "religions": {
+    "protestant": 0.91,
+    "catholic": 0.064,
+    "jewish": 0.024,
+    "orthodox": 0.002
+   },
+   "urban_share": 0.87
+  },
+  "STATE_LANCASHIRE": {
+   "pop_1938": 6502000,
+   "by_owner": {
+    "GBR": 6450000,
+    "IOM": 52000
+   },
+   "cultures": {
+    "british": 0.8987,
+    "irish": 0.0696,
+    "scottish": 0.0129,
+    "welsh": 0.0099,
+    "ashkenazi": 0.0089
+   },
+   "religions": {
+    "protestant": 0.831,
+    "catholic": 0.1611,
+    "jewish": 0.0079
+   },
+   "mix_by_owner": {
+    "GBR": {
+     "cultures": {
+      "british": 0.898,
+      "irish": 0.07,
+      "scottish": 0.013,
+      "welsh": 0.01,
+      "ashkenazi": 0.009
+     },
+     "religions": {
+      "protestant": 0.83,
+      "catholic": 0.162,
+      "jewish": 0.008
+     }
+    },
+    "IOM": {
+     "cultures": {
+      "british": 0.985,
+      "irish": 0.015
+     },
+     "religions": {
+      "protestant": 0.95,
+      "catholic": 0.05
+     }
+    }
+   },
+   "urban_share": 0.85
+  },
+  "STATE_WALES": {
+   "pop_1938": 2620000,
+   "cultures": {
+    "welsh": 0.75,
+    "british": 0.225,
+    "irish": 0.02,
+    "scottish": 0.005
+   },
+   "religions": {
+    "protestant": 0.953,
+    "catholic": 0.045,
+    "jewish": 0.002
+   },
+   "urban_share": 0.65
+  },
+  "STATE_YORKSHIRE": {
+   "pop_1938": 6800000,
+   "cultures": {
+    "british": 0.946,
+    "irish": 0.03,
+    "scottish": 0.015,
+    "ashkenazi": 0.009
+   },
+   "religions": {
+    "protestant": 0.922,
+    "catholic": 0.071,
+    "jewish": 0.007
+   },
+   "urban_share": 0.82
+  },
+  "STATE_HIGHLANDS": {
+   "pop_1938": 600000,
+   "cultures": {
+    "scottish": 0.72,
+    "scottish_gaelic": 0.23,
+    "british": 0.05
+   },
+   "religions": {
+    "protestant": 0.91,
+    "catholic": 0.09
+   },
+   "urban_share": 0.28
+  },
+  "STATE_MIDLANDS": {
+   "pop_1938": 7300000,
+   "cultures": {
+    "british": 0.964,
+    "irish": 0.02,
+    "welsh": 0.01,
+    "scottish": 0.003,
+    "ashkenazi": 0.003
+   },
+   "religions": {
+    "protestant": 0.94,
+    "catholic": 0.057,
+    "jewish": 0.003
+   },
+   "urban_share": 0.74
+  },
+  "STATE_EAST_ANGLIA": {
+   "pop_1938": 2350000,
+   "cultures": {
+    "british": 0.983,
+    "irish": 0.01,
+    "scottish": 0.004,
+    "ashkenazi": 0.003
+   },
+   "religions": {
+    "protestant": 0.96,
+    "catholic": 0.037,
+    "jewish": 0.003
+   },
+   "urban_share": 0.55
+  },
+  "STATE_WEST_COUNTRY": {
+   "pop_1938": 3050000,
+   "cultures": {
+    "british": 0.973,
+    "french": 0.01,
+    "welsh": 0.009,
+    "irish": 0.008
+   },
+   "religions": {
+    "protestant": 0.958,
+    "catholic": 0.04,
+    "jewish": 0.002
+   },
+   "urban_share": 0.55
+  },
+  "STATE_LOWLANDS": {
+   "pop_1938": 4450000,
+   "cultures": {
+    "scottish": 0.89,
+    "irish": 0.06,
+    "british": 0.04,
+    "south_italian": 0.006,
+    "ashkenazi": 0.004
+   },
+   "religions": {
+    "protestant": 0.84,
+    "catholic": 0.156,
+    "jewish": 0.004
+   },
+   "urban_share": 0.8
+  },
+  "STATE_ULSTER": {
+   "pop_1938": 1590000,
+   "by_owner": {
+    "GBR": 1300000,
+    "IRE": 290000
+   },
+   "cultures": {
+    "irish": 0.4585,
+    "scottish": 0.3498,
+    "british": 0.1917
+   },
+   "religions": {
+    "protestant": 0.5761,
+    "catholic": 0.4231,
+    "jewish": 0.0008
+   },
+   "mix_by_owner": {
+    "GBR": {
+     "cultures": {
+      "scottish": 0.41,
+      "irish": 0.36,
+      "british": 0.23
+     },
+     "religions": {
+      "protestant": 0.66,
+      "catholic": 0.339,
+      "jewish": 0.001
+     }
+    },
+    "IRE": {
+     "cultures": {
+      "irish": 0.9,
+      "scottish": 0.08,
+      "british": 0.02
+     },
+     "religions": {
+      "catholic": 0.8,
+      "protestant": 0.2
+     }
+    }
+   },
+   "urban_share": 0.5
+  },
+  "STATE_MUNSTER": {
+   "pop_1938": 950000,
+   "cultures": {
+    "irish": 0.97,
+    "british": 0.03
+   },
+   "religions": {
+    "catholic": 0.958,
+    "protestant": 0.041,
+    "jewish": 0.001
+   },
+   "urban_share": 0.3
+  },
+  "STATE_LEINSTER": {
+   "pop_1938": 1240000,
+   "cultures": {
+    "irish": 0.915,
+    "british": 0.08,
+    "ashkenazi": 0.003,
+    "scottish": 0.002
+   },
+   "religions": {
+    "catholic": 0.89,
+    "protestant": 0.107,
+    "jewish": 0.003
+   },
+   "urban_share": 0.57
+  },
+  "STATE_CONNAUGHT": {
+   "pop_1938": 530000,
+   "cultures": {
+    "irish": 0.985,
+    "british": 0.015
+   },
+   "religions": {
+    "catholic": 0.973,
+    "protestant": 0.027
+   },
+   "urban_share": 0.15
+  },
+  "STATE_MALTA": {
+   "pop_1938": 265000,
+   "cultures": {
+    "maltese": 0.955,
+    "british": 0.04,
+    "south_italian": 0.005
+   },
+   "religions": {
+    "catholic": 0.97,
+    "protestant": 0.03
+   },
+   "urban_share": 0.7
+  },
+  "STATE_IONIAN_ISLANDS": {
+   "pop_1938": 228000,
+   "cultures": {
+    "greek": 0.97,
+    "british": 0.01,
+    "sephardic": 0.01,
+    "north_italian": 0.01
+   },
+   "religions": {
+    "orthodox": 0.955,
+    "catholic": 0.025,
+    "jewish": 0.01,
+    "protestant": 0.01
+   },
+   "urban_share": 0.22
+  },
+  "STATE_LOWER_EGYPT": {
+   "pop_1938": 9350000,
+   "cultures": {
+    "misri": 0.946,
+    "greek": 0.014,
+    "sudanese": 0.008,
+    "mashriqi": 0.008,
+    "sephardic": 0.006,
+    "south_italian": 0.006,
+    "british": 0.004,
+    "armenian": 0.003,
+    "turkish": 0.003,
+    "french": 0.002
+   },
+   "religions": {
+    "sunni": 0.923,
+    "oriental_orthodox": 0.047,
+    "orthodox": 0.013,
+    "catholic": 0.009,
+    "jewish": 0.007,
+    "protestant": 0.001
+   },
+   "urban_share": 0.38
+  },
+  "STATE_UPPER_EGYPT": {
+   "pop_1938": 2450000,
+   "cultures": {
+    "misri": 0.92,
+    "sudanese": 0.05,
+    "bedouin": 0.03
+   },
+   "religions": {
+    "sunni": 0.86,
+    "oriental_orthodox": 0.132,
+    "protestant": 0.005,
+    "catholic": 0.003
+   },
+   "urban_share": 0.13
+  },
+  "STATE_MIDDLE_EGYPT": {
+   "pop_1938": 4050000,
+   "cultures": {
+    "misri": 0.98,
+    "bedouin": 0.016,
+    "greek": 0.002,
+    "sudanese": 0.002
+   },
+   "religions": {
+    "sunni": 0.855,
+    "oriental_orthodox": 0.136,
+    "protestant": 0.005,
+    "catholic": 0.004
+   },
+   "urban_share": 0.17
+  },
+  "STATE_EGYPTIAN_DESERT": {
+   "pop_1938": 75000,
+   "cultures": {
+    "bedouin": 0.62,
+    "misri": 0.33,
+    "sudanese": 0.05
+   },
+   "religions": {
+    "sunni": 0.97,
+    "oriental_orthodox": 0.03
+   },
+   "urban_share": 0.2
+  },
+  "STATE_MATRUH": {
+   "pop_1938": 55000,
+   "cultures": {
+    "bedouin": 0.75,
+    "misri": 0.2,
+    "berber": 0.05
+   },
+   "religions": {
+    "sunni": 0.99,
+    "oriental_orthodox": 0.01
+   },
+   "urban_share": 0.12
+  },
+  "STATE_DONGOLA": {
+   "pop_1938": 950000,
+   "cultures": {
+    "sudanese": 0.58,
+    "beja": 0.28,
+    "bedouin": 0.13,
+    "misri": 0.01
+   },
+   "religions": {
+    "sunni": 0.99,
+    "oriental_orthodox": 0.01
+   },
+   "urban_share": 0.1
+  },
+  "STATE_KORDOFAN": {
+   "pop_1938": 1150000,
+   "cultures": {
+    "sudanese": 0.52,
+    "nuba": 0.28,
+    "bedouin": 0.12,
+    "dinka": 0.08
+   },
+   "religions": {
+    "sunni": 0.72,
+    "animist": 0.27,
+    "protestant": 0.01
+   },
+   "urban_share": 0.06
+  },
+  "STATE_DARFUR": {
+   "pop_1938": 950000,
+   "cultures": {
+    "fur": 0.55,
+    "sudanese": 0.3,
+    "bedouin": 0.1,
+    "dinka": 0.05
+   },
+   "religions": {
+    "sunni": 0.96,
+    "animist": 0.04
+   },
+   "urban_share": 0.04
+  },
+  "STATE_BLUE_NILE": {
+   "pop_1938": 1600000,
+   "cultures": {
+    "sudanese": 0.74,
+    "bedouin": 0.07,
+    "fur": 0.04,
+    "hausa": 0.04,
+    "nuba": 0.04,
+    "beja": 0.03,
+    "dinka": 0.03,
+    "misri": 0.006,
+    "greek": 0.004
+   },
+   "religions": {
+    "sunni": 0.93,
+    "animist": 0.055,
+    "oriental_orthodox": 0.008,
+    "orthodox": 0.004,
+    "catholic": 0.003
+   },
+   "urban_share": 0.18
+  },
+  "STATE_SIERRA_LEONE": {
+   "pop_1938": 1850000,
+   "cultures": {
+    "mande": 0.45,
+    "kissi": 0.41,
+    "fulbe": 0.08,
+    "afro_caribbean": 0.035,
+    "equatorial_bantu": 0.024,
+    "british": 0.001
+   },
+   "religions": {
+    "animist": 0.64,
+    "sunni": 0.29,
+    "protestant": 0.058,
+    "catholic": 0.012
+   },
+   "urban_share": 0.09
+  },
+  "STATE_GOLD_COAST": {
+   "pop_1938": 3200000,
+   "cultures": {
+    "akan": 0.62,
+    "mossi": 0.19,
+    "ewe": 0.12,
+    "hausa": 0.038,
+    "mande": 0.03,
+    "british": 0.002
+   },
+   "religions": {
+    "animist": 0.65,
+    "protestant": 0.2,
+    "sunni": 0.09,
+    "catholic": 0.06
+   },
+   "urban_share": 0.14
+  },
+  "STATE_HAUSALAND": {
+   "pop_1938": 3500000,
+   "cultures": {
+    "hausa": 0.7,
+    "fulbe": 0.25,
+    "songhai": 0.03,
+    "tuareg": 0.02
+   },
+   "religions": {
+    "sunni": 0.92,
+    "animist": 0.08
+   },
+   "urban_share": 0.09
+  },
+  "STATE_BENIN": {
+   "pop_1938": 1350000,
+   "cultures": {
+    "edo": 0.57,
+    "ibo": 0.24,
+    "yoruba": 0.14,
+    "equatorial_bantu": 0.05
+   },
+   "religions": {
+    "animist": 0.76,
+    "protestant": 0.11,
+    "catholic": 0.08,
+    "sunni": 0.05
+   },
+   "urban_share": 0.08
+  },
+  "STATE_YORUBA_STATES": {
+   "pop_1938": 3900000,
+   "cultures": {
+    "yoruba": 0.935,
+    "hausa": 0.03,
+    "edo": 0.015,
+    "ibo": 0.015,
+    "fon": 0.004,
+    "british": 0.001
+   },
+   "religions": {
+    "animist": 0.43,
+    "sunni": 0.38,
+    "protestant": 0.14,
+    "catholic": 0.05
+   },
+   "urban_share": 0.27
+  },
+  "STATE_NIGER_DELTA": {
+   "pop_1938": 5900000,
+   "cultures": {
+    "ibo": 0.63,
+    "ibibio": 0.19,
+    "equatorial_bantu": 0.16,
+    "hausa": 0.0145,
+    "yoruba": 0.005,
+    "british": 0.0005
+   },
+   "religions": {
+    "animist": 0.62,
+    "protestant": 0.22,
+    "catholic": 0.156,
+    "sunni": 0.004
+   },
+   "urban_share": 0.08
+  },
+  "STATE_BORNU": {
+   "pop_1938": 1260000,
+   "by_owner": {
+    "NIG": 1150000,
+    "CMR": 110000
+   },
+   "cultures": {
+    "kanuri": 0.64,
+    "hausa": 0.14,
+    "fulbe": 0.14,
+    "bedouin": 0.06,
+    "equatorial_bantu": 0.02
+   },
+   "religions": {
+    "sunni": 0.93,
+    "animist": 0.067,
+    "protestant": 0.003
+   },
+   "urban_share": 0.08
+  },
+  "STATE_NIGERIA": {
+   "pop_1938": 2950000,
+   "by_owner": {
+    "NIG": 2500000,
+    "CMR": 450000
+   },
+   "cultures": {
+    "tiv": 0.3,
+    "equatorial_bantu": 0.27,
+    "fulbe": 0.2,
+    "hausa": 0.13,
+    "yoruba": 0.04,
+    "edo": 0.03,
+    "kanuri": 0.03
+   },
+   "religions": {
+    "animist": 0.6,
+    "sunni": 0.34,
+    "protestant": 0.04,
+    "catholic": 0.02
+   },
+   "urban_share": 0.05
+  },
+  "STATE_EAST_HAUSALAND": {
+   "pop_1938": 4600000,
+   "cultures": {
+    "hausa": 0.7,
+    "fulbe": 0.21,
+    "kanuri": 0.04,
+    "equatorial_bantu": 0.035,
+    "yoruba": 0.015
+   },
+   "religions": {
+    "sunni": 0.9,
+    "animist": 0.09,
+    "protestant": 0.007,
+    "catholic": 0.003
+   },
+   "urban_share": 0.11
+  },
+  "STATE_KENYA": {
+   "pop_1938": 2650000,
+   "cultures": {
+    "kikuyu": 0.45,
+    "lacustrine_bantu": 0.14,
+    "somali": 0.14,
+    "swahili": 0.11,
+    "maasai": 0.06,
+    "oromo": 0.05,
+    "gujarati": 0.022,
+    "bedouin": 0.011,
+    "panjabi": 0.01,
+    "british": 0.007
+   },
+   "religions": {
+    "animist": 0.64,
+    "sunni": 0.23,
+    "protestant": 0.085,
+    "catholic": 0.03,
+    "hindu": 0.012,
+    "sikh": 0.003
+   },
+   "urban_share": 0.07
+  },
+  "STATE_RIFT_VALLEY": {
+   "pop_1938": 1100000,
+   "cultures": {
+    "nilotic": 0.35,
+    "luo": 0.28,
+    "lacustrine_bantu": 0.2,
+    "maasai": 0.1,
+    "kikuyu": 0.06,
+    "british": 0.008,
+    "gujarati": 0.002
+   },
+   "religions": {
+    "animist": 0.83,
+    "protestant": 0.11,
+    "catholic": 0.055,
+    "hindu": 0.005
+   },
+   "urban_share": 0.04
+  },
+  "STATE_UGANDA": {
+   "pop_1938": 3800000,
+   "cultures": {
+    "lacustrine_bantu": 0.45,
+    "baganda": 0.28,
+    "luo": 0.15,
+    "nilotic": 0.114,
+    "gujarati": 0.0045,
+    "swahili": 0.001,
+    "british": 0.0005
+   },
+   "religions": {
+    "animist": 0.57,
+    "catholic": 0.21,
+    "protestant": 0.17,
+    "sunni": 0.046,
+    "hindu": 0.004
+   },
+   "urban_share": 0.03
+  },
+  "STATE_EQUATORIA": {
+   "pop_1938": 1900000,
+   "cultures": {
+    "dinka": 0.34,
+    "nilotic": 0.24,
+    "nuer": 0.2,
+    "azande": 0.14,
+    "luo": 0.06,
+    "sudanese": 0.02
+   },
+   "religions": {
+    "animist": 0.89,
+    "catholic": 0.055,
+    "protestant": 0.04,
+    "sunni": 0.015
+   },
+   "urban_share": 0.02
+  },
+  "STATE_KAZEMBE": {
+   "pop_1938": 1410000,
+   "by_owner": {
+    "RHO": 560000,
+    "NYS": 850000
+   },
+   "cultures": {
+    "chewa": 0.4776,
+    "lacustrine_bantu": 0.2968,
+    "lunda": 0.1112,
+    "nguni": 0.0891,
+    "yao": 0.0235,
+    "british": 0.0018
+   },
+   "religions": {
+    "animist": 0.6918,
+    "protestant": 0.1741,
+    "catholic": 0.0979,
+    "sunni": 0.0362
+   },
+   "mix_by_owner": {
+    "RHO": {
+     "cultures": {
+      "lacustrine_bantu": 0.55,
+      "lunda": 0.28,
+      "chewa": 0.14,
+      "nguni": 0.027,
+      "british": 0.003
+     },
+     "religions": {
+      "animist": 0.74,
+      "protestant": 0.15,
+      "catholic": 0.11
+     }
+    },
+    "NYS": {
+     "cultures": {
+      "chewa": 0.7,
+      "nguni": 0.13,
+      "lacustrine_bantu": 0.13,
+      "yao": 0.039,
+      "british": 0.001
+     },
+     "religions": {
+      "animist": 0.66,
+      "protestant": 0.19,
+      "catholic": 0.09,
+      "sunni": 0.06
+     }
+    }
+   },
+   "urban_share": 0.07
+  },
+  "STATE_ZAMBIA": {
+   "pop_1938": 850000,
+   "cultures": {
+    "lacustrine_bantu": 0.42,
+    "kavango_bantu": 0.24,
+    "lunda": 0.18,
+    "tonga": 0.08,
+    "chewa": 0.06,
+    "british": 0.017,
+    "boer": 0.002,
+    "gujarati": 0.001
+   },
+   "religions": {
+    "animist": 0.78,
+    "protestant": 0.13,
+    "catholic": 0.088,
+    "hindu": 0.002
+   },
+   "urban_share": 0.1
+  },
+  "STATE_ZAMBEZI": {
+   "pop_1938": 1450000,
+   "cultures": {
+    "shona": 0.64,
+    "nguni": 0.18,
+    "lacustrine_bantu": 0.05,
+    "british": 0.039,
+    "chewa": 0.03,
+    "sena": 0.03,
+    "tswana": 0.01,
+    "sotho": 0.01,
+    "boer": 0.008,
+    "griqua": 0.002,
+    "gujarati": 0.001
+   },
+   "religions": {
+    "animist": 0.74,
+    "protestant": 0.19,
+    "catholic": 0.065,
+    "sunni": 0.003,
+    "hindu": 0.002
+   },
+   "urban_share": 0.11
+  },
+  "STATE_BOTSWANA": {
+   "pop_1938": 283000,
+   "by_owner": {
+    "BEC": 265000,
+    "GSA": 18000
+   },
+   "cultures": {
+    "tswana": 0.7585,
+    "kavango_bantu": 0.1266,
+    "khoisan": 0.0679,
+    "shona": 0.0281,
+    "herero": 0.0112,
+    "british": 0.0047,
+    "boer": 0.0028,
+    "north_german": 0.0002
+   },
+   "religions": {
+    "animist": 0.621,
+    "protestant": 0.3684,
+    "catholic": 0.0106
+   },
+   "mix_by_owner": {
+    "BEC": {
+     "cultures": {
+      "tswana": 0.81,
+      "kavango_bantu": 0.07,
+      "khoisan": 0.07,
+      "shona": 0.03,
+      "herero": 0.012,
+      "british": 0.005,
+      "boer": 0.003
+     },
+     "religions": {
+      "animist": 0.6,
+      "protestant": 0.39,
+      "catholic": 0.01
+     }
+    },
+    "GSA": {
+     "cultures": {
+      "kavango_bantu": 0.96,
+      "khoisan": 0.037,
+      "north_german": 0.003
+     },
+     "religions": {
+      "animist": 0.93,
+      "protestant": 0.05,
+      "catholic": 0.02
+     }
+    }
+   },
+   "urban_share": 0.03
+  },
+  "STATE_ZULULAND": {
+   "pop_1938": 2000000,
+   "cultures": {
+    "zulu": 0.76,
+    "british": 0.085,
+    "tamil": 0.045,
+    "xhosa": 0.03,
+    "sotho": 0.02,
+    "hindustani": 0.018,
+    "boer": 0.017,
+    "griqua": 0.015,
+    "gujarati": 0.01
+   },
+   "religions": {
+    "animist": 0.52,
+    "protestant": 0.35,
+    "catholic": 0.07,
+    "hindu": 0.05,
+    "sunni": 0.01
+   },
+   "urban_share": 0.24
+  },
+  "STATE_VRYSTAAT": {
+   "pop_1938": 1430000,
+   "cultures": {
+    "sotho": 0.72,
+    "boer": 0.135,
+    "tswana": 0.06,
+    "xhosa": 0.04,
+    "british": 0.025,
+    "griqua": 0.02
+   },
+   "religions": {
+    "protestant": 0.6,
+    "animist": 0.27,
+    "catholic": 0.13
+   },
+   "urban_share": 0.15
+  },
+  "STATE_TRANSVAAL": {
+   "pop_1938": 3620000,
+   "cultures": {
+    "sotho": 0.35,
+    "nguni": 0.21,
+    "boer": 0.138,
+    "tswana": 0.08,
+    "british": 0.08,
+    "zulu": 0.07,
+    "shona": 0.035,
+    "ashkenazi": 0.015,
+    "griqua": 0.015,
+    "gujarati": 0.007
+   },
+   "religions": {
+    "protestant": 0.55,
+    "animist": 0.37,
+    "catholic": 0.05,
+    "jewish": 0.016,
+    "hindu": 0.008,
+    "sunni": 0.006
+   },
+   "urban_share": 0.38
+  },
+  "STATE_EASTERN_CAPE": {
+   "pop_1938": 2150000,
+   "cultures": {
+    "xhosa": 0.78,
+    "british": 0.075,
+    "griqua": 0.06,
+    "boer": 0.045,
+    "sotho": 0.03,
+    "khoisan": 0.01
+   },
+   "religions": {
+    "protestant": 0.53,
+    "animist": 0.42,
+    "catholic": 0.04,
+    "sunni": 0.006,
+    "jewish": 0.004
+   },
+   "urban_share": 0.17
+  },
+  "STATE_CAPE_COLONY": {
+   "pop_1938": 1200000,
+   "cultures": {
+    "griqua": 0.46,
+    "boer": 0.23,
+    "british": 0.18,
+    "xhosa": 0.05,
+    "malay": 0.035,
+    "khoisan": 0.03,
+    "ashkenazi": 0.015
+   },
+   "religions": {
+    "protestant": 0.82,
+    "sunni": 0.065,
+    "catholic": 0.05,
+    "animist": 0.04,
+    "jewish": 0.023,
+    "hindu": 0.002
+   },
+   "urban_share": 0.55
+  },
+  "STATE_NORTHERN_CAPE": {
+   "pop_1938": 330000,
+   "cultures": {
+    "tswana": 0.34,
+    "griqua": 0.28,
+    "boer": 0.23,
+    "xhosa": 0.08,
+    "khoisan": 0.04,
+    "british": 0.03
+   },
+   "religions": {
+    "protestant": 0.75,
+    "animist": 0.2,
+    "catholic": 0.05
+   },
+   "urban_share": 0.24
+  },
+  "STATE_ONTARIO": {
+   "pop_1938": 3730000,
+   "cultures": {
+    "anglo_canadian": 0.79,
+    "franco_canadian": 0.085,
+    "south_italian": 0.025,
+    "north_german": 0.025,
+    "ukrainian": 0.023,
+    "ashkenazi": 0.022,
+    "polish": 0.015,
+    "algonquian": 0.006,
+    "iroquoian": 0.005,
+    "cree": 0.004
+   },
+   "religions": {
+    "protestant": 0.735,
+    "catholic": 0.23,
+    "jewish": 0.022,
+    "orthodox": 0.011,
+    "animist": 0.002
+   },
+   "urban_share": 0.62
+  },
+  "STATE_NEW_BRUNSWICK": {
+   "pop_1938": 1120000,
+   "cultures": {
+    "anglo_canadian": 0.77,
+    "franco_canadian": 0.18,
+    "scottish_gaelic": 0.03,
+    "afro_american": 0.014,
+    "algonquian": 0.006
+   },
+   "religions": {
+    "protestant": 0.62,
+    "catholic": 0.378,
+    "jewish": 0.002
+   },
+   "urban_share": 0.42
+  },
+  "STATE_QUEBEC": {
+   "pop_1938": 3250000,
+   "cultures": {
+    "franco_canadian": 0.8,
+    "anglo_canadian": 0.148,
+    "ashkenazi": 0.02,
+    "south_italian": 0.013,
+    "cree": 0.006,
+    "ukrainian": 0.004,
+    "algonquian": 0.004,
+    "iroquoian": 0.004,
+    "inuit": 0.001
+   },
+   "religions": {
+    "catholic": 0.86,
+    "protestant": 0.112,
+    "jewish": 0.021,
+    "orthodox": 0.005,
+    "animist": 0.002
+   },
+   "urban_share": 0.62
+  },
+  "STATE_ALBERTA": {
+   "pop_1938": 790000,
+   "cultures": {
+    "anglo_canadian": 0.6,
+    "ukrainian": 0.1,
+    "north_german": 0.1,
+    "norwegian": 0.06,
+    "franco_canadian": 0.05,
+    "polish": 0.03,
+    "cree": 0.02,
+    "metis": 0.02,
+    "siouan": 0.015,
+    "russian": 0.005
+   },
+   "religions": {
+    "protestant": 0.68,
+    "catholic": 0.22,
+    "orthodox": 0.09,
+    "jewish": 0.005,
+    "animist": 0.005
+   },
+   "urban_share": 0.38
+  },
+  "STATE_BRITISH_COLUMBIA": {
+   "pop_1938": 800000,
+   "cultures": {
+    "anglo_canadian": 0.84,
+    "han": 0.03,
+    "japanese": 0.028,
+    "norwegian": 0.027,
+    "salish": 0.02,
+    "athabaskan": 0.015,
+    "franco_canadian": 0.015,
+    "north_italian": 0.015,
+    "russian": 0.006,
+    "panjabi": 0.004
+   },
+   "religions": {
+    "protestant": 0.8,
+    "catholic": 0.14,
+    "mahayana": 0.03,
+    "orthodox": 0.015,
+    "shinto": 0.008,
+    "jewish": 0.004,
+    "sikh": 0.003
+   },
+   "urban_share": 0.55
+  },
+  "STATE_SASKATCHEWAN": {
+   "pop_1938": 930000,
+   "cultures": {
+    "anglo_canadian": 0.54,
+    "north_german": 0.13,
+    "ukrainian": 0.11,
+    "franco_canadian": 0.06,
+    "norwegian": 0.06,
+    "cree": 0.04,
+    "polish": 0.03,
+    "metis": 0.022,
+    "russian": 0.008
+   },
+   "religions": {
+    "protestant": 0.62,
+    "catholic": 0.26,
+    "orthodox": 0.1,
+    "animist": 0.014,
+    "jewish": 0.006
+   },
+   "urban_share": 0.22
+  },
+  "STATE_MANITOBA": {
+   "pop_1938": 735000,
+   "cultures": {
+    "anglo_canadian": 0.54,
+    "ukrainian": 0.13,
+    "north_german": 0.09,
+    "franco_canadian": 0.07,
+    "polish": 0.05,
+    "metis": 0.05,
+    "cree": 0.04,
+    "ashkenazi": 0.026,
+    "russian": 0.004
+   },
+   "religions": {
+    "protestant": 0.6,
+    "catholic": 0.27,
+    "orthodox": 0.09,
+    "jewish": 0.027,
+    "animist": 0.013
+   },
+   "urban_share": 0.45
+  },
+  "STATE_YUKON_TERRITORY": {
+   "pop_1938": 5000,
+   "cultures": {
+    "anglo_canadian": 0.68,
+    "athabaskan": 0.32
+   },
+   "religions": {
+    "protestant": 0.7,
+    "catholic": 0.2,
+    "animist": 0.1
+   },
+   "urban_share": 0.3
+  },
+  "STATE_NORTHWEST_TERRITORIES": {
+   "pop_1938": 10000,
+   "cultures": {
+    "athabaskan": 0.52,
+    "anglo_canadian": 0.18,
+    "inuit": 0.15,
+    "cree": 0.08,
+    "metis": 0.07
+   },
+   "religions": {
+    "catholic": 0.55,
+    "protestant": 0.3,
+    "animist": 0.15
+   },
+   "urban_share": 0.1
+  },
+  "STATE_NUNAVUT": {
+   "pop_1938": 5000,
+   "cultures": {
+    "inuit": 0.96,
+    "anglo_canadian": 0.04
+   },
+   "religions": {
+    "protestant": 0.55,
+    "catholic": 0.25,
+    "animist": 0.2
+   },
+   "urban_share": 0.02
+  },
+  "STATE_NEWFOUNDLAND": {
+   "pop_1938": 299300,
+   "by_owner": {
+    "NEW": 295000,
+    "SPM": 4300
+   },
+   "cultures": {
+    "anglo_canadian": 0.6407,
+    "irish": 0.3055,
+    "french": 0.0291,
+    "inuit": 0.0148,
+    "scottish": 0.0099
+   },
+   "religions": {
+    "protestant": 0.6605,
+    "catholic": 0.3385,
+    "jewish": 0.001
+   },
+   "mix_by_owner": {
+    "NEW": {
+     "cultures": {
+      "anglo_canadian": 0.65,
+      "irish": 0.31,
+      "french": 0.015,
+      "inuit": 0.015,
+      "scottish": 0.01
+     },
+     "religions": {
+      "protestant": 0.67,
+      "catholic": 0.329,
+      "jewish": 0.001
+     }
+    },
+    "SPM": {
+     "cultures": {
+      "french": 1.0
+     },
+     "religions": {
+      "catholic": 0.99,
+      "protestant": 0.01
+     }
+    }
+   },
+   "urban_share": 0.32
+  },
+  "STATE_BERMUDA": {
+   "pop_1938": 31000,
+   "cultures": {
+    "afro_caribbean": 0.61,
+    "british": 0.35,
+    "portuguese": 0.04
+   },
+   "religions": {
+    "protestant": 0.87,
+    "catholic": 0.128,
+    "jewish": 0.002
+   },
+   "urban_share": 0.6
+  },
+  "STATE_BAHAMAS": {
+   "pop_1938": 68000,
+   "cultures": {
+    "afro_caribbean": 0.855,
+    "british": 0.14,
+    "greek": 0.005
+   },
+   "religions": {
+    "protestant": 0.92,
+    "catholic": 0.075,
+    "orthodox": 0.005
+   },
+   "urban_share": 0.4
+  },
+  "STATE_JAMAICA": {
+   "pop_1938": 1150000,
+   "cultures": {
+    "afro_caribbean": 0.95,
+    "bihari": 0.02,
+    "british": 0.014,
+    "han": 0.01,
+    "mashriqi": 0.004,
+    "sephardic": 0.002
+   },
+   "religions": {
+    "protestant": 0.91,
+    "catholic": 0.065,
+    "hindu": 0.015,
+    "mahayana": 0.005,
+    "sunni": 0.003,
+    "jewish": 0.002
+   },
+   "urban_share": 0.22
+  },
+  "STATE_WEST_INDIES": {
+   "pop_1938": 1779000,
+   "by_owner": {
+    "BRB": 193000,
+    "TTB": 470000,
+    "LWI": 140000,
+    "WWI": 218000,
+    "CUR": 105000,
+    "DWI": 28000,
+    "GDL": 305000,
+    "MTQ": 245000,
+    "VNZ": 75000
+   },
+   "cultures": {
+    "afro_caribbean": 0.4956,
+    "afro_antillean": 0.2869,
+    "bihari": 0.0736,
+    "venezuelan": 0.0504,
+    "hindustani": 0.0264,
+    "british": 0.0186,
+    "french": 0.0186,
+    "tamil": 0.0127,
+    "dutch": 0.0071,
+    "han": 0.004,
+    "mashriqi": 0.0013,
+    "portuguese": 0.0013,
+    "danish": 0.0013,
+    "spanish": 0.0013,
+    "sephardic": 0.0009
+   },
+   "religions": {
+    "catholic": 0.5588,
+    "protestant": 0.3481,
+    "hindu": 0.0732,
+    "sunni": 0.0159,
+    "mahayana": 0.0026,
+    "jewish": 0.0014
+   },
+   "mix_by_owner": {
+    "BRB": {
+     "cultures": {
+      "afro_caribbean": 0.93,
+      "british": 0.07
+     },
+     "religions": {
+      "protestant": 0.94,
+      "catholic": 0.058,
+      "jewish": 0.002
+     }
+    },
+    "TTB": {
+     "cultures": {
+      "afro_caribbean": 0.56,
+      "bihari": 0.26,
+      "hindustani": 0.1,
+      "british": 0.025,
+      "venezuelan": 0.025,
+      "han": 0.015,
+      "french": 0.01,
+      "mashriqi": 0.005
+     },
+     "religions": {
+      "catholic": 0.35,
+      "protestant": 0.34,
+      "hindu": 0.24,
+      "sunni": 0.06,
+      "mahayana": 0.01
+     }
+    },
+    "LWI": {
+     "cultures": {
+      "afro_caribbean": 0.97,
+      "british": 0.025,
+      "portuguese": 0.005
+     },
+     "religions": {
+      "protestant": 0.89,
+      "catholic": 0.11
+     }
+    },
+    "WWI": {
+     "cultures": {
+      "afro_caribbean": 0.9,
+      "afro_antillean": 0.04,
+      "bihari": 0.04,
+      "british": 0.02
+     },
+     "religions": {
+      "protestant": 0.52,
+      "catholic": 0.46,
+      "hindu": 0.02
+     }
+    },
+    "CUR": {
+     "cultures": {
+      "afro_caribbean": 0.8,
+      "dutch": 0.12,
+      "venezuelan": 0.05,
+      "sephardic": 0.015,
+      "portuguese": 0.015
+     },
+     "religions": {
+      "catholic": 0.8,
+      "protestant": 0.175,
+      "jewish": 0.02,
+      "hindu": 0.005
+     }
+    },
+    "DWI": {
+     "cultures": {
+      "afro_caribbean": 0.82,
+      "french": 0.1,
+      "danish": 0.08
+     },
+     "religions": {
+      "protestant": 0.68,
+      "catholic": 0.32
+     }
+    },
+    "GDL": {
+     "cultures": {
+      "afro_antillean": 0.91,
+      "tamil": 0.05,
+      "french": 0.04
+     },
+     "religions": {
+      "catholic": 0.97,
+      "hindu": 0.025,
+      "protestant": 0.005
+     }
+    },
+    "MTQ": {
+     "cultures": {
+      "afro_antillean": 0.915,
+      "french": 0.055,
+      "tamil": 0.03
+     },
+     "religions": {
+      "catholic": 0.975,
+      "hindu": 0.02,
+      "protestant": 0.005
+     }
+    },
+    "VNZ": {
+     "cultures": {
+      "venezuelan": 0.97,
+      "spanish": 0.03
+     },
+     "religions": {
+      "catholic": 1.0
+     }
+    }
+   },
+   "urban_share": 0.3
+  },
+  "STATE_SOUTH_ATLANTIC_ISLANDS": {
+   "pop_1938": 8100,
+   "by_owner": {
+    "FLK": 3000,
+    "SHL": 5100
+   },
+   "cultures": {
+    "british": 0.8,
+    "afro_caribbean": 0.1889,
+    "norwegian": 0.0111
+   },
+   "religions": {
+    "protestant": 0.9378,
+    "catholic": 0.0622
+   },
+   "mix_by_owner": {
+    "FLK": {
+     "cultures": {
+      "british": 0.97,
+      "norwegian": 0.03
+     },
+     "religions": {
+      "protestant": 0.9,
+      "catholic": 0.1
+     }
+    },
+    "SHL": {
+     "cultures": {
+      "british": 0.7,
+      "afro_caribbean": 0.3
+     },
+     "religions": {
+      "protestant": 0.96,
+      "catholic": 0.04
+     }
+    }
+   },
+   "urban_share": 0.4
+  },
+  "STATE_OMAN": {
+   "pop_1938": 480000,
+   "cultures": {
+    "bedouin": 0.76,
+    "baluchi": 0.08,
+    "mashriqi": 0.07,
+    "swahili": 0.04,
+    "persian": 0.03,
+    "gujarati": 0.02
+   },
+   "religions": {
+    "ibadi": 0.55,
+    "sunni": 0.4,
+    "shiite": 0.04,
+    "hindu": 0.01
+   },
+   "urban_share": 0.15
+  },
+  "STATE_ABU_DHABI": {
+   "pop_1938": 225000,
+   "by_owner": {
+    "ABU": 90000,
+    "BHN": 95000,
+    "QTR": 28000,
+    "OMA": 12000
+   },
+   "cultures": {
+    "bedouin": 0.5289,
+    "mashriqi": 0.26,
+    "persian": 0.1478,
+    "baluchi": 0.03,
+    "hindustani": 0.0211,
+    "gujarati": 0.008,
+    "british": 0.0042
+   },
+   "religions": {
+    "sunni": 0.6595,
+    "shiite": 0.2942,
+    "ibadi": 0.0256,
+    "hindu": 0.0165,
+    "protestant": 0.0042
+   },
+   "mix_by_owner": {
+    "ABU": {
+     "cultures": {
+      "bedouin": 0.73,
+      "persian": 0.13,
+      "mashriqi": 0.06,
+      "baluchi": 0.06,
+      "gujarati": 0.02
+     },
+     "religions": {
+      "sunni": 0.8,
+      "shiite": 0.14,
+      "ibadi": 0.04,
+      "hindu": 0.02
+     }
+    },
+    "BHN": {
+     "cultures": {
+      "mashriqi": 0.55,
+      "bedouin": 0.22,
+      "persian": 0.17,
+      "hindustani": 0.05,
+      "british": 0.01
+     },
+     "religions": {
+      "shiite": 0.52,
+      "sunni": 0.45,
+      "hindu": 0.02,
+      "protestant": 0.01
+     }
+    },
+    "QTR": {
+     "cultures": {
+      "bedouin": 0.78,
+      "persian": 0.15,
+      "baluchi": 0.04,
+      "mashriqi": 0.03
+     },
+     "religions": {
+      "sunni": 0.88,
+      "shiite": 0.12
+     }
+    },
+    "OMA": {
+     "cultures": {
+      "bedouin": 0.88,
+      "persian": 0.1,
+      "baluchi": 0.02
+     },
+     "religions": {
+      "sunni": 0.75,
+      "ibadi": 0.18,
+      "shiite": 0.07
+     }
+    }
+   },
+   "urban_share": 0.55
+  },
+  "STATE_YEMEN": {
+   "pop_1938": 4027000,
+   "by_owner": {
+    "ADE": 750000,
+    "YEM": 2150000,
+    "TUR": 1100000,
+    "NEJ": 15000,
+    "GBR": 12000
+   },
+   "cultures": {
+    "yemenite": 0.917,
+    "bedouin": 0.0369,
+    "sephardic": 0.0163,
+    "sudanese": 0.0082,
+    "somali": 0.0075,
+    "mashriqi": 0.0071,
+    "hindustani": 0.0037,
+    "turkish": 0.0027,
+    "british": 0.0006
+   },
+   "religions": {
+    "sunni": 0.6232,
+    "shiite": 0.357,
+    "jewish": 0.0163,
+    "hindu": 0.0026,
+    "protestant": 0.0009
+   },
+   "mix_by_owner": {
+    "ADE": {
+     "cultures": {
+      "yemenite": 0.8,
+      "bedouin": 0.12,
+      "somali": 0.04,
+      "hindustani": 0.02,
+      "mashriqi": 0.009,
+      "sephardic": 0.008,
+      "british": 0.003
+     },
+     "religions": {
+      "sunni": 0.973,
+      "hindu": 0.014,
+      "jewish": 0.008,
+      "protestant": 0.005
+     }
+    },
+    "YEM": {
+     "cultures": {
+      "yemenite": 0.97,
+      "sephardic": 0.02,
+      "bedouin": 0.01
+     },
+     "religions": {
+      "shiite": 0.62,
+      "sunni": 0.36,
+      "jewish": 0.02
+     }
+    },
+    "TUR": {
+     "cultures": {
+      "yemenite": 0.905,
+      "sudanese": 0.03,
+      "mashriqi": 0.02,
+      "bedouin": 0.02,
+      "sephardic": 0.015,
+      "turkish": 0.01
+     },
+     "religions": {
+      "sunni": 0.89,
+      "shiite": 0.095,
+      "jewish": 0.015
+     }
+    },
+    "NEJ": {
+     "cultures": {
+      "bedouin": 1.0
+     },
+     "religions": {
+      "sunni": 1.0
+     }
+    },
+    "GBR": {
+     "cultures": {
+      "yemenite": 0.98,
+      "bedouin": 0.02
+     },
+     "religions": {
+      "sunni": 1.0
+     }
+    }
+   },
+   "urban_share": 0.08
+  },
+  "STATE_FARS": {
+   "pop_1938": 1700000,
+   "by_owner": {
+    "BPE": 1650000,
+    "TUR": 50000
+   },
+   "cultures": {
+    "persian": 0.64,
+    "luri": 0.22,
+    "turkmen": 0.1,
+    "mashriqi": 0.028,
+    "sephardic": 0.006,
+    "armenian": 0.003,
+    "british": 0.003
+   },
+   "religions": {
+    "shiite": 0.93,
+    "sunni": 0.055,
+    "jewish": 0.007,
+    "animist": 0.004,
+    "oriental_orthodox": 0.003,
+    "protestant": 0.001
+   },
+   "urban_share": 0.25
+  },
+  "STATE_LARISTAN": {
+   "pop_1938": 420000,
+   "cultures": {
+    "persian": 0.76,
+    "baluchi": 0.085,
+    "mashriqi": 0.08,
+    "bedouin": 0.07,
+    "british": 0.005
+   },
+   "religions": {
+    "shiite": 0.62,
+    "sunni": 0.375,
+    "protestant": 0.005
+   },
+   "urban_share": 0.2
+  },
+  "STATE_KERMAN": {
+   "pop_1938": 815000,
+   "by_owner": {
+    "BPE": 800000,
+    "RPE": 15000
+   },
+   "cultures": {
+    "persian": 0.91,
+    "baluchi": 0.067,
+    "turkmen": 0.02,
+    "sephardic": 0.003
+   },
+   "religions": {
+    "shiite": 0.955,
+    "sunni": 0.032,
+    "animist": 0.01,
+    "jewish": 0.003
+   },
+   "urban_share": 0.2
+  },
+  "STATE_SISTAN": {
+   "pop_1938": 430000,
+   "by_owner": {
+    "BPE": 190000,
+    "KAL": 240000
+   },
+   "cultures": {
+    "baluchi": 0.7179,
+    "persian": 0.2821
+   },
+   "religions": {
+    "sunni": 0.7235,
+    "shiite": 0.2765
+   },
+   "mix_by_owner": {
+    "BPE": {
+     "cultures": {
+      "persian": 0.55,
+      "baluchi": 0.45
+     },
+     "religions": {
+      "shiite": 0.55,
+      "sunni": 0.45
+     }
+    },
+    "KAL": {
+     "cultures": {
+      "baluchi": 0.93,
+      "persian": 0.07
+     },
+     "religions": {
+      "sunni": 0.94,
+      "shiite": 0.06
+     }
+    }
+   },
+   "urban_share": 0.08
+  },
+  "STATE_HERAT": {
+   "pop_1938": 1100000,
+   "cultures": {
+    "tajik": 0.36,
+    "persian": 0.28,
+    "pashtun": 0.28,
+    "turkmen": 0.05,
+    "hazara": 0.03
+   },
+   "religions": {
+    "sunni": 0.86,
+    "shiite": 0.14
+   },
+   "urban_share": 0.09
+  },
+  "STATE_BALKH": {
+   "pop_1938": 1700000,
+   "cultures": {
+    "uzbek": 0.37,
+    "tajik": 0.31,
+    "turkmen": 0.14,
+    "pashtun": 0.12,
+    "hazara": 0.06
+   },
+   "religions": {
+    "sunni": 0.94,
+    "shiite": 0.06
+   },
+   "urban_share": 0.07
+  },
+  "STATE_KANDAHAR": {
+   "pop_1938": 1300000,
+   "cultures": {
+    "pashtun": 0.89,
+    "tajik": 0.04,
+    "baluchi": 0.04,
+    "hazara": 0.03
+   },
+   "religions": {
+    "sunni": 0.955,
+    "shiite": 0.04,
+    "hindu": 0.005
+   },
+   "urban_share": 0.08
+  },
+  "STATE_KABUL": {
+   "pop_1938": 2500000,
+   "cultures": {
+    "pashtun": 0.58,
+    "tajik": 0.29,
+    "hazara": 0.06,
+    "kho": 0.05,
+    "uzbek": 0.01,
+    "panjabi": 0.01
+   },
+   "religions": {
+    "sunni": 0.915,
+    "shiite": 0.075,
+    "hindu": 0.005,
+    "sikh": 0.005
+   },
+   "urban_share": 0.09
+  },
+  "STATE_CENTRAL_HIGHLANDS": {
+   "pop_1938": 750000,
+   "cultures": {
+    "hazara": 0.75,
+    "tajik": 0.18,
+    "pashtun": 0.06,
+    "uzbek": 0.01
+   },
+   "religions": {
+    "shiite": 0.75,
+    "sunni": 0.25
+   },
+   "urban_share": 0.02
+  },
+  "STATE_PASHTUNISTAN": {
+   "pop_1938": 5300000,
+   "cultures": {
+    "pashtun": 0.7,
+    "panjabi": 0.22,
+    "kho": 0.04,
+    "hindustani": 0.02,
+    "pahari": 0.017,
+    "british": 0.003
+   },
+   "religions": {
+    "sunni": 0.93,
+    "hindu": 0.053,
+    "sikh": 0.015,
+    "protestant": 0.002
+   },
+   "urban_share": 0.14
+  },
+  "STATE_QUETTA": {
+   "pop_1938": 260000,
+   "cultures": {
+    "pashtun": 0.55,
+    "baluchi": 0.25,
+    "panjabi": 0.12,
+    "sindi": 0.04,
+    "hindustani": 0.025,
+    "british": 0.015
+   },
+   "religions": {
+    "sunni": 0.885,
+    "hindu": 0.07,
+    "sikh": 0.022,
+    "protestant": 0.02,
+    "catholic": 0.003
+   },
+   "urban_share": 0.25
+  },
+  "STATE_NORTHERN_BALUCHISTAN": {
+   "pop_1938": 170000,
+   "cultures": {
+    "baluchi": 0.68,
+    "pashtun": 0.29,
+    "persian": 0.03
+   },
+   "religions": {
+    "sunni": 0.97,
+    "hindu": 0.025,
+    "shiite": 0.005
+   },
+   "urban_share": 0.06
+  },
+  "STATE_BALUCHISTAN": {
+   "pop_1938": 500000,
+   "cultures": {
+    "baluchi": 0.87,
+    "sindi": 0.08,
+    "pashtun": 0.03,
+    "panjabi": 0.01,
+    "gujarati": 0.01
+   },
+   "religions": {
+    "sunni": 0.955,
+    "hindu": 0.035,
+    "shiite": 0.01
+   },
+   "urban_share": 0.09
+  },
+  "STATE_LHASA": {
+   "pop_1938": 1000000,
+   "cultures": {
+    "tibetan": 0.985,
+    "han": 0.007,
+    "nepali": 0.006,
+    "kashmiri": 0.002
+   },
+   "religions": {
+    "gelugpa": 0.975,
+    "animist": 0.02,
+    "sunni": 0.005
+   },
+   "urban_share": 0.06
+  },
+  "STATE_NGARI": {
+   "pop_1938": 80000,
+   "cultures": {
+    "tibetan": 0.995,
+    "nepali": 0.005
+   },
+   "religions": {
+    "gelugpa": 0.96,
+    "animist": 0.04
+   },
+   "urban_share": 0.03
+  },
+  "STATE_HIMALAYAS": {
+   "pop_1938": 6100000,
+   "cultures": {
+    "nepali": 0.73,
+    "bihari": 0.12,
+    "avadhi": 0.08,
+    "tibetan": 0.07
+   },
+   "religions": {
+    "hindu": 0.87,
+    "gelugpa": 0.075,
+    "sunni": 0.035,
+    "animist": 0.02
+   },
+   "urban_share": 0.04
+  },
+  "STATE_EASTERN_HIMALAYAS": {
+   "pop_1938": 790000,
+   "by_owner": {
+    "BHU": 290000,
+    "SIK": 120000,
+    "BIC": 380000
+   },
+   "cultures": {
+    "tibetan": 0.4815,
+    "nepali": 0.1914,
+    "naga": 0.1347,
+    "kachin": 0.1203,
+    "assamese": 0.0721
+   },
+   "religions": {
+    "gelugpa": 0.4091,
+    "animist": 0.3605,
+    "hindu": 0.2304
+   },
+   "mix_by_owner": {
+    "BHU": {
+     "cultures": {
+      "tibetan": 0.76,
+      "nepali": 0.24
+     },
+     "religions": {
+      "gelugpa": 0.76,
+      "hindu": 0.24
+     }
+    },
+    "SIK": {
+     "cultures": {
+      "nepali": 0.68,
+      "tibetan": 0.32
+     },
+     "religions": {
+      "hindu": 0.62,
+      "gelugpa": 0.35,
+      "animist": 0.03
+     }
+    },
+    "BIC": {
+     "cultures": {
+      "tibetan": 0.32,
+      "naga": 0.28,
+      "kachin": 0.25,
+      "assamese": 0.15
+     },
+     "religions": {
+      "animist": 0.74,
+      "gelugpa": 0.16,
+      "hindu": 0.1
+     }
+    }
+   },
+   "urban_share": 0.03
+  },
+  "STATE_BIHAR": {
+   "pop_1938": 38500000,
+   "cultures": {
+    "bihari": 0.8,
+    "gondi": 0.11,
+    "bengali": 0.03,
+    "avadhi": 0.03,
+    "hindustani": 0.02,
+    "oriya": 0.01
+   },
+   "religions": {
+    "hindu": 0.77,
+    "sunni": 0.13,
+    "animist": 0.085,
+    "protestant": 0.009,
+    "catholic": 0.006
+   },
+   "urban_share": 0.06
+  },
+  "STATE_WEST_BENGAL": {
+   "pop_1938": 22438000,
+   "by_owner": {
+    "BIC": 22400000,
+    "PND": 38000
+   },
+   "cultures": {
+    "bengali": 0.8402,
+    "bihari": 0.0649,
+    "gondi": 0.0349,
+    "hindustani": 0.0299,
+    "nepali": 0.025,
+    "british": 0.003,
+    "han": 0.002,
+    "french": 0.0001
+   },
+   "religions": {
+    "hindu": 0.6604,
+    "sunni": 0.2897,
+    "animist": 0.0389,
+    "protestant": 0.006,
+    "catholic": 0.002,
+    "sikh": 0.002,
+    "gelugpa": 0.001
+   },
+   "mix_by_owner": {
+    "BIC": {
+     "cultures": {
+      "bengali": 0.84,
+      "bihari": 0.065,
+      "gondi": 0.035,
+      "hindustani": 0.03,
+      "nepali": 0.025,
+      "british": 0.003,
+      "han": 0.002
+     },
+     "religions": {
+      "hindu": 0.66,
+      "sunni": 0.29,
+      "animist": 0.039,
+      "protestant": 0.006,
+      "catholic": 0.002,
+      "sikh": 0.002,
+      "gelugpa": 0.001
+     }
+    },
+    "PND": {
+     "cultures": {
+      "bengali": 0.985,
+      "french": 0.015
+     },
+     "religions": {
+      "hindu": 0.89,
+      "sunni": 0.09,
+      "catholic": 0.02
+     }
+    }
+   },
+   "urban_share": 0.22
+  },
+  "STATE_EAST_BENGAL": {
+   "pop_1938": 40500000,
+   "cultures": {
+    "bengali": 0.972,
+    "bihari": 0.012,
+    "burmese": 0.006,
+    "assamese": 0.005,
+    "manipuri": 0.003,
+    "hindustani": 0.002
+   },
+   "religions": {
+    "sunni": 0.705,
+    "hindu": 0.28,
+    "theravada": 0.006,
+    "animist": 0.006,
+    "catholic": 0.0015,
+    "protestant": 0.0015
+   },
+   "urban_share": 0.04
+  },
+  "STATE_ASSAM": {
+   "pop_1938": 11000000,
+   "cultures": {
+    "assamese": 0.36,
+    "bengali": 0.33,
+    "bihari": 0.07,
+    "naga": 0.06,
+    "manipuri": 0.05,
+    "gondi": 0.05,
+    "lushai": 0.03,
+    "nepali": 0.025,
+    "oriya": 0.02,
+    "tibetan": 0.005
+   },
+   "religions": {
+    "hindu": 0.5,
+    "sunni": 0.31,
+    "animist": 0.15,
+    "protestant": 0.035,
+    "catholic": 0.005
+   },
+   "urban_share": 0.04
+  },
+  "STATE_DELHI": {
+   "pop_1938": 4500000,
+   "cultures": {
+    "hindustani": 0.83,
+    "panjabi": 0.1,
+    "rajput": 0.065,
+    "british": 0.005
+   },
+   "religions": {
+    "hindu": 0.685,
+    "sunni": 0.28,
+    "sikh": 0.025,
+    "protestant": 0.008,
+    "catholic": 0.002
+   },
+   "urban_share": 0.33
+  },
+  "STATE_AWADH": {
+   "pop_1938": 21500000,
+   "cultures": {
+    "avadhi": 0.74,
+    "bihari": 0.2,
+    "hindustani": 0.06
+   },
+   "religions": {
+    "hindu": 0.845,
+    "sunni": 0.153,
+    "protestant": 0.001,
+    "catholic": 0.001
+   },
+   "urban_share": 0.11
+  },
+  "STATE_AGRA": {
+   "pop_1938": 24000000,
+   "cultures": {
+    "hindustani": 0.86,
+    "pahari": 0.06,
+    "pathan": 0.04,
+    "avadhi": 0.024,
+    "panjabi": 0.015,
+    "british": 0.001
+   },
+   "religions": {
+    "hindu": 0.81,
+    "sunni": 0.178,
+    "protestant": 0.007,
+    "sikh": 0.004,
+    "catholic": 0.001
+   },
+   "urban_share": 0.13
+  },
+  "STATE_BUNDELKHAND": {
+   "pop_1938": 6000000,
+   "cultures": {
+    "bundeli": 0.5,
+    "bageli": 0.32,
+    "gondi": 0.08,
+    "hindustani": 0.06,
+    "avadhi": 0.04
+   },
+   "religions": {
+    "hindu": 0.88,
+    "sunni": 0.08,
+    "animist": 0.039,
+    "protestant": 0.001
+   },
+   "urban_share": 0.08
+  },
+  "STATE_MALWA": {
+   "pop_1938": 9500000,
+   "cultures": {
+    "rajput": 0.34,
+    "bundeli": 0.3,
+    "marathi": 0.15,
+    "gondi": 0.13,
+    "hindustani": 0.08
+   },
+   "religions": {
+    "hindu": 0.87,
+    "sunni": 0.095,
+    "animist": 0.033,
+    "protestant": 0.002
+   },
+   "urban_share": 0.14
+  },
+  "STATE_KASHMIR": {
+   "pop_1938": 3900000,
+   "cultures": {
+    "kashmiri": 0.52,
+    "pahari": 0.28,
+    "panjabi": 0.12,
+    "tibetan": 0.05,
+    "kho": 0.025,
+    "pashtun": 0.005
+   },
+   "religions": {
+    "sunni": 0.73,
+    "hindu": 0.235,
+    "sikh": 0.02,
+    "gelugpa": 0.014,
+    "protestant": 0.001
+   },
+   "urban_share": 0.11
+  },
+  "STATE_PUNJAB": {
+   "pop_1938": 25000000,
+   "cultures": {
+    "panjabi": 0.925,
+    "hindustani": 0.03,
+    "baluchi": 0.02,
+    "sindi": 0.012,
+    "pashtun": 0.01,
+    "british": 0.003
+   },
+   "religions": {
+    "sunni": 0.6,
+    "hindu": 0.25,
+    "sikh": 0.13,
+    "protestant": 0.016,
+    "catholic": 0.004
+   },
+   "urban_share": 0.16
+  },
+  "STATE_HILL_PUNJAB": {
+   "pop_1938": 4500000,
+   "cultures": {
+    "panjabi": 0.53,
+    "pahari": 0.41,
+    "hindustani": 0.057,
+    "british": 0.003
+   },
+   "religions": {
+    "hindu": 0.57,
+    "sunni": 0.23,
+    "sikh": 0.194,
+    "protestant": 0.006
+   },
+   "urban_share": 0.11
+  },
+  "STATE_CENTRAL_PROVINCES": {
+   "pop_1938": 18500000,
+   "cultures": {
+    "marathi": 0.38,
+    "chhattisgarhi": 0.29,
+    "gondi": 0.18,
+    "hindustani": 0.06,
+    "bundeli": 0.05,
+    "bageli": 0.02,
+    "telegu": 0.02
+   },
+   "religions": {
+    "hindu": 0.835,
+    "animist": 0.108,
+    "sunni": 0.05,
+    "protestant": 0.004,
+    "catholic": 0.003
+   },
+   "urban_share": 0.11
+  },
+  "STATE_SINDH": {
+   "pop_1938": 4700000,
+   "cultures": {
+    "sindi": 0.83,
+    "baluchi": 0.08,
+    "panjabi": 0.035,
+    "gujarati": 0.03,
+    "rajput": 0.022,
+    "british": 0.003
+   },
+   "religions": {
+    "sunni": 0.71,
+    "hindu": 0.27,
+    "sikh": 0.008,
+    "protestant": 0.006,
+    "catholic": 0.004,
+    "animist": 0.002
+   },
+   "urban_share": 0.19
+  },
+  "STATE_RAJPUTANA": {
+   "pop_1938": 14200000,
+   "cultures": {
+    "rajput": 0.85,
+    "hindustani": 0.06,
+    "gujarati": 0.04,
+    "panjabi": 0.03,
+    "sindi": 0.02
+   },
+   "religions": {
+    "hindu": 0.885,
+    "sunni": 0.1,
+    "animist": 0.01,
+    "sikh": 0.005
+   },
+   "urban_share": 0.14
+  },
+  "STATE_ORISSA": {
+   "pop_1938": 11500000,
+   "cultures": {
+    "oriya": 0.875,
+    "gondi": 0.09,
+    "telegu": 0.025,
+    "chhattisgarhi": 0.01
+   },
+   "religions": {
+    "hindu": 0.86,
+    "animist": 0.12,
+    "sunni": 0.014,
+    "protestant": 0.006
+   },
+   "urban_share": 0.04
+  },
+  "STATE_CIRCARS": {
+   "pop_1938": 12006000,
+   "by_owner": {
+    "BIC": 12000000,
+    "PND": 6000
+   },
+   "cultures": {
+    "telegu": 0.92,
+    "oriya": 0.054,
+    "gondi": 0.025,
+    "british": 0.001
+   },
+   "religions": {
+    "hindu": 0.89,
+    "sunni": 0.06,
+    "protestant": 0.038,
+    "catholic": 0.012
+   },
+   "urban_share": 0.11
+  },
+  "STATE_MYSORE": {
+   "pop_1938": 8600000,
+   "cultures": {
+    "kannada": 0.82,
+    "deccani": 0.06,
+    "telegu": 0.05,
+    "tamil": 0.05,
+    "marathi": 0.017,
+    "british": 0.003
+   },
+   "religions": {
+    "hindu": 0.905,
+    "sunni": 0.073,
+    "catholic": 0.016,
+    "protestant": 0.006
+   },
+   "urban_share": 0.16
+  },
+  "STATE_TRAVANCORE": {
+   "pop_1938": 10615000,
+   "by_owner": {
+    "BIC": 10600000,
+    "PND": 15000
+   },
+   "cultures": {
+    "malayalam": 0.945,
+    "tamil": 0.0449,
+    "kannada": 0.009,
+    "british": 0.001,
+    "french": 0.0001
+   },
+   "religions": {
+    "hindu": 0.6001,
+    "sunni": 0.1852,
+    "catholic": 0.1249,
+    "oriental_orthodox": 0.0499,
+    "protestant": 0.0399
+   },
+   "mix_by_owner": {
+    "BIC": {
+     "cultures": {
+      "malayalam": 0.945,
+      "tamil": 0.045,
+      "kannada": 0.009,
+      "british": 0.001
+     },
+     "religions": {
+      "hindu": 0.6,
+      "sunni": 0.185,
+      "catholic": 0.125,
+      "oriental_orthodox": 0.05,
+      "protestant": 0.04
+     }
+    },
+    "PND": {
+     "cultures": {
+      "malayalam": 0.99,
+      "french": 0.01
+     },
+     "religions": {
+      "hindu": 0.68,
+      "sunni": 0.3,
+      "catholic": 0.02
+     }
+    }
+   },
+   "urban_share": 0.13
+  },
+  "STATE_KURNOOL": {
+   "pop_1938": 5600000,
+   "cultures": {
+    "telegu": 0.75,
+    "kannada": 0.14,
+    "deccani": 0.09,
+    "tamil": 0.02
+   },
+   "religions": {
+    "hindu": 0.865,
+    "sunni": 0.105,
+    "protestant": 0.024,
+    "catholic": 0.006
+   },
+   "urban_share": 0.11
+  },
+  "STATE_HYDERABAD": {
+   "pop_1938": 16200000,
+   "cultures": {
+    "telegu": 0.48,
+    "marathi": 0.26,
+    "deccani": 0.13,
+    "kannada": 0.11,
+    "gondi": 0.018,
+    "british": 0.002
+   },
+   "religions": {
+    "hindu": 0.815,
+    "sunni": 0.112,
+    "animist": 0.03,
+    "shiite": 0.015,
+    "protestant": 0.015,
+    "catholic": 0.013
+   },
+   "urban_share": 0.13
+  },
+  "STATE_MADRAS": {
+   "pop_1938": 24075000,
+   "by_owner": {
+    "BIC": 23800000,
+    "PND": 275000
+   },
+   "cultures": {
+    "tamil": 0.9009,
+    "telegu": 0.0544,
+    "kannada": 0.0198,
+    "deccani": 0.0198,
+    "malayalam": 0.0039,
+    "british": 0.001,
+    "french": 0.0002
+   },
+   "religions": {
+    "hindu": 0.8894,
+    "sunni": 0.0579,
+    "catholic": 0.0369,
+    "protestant": 0.0158
+   },
+   "mix_by_owner": {
+    "BIC": {
+     "cultures": {
+      "tamil": 0.9,
+      "telegu": 0.055,
+      "kannada": 0.02,
+      "deccani": 0.02,
+      "malayalam": 0.004,
+      "british": 0.001
+     },
+     "religions": {
+      "hindu": 0.89,
+      "sunni": 0.058,
+      "catholic": 0.036,
+      "protestant": 0.016
+     }
+    },
+    "PND": {
+     "cultures": {
+      "tamil": 0.985,
+      "french": 0.015
+     },
+     "religions": {
+      "hindu": 0.84,
+      "catholic": 0.11,
+      "sunni": 0.05
+     }
+    }
+   },
+   "urban_share": 0.17
+  },
+  "STATE_BOMBAY": {
+   "pop_1938": 19040000,
+   "by_owner": {
+    "BIC": 18500000,
+    "GOA": 540000
+   },
+   "cultures": {
+    "marathi": 0.7274,
+    "kannada": 0.136,
+    "gujarati": 0.068,
+    "deccani": 0.034,
+    "hindustani": 0.0194,
+    "sindi": 0.0097,
+    "british": 0.0039,
+    "mashriqi": 0.001,
+    "portuguese": 0.0006
+   },
+   "religions": {
+    "hindu": 0.8218,
+    "sunni": 0.1075,
+    "catholic": 0.0368,
+    "animist": 0.0262,
+    "protestant": 0.0058,
+    "jewish": 0.0019
+   },
+   "mix_by_owner": {
+    "BIC": {
+     "cultures": {
+      "marathi": 0.72,
+      "kannada": 0.14,
+      "gujarati": 0.07,
+      "deccani": 0.035,
+      "hindustani": 0.02,
+      "sindi": 0.01,
+      "british": 0.004,
+      "mashriqi": 0.001
+     },
+     "religions": {
+      "hindu": 0.83,
+      "sunni": 0.11,
+      "animist": 0.027,
+      "catholic": 0.025,
+      "protestant": 0.006,
+      "jewish": 0.002
+     }
+    },
+    "GOA": {
+     "cultures": {
+      "marathi": 0.98,
+      "portuguese": 0.02
+     },
+     "religions": {
+      "hindu": 0.54,
+      "catholic": 0.44,
+      "sunni": 0.02
+     }
+    }
+   },
+   "urban_share": 0.27
+  },
+  "STATE_GUJARAT": {
+   "pop_1938": 13380000,
+   "by_owner": {
+    "BIC": 13300000,
+    "GOA": 80000
+   },
+   "cultures": {
+    "gujarati": 0.9233,
+    "sindi": 0.0249,
+    "rajput": 0.0249,
+    "marathi": 0.0248,
+    "british": 0.002,
+    "portuguese": 0.0001
+   },
+   "religions": {
+    "hindu": 0.8747,
+    "sunni": 0.1099,
+    "animist": 0.0099,
+    "catholic": 0.0035,
+    "protestant": 0.002
+   },
+   "mix_by_owner": {
+    "BIC": {
+     "cultures": {
+      "gujarati": 0.923,
+      "sindi": 0.025,
+      "rajput": 0.025,
+      "marathi": 0.025,
+      "british": 0.002
+     },
+     "religions": {
+      "hindu": 0.875,
+      "sunni": 0.11,
+      "animist": 0.01,
+      "catholic": 0.003,
+      "protestant": 0.002
+     }
+    },
+    "GOA": {
+     "cultures": {
+      "gujarati": 0.98,
+      "portuguese": 0.02
+     },
+     "religions": {
+      "hindu": 0.82,
+      "sunni": 0.1,
+      "catholic": 0.08
+     }
+    }
+   },
+   "urban_share": 0.21
+  },
+  "STATE_CEYLON": {
+   "pop_1938": 5931500,
+   "by_owner": {
+    "CEY": 5850000,
+    "MLD": 80000,
+    "MAU": 1500
+   },
+   "cultures": {
+    "sinhala": 0.694,
+    "tamil": 0.291,
+    "dutch": 0.0059,
+    "malay": 0.0049,
+    "british": 0.0039,
+    "afro_antillean": 0.0003
+   },
+   "religions": {
+    "theravada": 0.6115,
+    "hindu": 0.212,
+    "sunni": 0.0806,
+    "catholic": 0.0791,
+    "protestant": 0.0168
+   },
+   "mix_by_owner": {
+    "CEY": {
+     "cultures": {
+      "sinhala": 0.69,
+      "tamil": 0.295,
+      "dutch": 0.006,
+      "malay": 0.005,
+      "british": 0.004
+     },
+     "religions": {
+      "theravada": 0.62,
+      "hindu": 0.215,
+      "catholic": 0.08,
+      "sunni": 0.068,
+      "protestant": 0.017
+     }
+    },
+    "MLD": {
+     "cultures": {
+      "sinhala": 1.0
+     },
+     "religions": {
+      "sunni": 1.0
+     }
+    },
+    "MAU": {
+     "cultures": {
+      "afro_antillean": 1.0
+     },
+     "religions": {
+      "catholic": 0.98,
+      "sunni": 0.02
+     }
+    }
+   },
+   "urban_share": 0.15
+  },
+  "STATE_INDIAN_OCEAN_TERRITORY": {
+   "pop_1938": 670000,
+   "by_owner": {
+    "MAU": 418000,
+    "REU": 220000,
+    "SEY": 32000
+   },
+   "cultures": {
+    "afro_antillean": 0.4253,
+    "bihari": 0.2246,
+    "french": 0.1286,
+    "hindustani": 0.0749,
+    "tamil": 0.0601,
+    "gujarati": 0.024,
+    "telegu": 0.0187,
+    "marathi": 0.0187,
+    "han": 0.0177,
+    "british": 0.0041,
+    "malagasy": 0.0033
+   },
+   "religions": {
+    "catholic": 0.553,
+    "hindu": 0.3238,
+    "sunni": 0.0942,
+    "protestant": 0.018,
+    "mahayana": 0.011
+   },
+   "mix_by_owner": {
+    "MAU": {
+     "cultures": {
+      "bihari": 0.36,
+      "afro_antillean": 0.285,
+      "hindustani": 0.12,
+      "tamil": 0.07,
+      "french": 0.05,
+      "telegu": 0.03,
+      "marathi": 0.03,
+      "gujarati": 0.03,
+      "han": 0.02,
+      "british": 0.005
+     },
+     "religions": {
+      "hindu": 0.5,
+      "catholic": 0.325,
+      "sunni": 0.14,
+      "protestant": 0.02,
+      "mahayana": 0.015
+     }
+    },
+    "REU": {
+     "cultures": {
+      "afro_antillean": 0.62,
+      "french": 0.29,
+      "tamil": 0.05,
+      "gujarati": 0.015,
+      "han": 0.015,
+      "malagasy": 0.01
+     },
+     "religions": {
+      "catholic": 0.94,
+      "hindu": 0.035,
+      "sunni": 0.02,
+      "mahayana": 0.005
+     }
+    },
+    "SEY": {
+     "cultures": {
+      "afro_antillean": 0.92,
+      "french": 0.045,
+      "british": 0.02,
+      "gujarati": 0.008,
+      "han": 0.007
+     },
+     "religions": {
+      "catholic": 0.87,
+      "protestant": 0.115,
+      "hindu": 0.008,
+      "sunni": 0.007
+     }
+    }
+   },
+   "urban_share": 0.28
+  },
+  "STATE_TENASSERIM": {
+   "pop_1938": 2870000,
+   "by_owner": {
+    "BUR": 2350000,
+    "MLY": 520000
+   },
+   "cultures": {
+    "thai": 0.3602,
+    "malay": 0.1941,
+    "burmese": 0.1883,
+    "karen": 0.1064,
+    "mon": 0.0737,
+    "min": 0.0373,
+    "yue": 0.03,
+    "bengali": 0.0082,
+    "tamil": 0.0016,
+    "british": 0.0002
+   },
+   "religions": {
+    "theravada": 0.7141,
+    "sunni": 0.2223,
+    "mahayana": 0.0336,
+    "protestant": 0.0123,
+    "animist": 0.0082,
+    "hindu": 0.0059,
+    "confucian": 0.0036
+   },
+   "mix_by_owner": {
+    "BUR": {
+     "cultures": {
+      "thai": 0.42,
+      "burmese": 0.23,
+      "karen": 0.13,
+      "mon": 0.09,
+      "malay": 0.06,
+      "yue": 0.03,
+      "min": 0.03,
+      "bengali": 0.01
+     },
+     "religions": {
+      "theravada": 0.85,
+      "sunni": 0.09,
+      "mahayana": 0.03,
+      "protestant": 0.015,
+      "animist": 0.01,
+      "hindu": 0.005
+     }
+    },
+    "MLY": {
+     "cultures": {
+      "malay": 0.8,
+      "thai": 0.09,
+      "min": 0.07,
+      "yue": 0.03,
+      "tamil": 0.009,
+      "british": 0.001
+     },
+     "religions": {
+      "sunni": 0.82,
+      "theravada": 0.1,
+      "mahayana": 0.05,
+      "confucian": 0.02,
+      "hindu": 0.01
+     }
+    }
+   },
+   "urban_share": 0.13
+  },
+  "STATE_KACHIN": {
+   "pop_1938": 1900000,
+   "cultures": {
+    "burmese": 0.65,
+    "kachin": 0.17,
+    "shan": 0.12,
+    "lushai": 0.035,
+    "naga": 0.02,
+    "han": 0.005
+   },
+   "religions": {
+    "theravada": 0.85,
+    "animist": 0.11,
+    "protestant": 0.03,
+    "catholic": 0.007,
+    "sunni": 0.003
+   },
+   "urban_share": 0.08
+  },
+  "STATE_SHAN_STATES": {
+   "pop_1938": 1700000,
+   "cultures": {
+    "shan": 0.68,
+    "karen": 0.12,
+    "burmese": 0.1,
+    "kachin": 0.06,
+    "han": 0.02,
+    "khmu": 0.02
+   },
+   "religions": {
+    "theravada": 0.88,
+    "animist": 0.1,
+    "protestant": 0.015,
+    "catholic": 0.005
+   },
+   "urban_share": 0.05
+  },
+  "STATE_MANDALAY": {
+   "pop_1938": 4500000,
+   "cultures": {
+    "burmese": 0.91,
+    "lushai": 0.03,
+    "shan": 0.02,
+    "hindustani": 0.015,
+    "karen": 0.01,
+    "han": 0.01,
+    "bengali": 0.004,
+    "british": 0.001
+   },
+   "religions": {
+    "theravada": 0.93,
+    "sunni": 0.038,
+    "animist": 0.017,
+    "protestant": 0.008,
+    "hindu": 0.005,
+    "catholic": 0.002
+   },
+   "urban_share": 0.13
+  },
+  "STATE_PEGU": {
+   "pop_1938": 6334000,
+   "by_owner": {
+    "BUR": 6300000,
+    "BIC": 34000
+   },
+   "cultures": {
+    "burmese": 0.7024,
+    "karen": 0.1393,
+    "mon": 0.0597,
+    "tamil": 0.0306,
+    "bengali": 0.0258,
+    "bihari": 0.0179,
+    "han": 0.0179,
+    "british": 0.0021,
+    "telegu": 0.002,
+    "hindustani": 0.0019,
+    "malayalam": 0.0004
+   },
+   "religions": {
+    "theravada": 0.8613,
+    "hindu": 0.0476,
+    "sunni": 0.0441,
+    "protestant": 0.03,
+    "catholic": 0.0099,
+    "mahayana": 0.007,
+    "sikh": 0.0001
+   },
+   "mix_by_owner": {
+    "BUR": {
+     "cultures": {
+      "burmese": 0.705,
+      "karen": 0.14,
+      "mon": 0.06,
+      "tamil": 0.03,
+      "bengali": 0.025,
+      "bihari": 0.018,
+      "han": 0.018,
+      "british": 0.002,
+      "telegu": 0.002
+     },
+     "religions": {
+      "theravada": 0.865,
+      "hindu": 0.045,
+      "sunni": 0.043,
+      "protestant": 0.03,
+      "catholic": 0.01,
+      "mahayana": 0.007
+     }
+    },
+    "BIC": {
+     "cultures": {
+      "hindustani": 0.35,
+      "burmese": 0.22,
+      "bengali": 0.18,
+      "tamil": 0.15,
+      "malayalam": 0.08,
+      "british": 0.02
+     },
+     "religions": {
+      "hindu": 0.52,
+      "sunni": 0.25,
+      "theravada": 0.18,
+      "protestant": 0.03,
+      "sikh": 0.02
+     }
+    }
+   },
+   "urban_share": 0.18
+  },
+  "STATE_ARAKAN": {
+   "pop_1938": 1150000,
+   "cultures": {
+    "burmese": 0.66,
+    "bengali": 0.25,
+    "lushai": 0.08,
+    "hindustani": 0.01
+   },
+   "religions": {
+    "theravada": 0.65,
+    "sunni": 0.295,
+    "animist": 0.05,
+    "hindu": 0.005
+   },
+   "urban_share": 0.08
+  },
+  "STATE_QINGHAI": {
+   "pop_1938": 1351000,
+   "by_owner": {
+    "TIB": 1350000,
+    "RUS": 1000
+   },
+   "cultures": {
+    "tibetan": 0.4996,
+    "han": 0.3897,
+    "mongol": 0.0703,
+    "turkmen": 0.025,
+    "kazak": 0.0154
+   },
+   "religions": {
+    "gelugpa": 0.55,
+    "sunni": 0.2102,
+    "confucian": 0.1599,
+    "mahayana": 0.0699,
+    "animist": 0.01
+   },
+   "mix_by_owner": {
+    "TIB": {
+     "cultures": {
+      "tibetan": 0.5,
+      "han": 0.39,
+      "mongol": 0.07,
+      "turkmen": 0.025,
+      "kazak": 0.015
+     },
+     "religions": {
+      "gelugpa": 0.55,
+      "sunni": 0.21,
+      "confucian": 0.16,
+      "mahayana": 0.07,
+      "animist": 0.01
+     }
+    },
+    "RUS": {
+     "cultures": {
+      "mongol": 0.5,
+      "kazak": 0.5
+     },
+     "religions": {
+      "gelugpa": 0.5,
+      "sunni": 0.5
+     }
+    }
+   },
+   "urban_share": 0.08
+  },
+  "STATE_SICHUAN": {
+   "pop_1938": 28150000,
+   "by_owner": {
+    "SCG": 27000000,
+    "TIB": 1150000
+   },
+   "cultures": {
+    "han": 0.9464,
+    "tibetan": 0.0358,
+    "yi": 0.0159,
+    "miao": 0.0019
+   },
+   "religions": {
+    "confucian": 0.6223,
+    "mahayana": 0.3165,
+    "gelugpa": 0.0347,
+    "sunni": 0.009,
+    "animist": 0.0084,
+    "catholic": 0.0062,
+    "protestant": 0.0029
+   },
+   "mix_by_owner": {
+    "SCG": {
+     "cultures": {
+      "han": 0.982,
+      "yi": 0.014,
+      "tibetan": 0.002,
+      "miao": 0.002
+     },
+     "religions": {
+      "confucian": 0.645,
+      "mahayana": 0.33,
+      "sunni": 0.009,
+      "animist": 0.007,
+      "catholic": 0.006,
+      "protestant": 0.003
+     }
+    },
+    "TIB": {
+     "cultures": {
+      "tibetan": 0.83,
+      "han": 0.11,
+      "yi": 0.06
+     },
+     "religions": {
+      "gelugpa": 0.85,
+      "confucian": 0.09,
+      "animist": 0.04,
+      "sunni": 0.01,
+      "catholic": 0.01
+     }
+    }
+   },
+   "urban_share": 0.12
+  },
+  "STATE_CHONGQING": {
+   "pop_1938": 18500000,
+   "cultures": {
+    "han": 0.978,
+    "miao": 0.015,
+    "yi": 0.007
+   },
+   "religions": {
+    "confucian": 0.64,
+    "mahayana": 0.34,
+    "sunni": 0.008,
+    "catholic": 0.008,
+    "protestant": 0.004
+   },
+   "urban_share": 0.11
+  },
+  "STATE_GUIZHOU": {
+   "pop_1938": 10000000,
+   "by_owner": {
+    "GUI": 9300000,
+    "SCG": 500000,
+    "INC": 200000
+   },
+   "cultures": {
+    "han": 0.7,
+    "miao": 0.17,
+    "zhuang": 0.1,
+    "yi": 0.03
+   },
+   "religions": {
+    "confucian": 0.58,
+    "mahayana": 0.24,
+    "animist": 0.16,
+    "catholic": 0.012,
+    "protestant": 0.005,
+    "sunni": 0.003
+   },
+   "urban_share": 0.08
+  },
+  "STATE_HUNAN": {
+   "pop_1938": 28500000,
+   "cultures": {
+    "han": 0.95,
+    "miao": 0.05
+   },
+   "religions": {
+    "confucian": 0.64,
+    "mahayana": 0.335,
+    "animist": 0.013,
+    "sunni": 0.005,
+    "protestant": 0.004,
+    "catholic": 0.003
+   },
+   "urban_share": 0.1
+  },
+  "STATE_WESTERN_HUBEI": {
+   "pop_1938": 11800000,
+   "cultures": {
+    "han": 0.988,
+    "miao": 0.012
+   },
+   "religions": {
+    "confucian": 0.66,
+    "mahayana": 0.32,
+    "sunni": 0.01,
+    "catholic": 0.007,
+    "protestant": 0.003
+   },
+   "urban_share": 0.09
+  },
+  "STATE_EASTERN_HUBEI": {
+   "pop_1938": 13900000,
+   "cultures": {
+    "han": 0.998,
+    "british": 0.001,
+    "japanese": 0.0005,
+    "french": 0.0005
+   },
+   "religions": {
+    "confucian": 0.66,
+    "mahayana": 0.314,
+    "sunni": 0.014,
+    "protestant": 0.007,
+    "catholic": 0.005
+   },
+   "urban_share": 0.21
+  },
+  "STATE_SOUTHERN_ANHUI": {
+   "pop_1938": 12000000,
+   "cultures": {
+    "han": 1.0
+   },
+   "religions": {
+    "confucian": 0.68,
+    "mahayana": 0.295,
+    "sunni": 0.017,
+    "catholic": 0.005,
+    "protestant": 0.003
+   },
+   "urban_share": 0.1
+  },
+  "STATE_NANJING": {
+   "pop_1938": 7850000,
+   "by_owner": {
+    "CJS": 7600000,
+    "JNB": 250000
+   },
+   "cultures": {
+    "han": 0.996,
+    "manchu": 0.003,
+    "british": 0.001
+   },
+   "religions": {
+    "confucian": 0.645,
+    "mahayana": 0.315,
+    "sunni": 0.025,
+    "protestant": 0.008,
+    "catholic": 0.007
+   },
+   "urban_share": 0.24
+  },
+  "STATE_SUZHOU": {
+   "pop_1938": 12300000,
+   "by_owner": {
+    "CJS": 11000000,
+    "ZGS": 1300000
+   },
+   "cultures": {
+    "han": 0.991,
+    "british": 0.003,
+    "japanese": 0.003,
+    "french": 0.001,
+    "yankee": 0.001,
+    "sephardic": 0.0005,
+    "north_german": 0.0005
+   },
+   "religions": {
+    "confucian": 0.61,
+    "mahayana": 0.35,
+    "protestant": 0.018,
+    "catholic": 0.014,
+    "sunni": 0.006,
+    "jewish": 0.001,
+    "shinto": 0.001
+   },
+   "urban_share": 0.42
+  },
+  "STATE_SHAOZHOU": {
+   "pop_1938": 19500000,
+   "cultures": {
+    "yue": 0.52,
+    "min": 0.25,
+    "hakka": 0.22,
+    "han": 0.0085,
+    "british": 0.0015
+   },
+   "religions": {
+    "confucian": 0.6,
+    "mahayana": 0.37,
+    "protestant": 0.015,
+    "catholic": 0.012,
+    "sunni": 0.003
+   },
+   "urban_share": 0.24
+  },
+  "STATE_GUANGXI": {
+   "pop_1938": 13600000,
+   "by_owner": {
+    "HKG": 8600000,
+    "INC": 5000000
+   },
+   "cultures": {
+    "zhuang": 0.354,
+    "han": 0.3513,
+    "yue": 0.2394,
+    "miao": 0.0363,
+    "hakka": 0.019
+   },
+   "religions": {
+    "confucian": 0.5832,
+    "mahayana": 0.3063,
+    "animist": 0.0973,
+    "catholic": 0.0054,
+    "protestant": 0.004,
+    "sunni": 0.0038
+   },
+   "mix_by_owner": {
+    "HKG": {
+     "cultures": {
+      "han": 0.48,
+      "zhuang": 0.24,
+      "yue": 0.21,
+      "miao": 0.04,
+      "hakka": 0.03
+     },
+     "religions": {
+      "confucian": 0.62,
+      "mahayana": 0.31,
+      "animist": 0.055,
+      "sunni": 0.006,
+      "catholic": 0.005,
+      "protestant": 0.004
+     }
+    },
+    "INC": {
+     "cultures": {
+      "zhuang": 0.55,
+      "yue": 0.29,
+      "han": 0.13,
+      "miao": 0.03
+     },
+     "religions": {
+      "confucian": 0.52,
+      "mahayana": 0.3,
+      "animist": 0.17,
+      "catholic": 0.006,
+      "protestant": 0.004
+     }
+    }
+   },
+   "urban_share": 0.1
+  },
+  "STATE_YUNNAN": {
+   "pop_1938": 11620000,
+   "by_owner": {
+    "BUR": 5200000,
+    "INC": 6300000,
+    "TIB": 120000
+   },
+   "cultures": {
+    "han": 0.6219,
+    "yi": 0.1566,
+    "shan": 0.078,
+    "miao": 0.0459,
+    "kachin": 0.0407,
+    "zhuang": 0.0271,
+    "khmu": 0.0134,
+    "tibetan": 0.0119,
+    "karen": 0.0045
+   },
+   "religions": {
+    "confucian": 0.5413,
+    "mahayana": 0.2241,
+    "animist": 0.1191,
+    "theravada": 0.0671,
+    "sunni": 0.0306,
+    "gelugpa": 0.0078,
+    "protestant": 0.0072,
+    "catholic": 0.0028
+   },
+   "mix_by_owner": {
+    "BUR": {
+     "cultures": {
+      "han": 0.55,
+      "shan": 0.15,
+      "yi": 0.13,
+      "kachin": 0.09,
+      "miao": 0.03,
+      "khmu": 0.03,
+      "tibetan": 0.01,
+      "karen": 0.01
+     },
+     "religions": {
+      "confucian": 0.48,
+      "mahayana": 0.21,
+      "theravada": 0.15,
+      "animist": 0.13,
+      "sunni": 0.02,
+      "protestant": 0.01
+     }
+    },
+    "INC": {
+     "cultures": {
+      "han": 0.69,
+      "yi": 0.18,
+      "miao": 0.06,
+      "zhuang": 0.05,
+      "shan": 0.02
+     },
+     "religions": {
+      "confucian": 0.6,
+      "mahayana": 0.24,
+      "animist": 0.11,
+      "sunni": 0.04,
+      "protestant": 0.005,
+      "catholic": 0.005
+     }
+    },
+    "TIB": {
+     "cultures": {
+      "tibetan": 0.72,
+      "han": 0.16,
+      "yi": 0.08,
+      "kachin": 0.04
+     },
+     "religions": {
+      "gelugpa": 0.75,
+      "confucian": 0.12,
+      "animist": 0.12,
+      "catholic": 0.01
+     }
+    }
+   },
+   "urban_share": 0.09
+  },
+  "STATE_BANGKOK": {
+   "pop_1938": 4700000,
+   "by_owner": {
+    "BUR": 1800000,
+    "INC": 2900000
+   },
+   "cultures": {
+    "thai": 0.7674,
+    "min": 0.1079,
+    "yue": 0.0647,
+    "mon": 0.0246,
+    "lao": 0.0123,
+    "karen": 0.0077,
+    "malay": 0.0074,
+    "khmer": 0.0062,
+    "french": 0.0012,
+    "british": 0.0006
+   },
+   "religions": {
+    "theravada": 0.923,
+    "mahayana": 0.0385,
+    "sunni": 0.0204,
+    "confucian": 0.0093,
+    "catholic": 0.0076,
+    "protestant": 0.0012
+   },
+   "mix_by_owner": {
+    "BUR": {
+     "cultures": {
+      "thai": 0.86,
+      "yue": 0.04,
+      "min": 0.04,
+      "mon": 0.04,
+      "karen": 0.02
+     },
+     "religions": {
+      "theravada": 0.96,
+      "mahayana": 0.02,
+      "sunni": 0.013,
+      "catholic": 0.007
+     }
+    },
+    "INC": {
+     "cultures": {
+      "thai": 0.71,
+      "min": 0.15,
+      "yue": 0.08,
+      "lao": 0.02,
+      "mon": 0.015,
+      "malay": 0.012,
+      "khmer": 0.01,
+      "french": 0.002,
+      "british": 0.001
+     },
+     "religions": {
+      "theravada": 0.9,
+      "mahayana": 0.05,
+      "sunni": 0.025,
+      "confucian": 0.015,
+      "catholic": 0.008,
+      "protestant": 0.002
+     }
+    }
+   },
+   "urban_share": 0.24
+  },
+  "STATE_CHIANG_MAI": {
+   "pop_1938": 2450000,
+   "by_owner": {
+    "BUR": 1900000,
+    "INC": 550000
+   },
+   "cultures": {
+    "thai": 0.6886,
+    "shan": 0.1008,
+    "lao": 0.0941,
+    "karen": 0.0775,
+    "khmu": 0.0212,
+    "yue": 0.0178
+   },
+   "religions": {
+    "theravada": 0.94,
+    "animist": 0.0523,
+    "protestant": 0.0054,
+    "sunni": 0.0023
+   },
+   "mix_by_owner": {
+    "BUR": {
+     "cultures": {
+      "thai": 0.72,
+      "shan": 0.13,
+      "karen": 0.1,
+      "lao": 0.02,
+      "yue": 0.02,
+      "khmu": 0.01
+     },
+     "religions": {
+      "theravada": 0.94,
+      "animist": 0.05,
+      "protestant": 0.007,
+      "sunni": 0.003
+     }
+    },
+    "INC": {
+     "cultures": {
+      "thai": 0.58,
+      "lao": 0.35,
+      "khmu": 0.06,
+      "yue": 0.01
+     },
+     "religions": {
+      "theravada": 0.94,
+      "animist": 0.06
+     }
+    }
+   },
+   "urban_share": 0.06
+  },
+  "STATE_MALAYA": {
+   "pop_1938": 5000000,
+   "cultures": {
+    "malay": 0.428,
+    "yue": 0.167,
+    "min": 0.158,
+    "tamil": 0.11,
+    "hakka": 0.06,
+    "javan": 0.035,
+    "sumatran": 0.01,
+    "malayalam": 0.01,
+    "panjabi": 0.008,
+    "british": 0.006,
+    "telegu": 0.005,
+    "thai": 0.003
+   },
+   "religions": {
+    "sunni": 0.4883,
+    "mahayana": 0.289,
+    "hindu": 0.1046,
+    "confucian": 0.0946,
+    "catholic": 0.008,
+    "protestant": 0.007,
+    "theravada": 0.005,
+    "sikh": 0.003,
+    "jewish": 0.0005
+   },
+   "urban_share": 0.3
+  },
+  "STATE_NORTH_BORNEO": {
+   "pop_1938": 860000,
+   "cultures": {
+    "dayak": 0.46,
+    "bornean": 0.17,
+    "malay": 0.15,
+    "hakka": 0.1,
+    "min": 0.06,
+    "yue": 0.035,
+    "moro": 0.021,
+    "british": 0.004
+   },
+   "religions": {
+    "animist": 0.45,
+    "sunni": 0.33,
+    "mahayana": 0.13,
+    "confucian": 0.045,
+    "protestant": 0.03,
+    "catholic": 0.015
+   },
+   "urban_share": 0.14
+  },
+  "STATE_EASTERN_NEW_GUINEA": {
+   "pop_1938": 1200000,
+   "cultures": {
+    "melanesian": 0.984,
+    "australian": 0.008,
+    "british": 0.003,
+    "yue": 0.003,
+    "japanese": 0.001,
+    "north_german": 0.001
+   },
+   "religions": {
+    "animist": 0.64,
+    "protestant": 0.24,
+    "catholic": 0.12
+   },
+   "urban_share": 0.03
+  },
+  "STATE_BOUGAINVILLE": {
+   "pop_1938": 55000,
+   "cultures": {
+    "melanesian": 0.995,
+    "australian": 0.005
+   },
+   "religions": {
+    "catholic": 0.68,
+    "animist": 0.2,
+    "protestant": 0.12
+   },
+   "urban_share": 0.02
+  },
+  "STATE_SOLOMON_ISLANDS": {
+   "pop_1938": 95000,
+   "cultures": {
+    "melanesian": 0.955,
+    "polynesian": 0.035,
+    "british": 0.006,
+    "yue": 0.004
+   },
+   "religions": {
+    "protestant": 0.68,
+    "catholic": 0.2,
+    "animist": 0.12
+   },
+   "urban_share": 0.02
+  },
+  "STATE_FIJI": {
+   "pop_1938": 205000,
+   "cultures": {
+    "melanesian": 0.5,
+    "bihari": 0.31,
+    "hindustani": 0.07,
+    "tamil": 0.05,
+    "polynesian": 0.02,
+    "british": 0.018,
+    "australian": 0.014,
+    "han": 0.01,
+    "micronesian": 0.008
+   },
+   "religions": {
+    "protestant": 0.46,
+    "hindu": 0.345,
+    "catholic": 0.11,
+    "sunni": 0.075,
+    "sikh": 0.007,
+    "mahayana": 0.003
+   },
+   "urban_share": 0.16
+  },
+  "STATE_VANUATU": {
+   "pop_1938": 43000,
+   "cultures": {
+    "melanesian": 0.94,
+    "french": 0.02,
+    "vietnamese": 0.02,
+    "british": 0.012,
+    "australian": 0.008
+   },
+   "religions": {
+    "protestant": 0.68,
+    "catholic": 0.2,
+    "animist": 0.12
+   },
+   "urban_share": 0.06
+  },
+  "STATE_TONGA": {
+   "pop_1938": 103000,
+   "cultures": {
+    "polynesian": 0.965,
+    "british": 0.01,
+    "yue": 0.008,
+    "australian": 0.007,
+    "north_german": 0.005,
+    "melanesian": 0.005
+   },
+   "religions": {
+    "protestant": 0.8,
+    "catholic": 0.195,
+    "animist": 0.005
+   },
+   "urban_share": 0.1
+  },
+  "STATE_NEW_SOUTH_WALES": {
+   "pop_1938": 2780000,
+   "cultures": {
+    "australian": 0.93,
+    "british": 0.035,
+    "south_italian": 0.009,
+    "aborigine": 0.008,
+    "ashkenazi": 0.005,
+    "han": 0.005,
+    "greek": 0.004,
+    "mashriqi": 0.004
+   },
+   "religions": {
+    "protestant": 0.773,
+    "catholic": 0.214,
+    "orthodox": 0.005,
+    "jewish": 0.005,
+    "mahayana": 0.003
+   },
+   "urban_share": 0.68
+  },
+  "STATE_VICTORIA": {
+   "pop_1938": 1890000,
+   "cultures": {
+    "australian": 0.938,
+    "british": 0.032,
+    "south_italian": 0.012,
+    "ashkenazi": 0.009,
+    "greek": 0.005,
+    "han": 0.003,
+    "aborigine": 0.001
+   },
+   "religions": {
+    "protestant": 0.79,
+    "catholic": 0.19,
+    "jewish": 0.009,
+    "orthodox": 0.008,
+    "mahayana": 0.003
+   },
+   "urban_share": 0.7
+  },
+  "STATE_TASMANIA": {
+   "pop_1938": 240000,
+   "cultures": {
+    "australian": 0.965,
+    "british": 0.034,
+    "aborigine": 0.001
+   },
+   "religions": {
+    "protestant": 0.829,
+    "catholic": 0.17,
+    "jewish": 0.001
+   },
+   "urban_share": 0.5
+  },
+  "STATE_QUEENSLAND": {
+   "pop_1938": 1020000,
+   "cultures": {
+    "australian": 0.895,
+    "british": 0.032,
+    "aborigine": 0.023,
+    "south_italian": 0.022,
+    "north_german": 0.017,
+    "melanesian": 0.005,
+    "han": 0.004,
+    "japanese": 0.002
+   },
+   "religions": {
+    "protestant": 0.76,
+    "catholic": 0.225,
+    "orthodox": 0.006,
+    "animist": 0.005,
+    "mahayana": 0.004
+   },
+   "urban_share": 0.52
+  },
+  "STATE_SOUTH_AUSTRALIA": {
+   "pop_1938": 600000,
+   "cultures": {
+    "australian": 0.915,
+    "north_german": 0.04,
+    "british": 0.033,
+    "aborigine": 0.008,
+    "south_italian": 0.004
+   },
+   "religions": {
+    "protestant": 0.857,
+    "catholic": 0.135,
+    "animist": 0.005,
+    "jewish": 0.003
+   },
+   "urban_share": 0.6
+  },
+  "STATE_WESTERN_AUSTRALIA": {
+   "pop_1938": 470000,
+   "cultures": {
+    "australian": 0.855,
+    "british": 0.06,
+    "aborigine": 0.05,
+    "south_italian": 0.023,
+    "croat": 0.01,
+    "han": 0.002
+   },
+   "religions": {
+    "protestant": 0.75,
+    "catholic": 0.21,
+    "animist": 0.03,
+    "orthodox": 0.007,
+    "jewish": 0.003
+   },
+   "urban_share": 0.52
+  },
+  "STATE_NORTHERN_TERRITORY": {
+   "pop_1938": 22000,
+   "cultures": {
+    "aborigine": 0.7,
+    "australian": 0.25,
+    "han": 0.03,
+    "japanese": 0.02
+   },
+   "religions": {
+    "animist": 0.68,
+    "protestant": 0.2,
+    "catholic": 0.1,
+    "mahayana": 0.02
+   },
+   "urban_share": 0.15
+  },
+  "STATE_NORTH_ISLAND": {
+   "pop_1938": 1100000,
+   "cultures": {
+    "australian": 0.86,
+    "maori": 0.084,
+    "british": 0.05,
+    "han": 0.003,
+    "croat": 0.003
+   },
+   "religions": {
+    "protestant": 0.835,
+    "catholic": 0.155,
+    "animist": 0.008,
+    "jewish": 0.002
+   },
+   "urban_share": 0.58
+  },
+  "STATE_SOUTH_ISLAND": {
+   "pop_1938": 560000,
+   "cultures": {
+    "australian": 0.935,
+    "british": 0.055,
+    "maori": 0.008,
+    "han": 0.002
+   },
+   "religions": {
+    "protestant": 0.855,
+    "catholic": 0.143,
+    "jewish": 0.002
+   },
+   "urban_share": 0.55
+  }
+ },
+ "resources": {
+  "STATE_MANDALAY": {
+   "bg_oil_extraction": 8
+  },
+  "STATE_ASSAM": {
+   "bg_oil_extraction": 3
+  },
+  "STATE_PUNJAB": {
+   "bg_oil_extraction": 1
+  },
+  "STATE_NORTH_BORNEO": {
+   "bg_oil_extraction": 8,
+   "bg_rubber": 10
+  },
+  "STATE_WEST_INDIES": {
+   "bg_oil_extraction": 10
+  },
+  "STATE_ABU_DHABI": {
+   "bg_oil_extraction": 5
+  },
+  "STATE_ALBERTA": {
+   "bg_oil_extraction": 4
+  },
+  "STATE_EGYPTIAN_DESERT": {
+   "bg_oil_extraction": 2
+  },
+  "STATE_MALAYA": {
+   "bg_rubber": 40,
+   "building_iron_mine": 10
+  },
+  "STATE_CEYLON": {
+   "bg_rubber": 12
+  },
+  "STATE_TENASSERIM": {
+   "bg_rubber": 10
+  },
+  "STATE_TRAVANCORE": {
+   "bg_rubber": 6
+  },
+  "STATE_PEGU": {
+   "bg_rubber": 3
+  },
+  "STATE_MYSORE": {
+   "bg_rubber": 1
+  },
+  "STATE_BENIN": {
+   "bg_rubber": 2
+  },
+  "STATE_EASTERN_NEW_GUINEA": {
+   "bg_rubber": 1,
+   "building_gold_mine": 3
+  },
+  "STATE_TRANSVAAL": {
+   "building_gold_mine": 30
+  },
+  "STATE_WESTERN_AUSTRALIA": {
+   "building_gold_mine": 8
+  },
+  "STATE_ONTARIO": {
+   "building_gold_mine": 10,
+   "building_copper_mine": 18
+  },
+  "STATE_QUEBEC": {
+   "building_gold_mine": 4
+  },
+  "STATE_BRITISH_COLUMBIA": {
+   "building_gold_mine": 2,
+   "building_lead_mine": 20
+  },
+  "STATE_GOLD_COAST": {
+   "building_gold_mine": 5
+  },
+  "STATE_ZAMBEZI": {
+   "building_gold_mine": 6
+  },
+  "STATE_FIJI": {
+   "building_gold_mine": 1
+  },
+  "STATE_VICTORIA": {
+   "building_coal_mine": 20
+  },
+  "STATE_QUEENSLAND": {
+   "building_coal_mine": 16
+  },
+  "STATE_SOUTH_ISLAND": {
+   "building_coal_mine": 10
+  },
+  "STATE_HUNAN": {
+   "building_coal_mine": 16
+  },
+  "STATE_EASTERN_HUBEI": {
+   "building_iron_mine": 18
+  },
+  "STATE_SOUTHERN_ANHUI": {
+   "building_iron_mine": 10
+  }
+ },
+ "resource_notes": {
+  "_semantics": "数值是1938年开局应已发现/已开发的级数(state_region的总上限不得低于它)。bg_oil_extraction、bg_rubber是建筑组键;矿类共用bg_mining,所以用建筑键building_xxx_mine。未列出的沿用底图。",
+  "STATE_MANDALAY": "仁安羌、稍埠油田,缅甸年产约100万吨;原版只有未发现储量。",
+  "STATE_ASSAM": "迪格博伊油田与炼厂。",
+  "STATE_PUNJAB": "阿托克油田,小。",
+  "STATE_NORTH_BORNEO": "米里与诗里亚油田;砂拉越、北婆橡胶园。",
+  "STATE_WEST_INDIES": "特立尼达油田(应建在TTB部分)。",
+  "STATE_ABU_DHABI": "巴林油田(应建在BHN部分;其余诸邦1938年无油)。",
+  "STATE_ALBERTA": "特纳谷油田。",
+  "STATE_EGYPTIAN_DESERT": "赫尔格达与拉斯加里卜油田;原版该州无油。",
+  "STATE_MALAYA": "世界最大橡胶产地,约占四成;柔佛、丁加奴铁矿,原版无铁。",
+  "STATE_CEYLON": "锡兰橡胶园。",
+  "STATE_TENASSERIM": "丹那沙林与半岛胶园。",
+  "STATE_TRAVANCORE": "南印胶园。",
+  "STATE_PEGU": "下缅甸胶园。",
+  "STATE_MYSORE": "库格胶园。",
+  "STATE_BENIN": "萨佩莱一带胶园。",
+  "STATE_EASTERN_NEW_GUINEA": "巴布亚胶园;莫罗贝金矿。",
+  "STATE_TRANSVAAL": "兰德金矿,世界产量约三分之一,是成熟矿业而非淘金热;原版只有未发现金田。",
+  "STATE_WESTERN_AUSTRALIA": "卡尔古利金矿。",
+  "STATE_ONTARIO": "波丘派恩与柯克兰湖金矿;萨德伯里镍铜矿,原版铜上限9偏低。",
+  "STATE_QUEBEC": "阿比蒂比金矿。",
+  "STATE_BRITISH_COLUMBIA": "沙利文铅锌矿(世界级);原版无铅。",
+  "STATE_GOLD_COAST": "奥布阿西、塔克瓦金矿。",
+  "STATE_ZAMBEZI": "南罗得西亚金矿。",
+  "STATE_FIJI": "瓦图科拉金矿。",
+  "STATE_VICTORIA": "拉特罗布谷褐煤;原版无煤。",
+  "STATE_QUEENSLAND": "伊普斯威奇等煤田;原版无煤。",
+  "STATE_SOUTH_ISLAND": "西海岸煤田;原版无煤。",
+  "STATE_HUNAN": "湘中煤矿;原版无煤。",
+  "STATE_EASTERN_HUBEI": "大冶铁矿;原版无铁。",
+  "STATE_SOUTHERN_ANHUI": "当涂、繁昌铁矿;原版无铁。"
+ }
+}

@@ -1,0 +1,1112 @@
+{
+ "cut_off_before": [
+  {
+   "market": "FRA",
+   "state": "STATE_CIRCARS",
+   "country": "PND"
+  },
+  {
+   "market": "FRA",
+   "state": "STATE_CONGO",
+   "country": "FEA"
+  },
+  {
+   "market": "FRA",
+   "state": "STATE_GABON",
+   "country": "FEA"
+  },
+  {
+   "market": "FRA",
+   "state": "STATE_CORSICA",
+   "country": "FRA"
+  },
+  {
+   "market": "FRA",
+   "state": "STATE_GUAYANA",
+   "country": "GUF"
+  },
+  {
+   "market": "FRA",
+   "state": "STATE_INDIAN_OCEAN_TERRITORY",
+   "country": "REU"
+  },
+  {
+   "market": "FRA",
+   "state": "STATE_NEWFOUNDLAND",
+   "country": "SPM"
+  },
+  {
+   "market": "FRA",
+   "state": "STATE_TRAVANCORE",
+   "country": "PND"
+  },
+  {
+   "market": "FRA",
+   "state": "STATE_WEST_BENGAL",
+   "country": "PND"
+  },
+  {
+   "market": "FRA",
+   "state": "STATE_WEST_INDIES",
+   "country": "GDL"
+  },
+  {
+   "market": "FRA",
+   "state": "STATE_WEST_INDIES",
+   "country": "MTQ"
+  },
+  {
+   "market": "GBR",
+   "state": "STATE_BOTSWANA",
+   "country": "BEC"
+  },
+  {
+   "market": "GBR",
+   "state": "STATE_CAPE_COLONY",
+   "country": "SAF"
+  },
+  {
+   "market": "GBR",
+   "state": "STATE_EASTERN_CAPE",
+   "country": "SAF"
+  },
+  {
+   "market": "GBR",
+   "state": "STATE_KAZEMBE",
+   "country": "NYS"
+  },
+  {
+   "market": "GBR",
+   "state": "STATE_KAZEMBE",
+   "country": "RHO"
+  },
+  {
+   "market": "GBR",
+   "state": "STATE_MOCAMBIQUE",
+   "country": "NYS"
+  },
+  {
+   "market": "GBR",
+   "state": "STATE_NORTHERN_CAPE",
+   "country": "SAF"
+  },
+  {
+   "market": "GBR",
+   "state": "STATE_TRANSVAAL",
+   "country": "SAF"
+  },
+  {
+   "market": "GBR",
+   "state": "STATE_VRYSTAAT",
+   "country": "SAF"
+  },
+  {
+   "market": "GBR",
+   "state": "STATE_ZAMBEZI",
+   "country": "RHO"
+  },
+  {
+   "market": "GBR",
+   "state": "STATE_ZAMBIA",
+   "country": "RHO"
+  },
+  {
+   "market": "GBR",
+   "state": "STATE_ZULULAND",
+   "country": "SAF"
+  },
+  {
+   "market": "GBR",
+   "state": "STATE_BOUGAINVILLE",
+   "country": "NGB"
+  },
+  {
+   "market": "GBR",
+   "state": "STATE_CEYLON",
+   "country": "MAU"
+  },
+  {
+   "market": "GBR",
+   "state": "STATE_CEYLON",
+   "country": "MLD"
+  },
+  {
+   "market": "GBR",
+   "state": "STATE_EAST_JAVA",
+   "country": "MLY"
+  },
+  {
+   "market": "GBR",
+   "state": "STATE_EAST_MICRONESIA",
+   "country": "GEI"
+  },
+  {
+   "market": "GBR",
+   "state": "STATE_INDIAN_OCEAN_TERRITORY",
+   "country": "SEY"
+  },
+  {
+   "market": "GBR",
+   "state": "STATE_PEGU",
+   "country": "BIC"
+  },
+  {
+   "market": "GBR",
+   "state": "STATE_PELOPONNESE",
+   "country": "ION"
+  },
+  {
+   "market": "GBR",
+   "state": "STATE_SENEGAL",
+   "country": "GAM"
+  },
+  {
+   "market": "GBR",
+   "state": "STATE_SHANDONG",
+   "country": "GBR"
+  },
+  {
+   "market": "GBR",
+   "state": "STATE_SOUTH_ATLANTIC_ISLANDS",
+   "country": "SHL"
+  },
+  {
+   "market": "GBR",
+   "state": "STATE_TAHITI",
+   "country": "PTC"
+  },
+  {
+   "market": "GBR",
+   "state": "STATE_UPPER_ANDALUSIA",
+   "country": "GBR"
+  },
+  {
+   "market": "GBR",
+   "state": "STATE_WEST_INDIES",
+   "country": "BRB"
+  },
+  {
+   "market": "GBR",
+   "state": "STATE_WEST_INDIES",
+   "country": "TTB"
+  },
+  {
+   "market": "GBR",
+   "state": "STATE_WEST_INDIES",
+   "country": "WWI"
+  },
+  {
+   "market": "GBR",
+   "state": "STATE_WEST_INDIES",
+   "country": "LWI"
+  },
+  {
+   "market": "GBR",
+   "state": "STATE_ZHEJIANG",
+   "country": "NBO"
+  },
+  {
+   "market": "ITA",
+   "state": "STATE_AMHARA",
+   "country": "AOI"
+  },
+  {
+   "market": "ITA",
+   "state": "STATE_DONGOLA",
+   "country": "ERI"
+  },
+  {
+   "market": "ITA",
+   "state": "STATE_ERITREA",
+   "country": "ERI"
+  },
+  {
+   "market": "ITA",
+   "state": "STATE_GONDER",
+   "country": "AOI"
+  },
+  {
+   "market": "ITA",
+   "state": "STATE_OROMIA",
+   "country": "AOI"
+  },
+  {
+   "market": "ITA",
+   "state": "STATE_OROMIA",
+   "country": "ITS"
+  },
+  {
+   "market": "ITA",
+   "state": "STATE_SOMALILAND",
+   "country": "ITS"
+  },
+  {
+   "market": "ITA",
+   "state": "STATE_SARDINIA",
+   "country": "ITA"
+  },
+  {
+   "market": "ITA",
+   "state": "STATE_ZHEJIANG",
+   "country": "IEA"
+  },
+  {
+   "market": "JAP",
+   "state": "STATE_EAST_MICRONESIA",
+   "country": "MCR"
+  },
+  {
+   "market": "NET",
+   "state": "STATE_CELEBES",
+   "country": "DEI"
+  },
+  {
+   "market": "NET",
+   "state": "STATE_MOLUCCAS",
+   "country": "DEI"
+  },
+  {
+   "market": "NET",
+   "state": "STATE_EAST_BORNEO",
+   "country": "DEI"
+  },
+  {
+   "market": "NET",
+   "state": "STATE_WEST_BORNEO",
+   "country": "DEI"
+  },
+  {
+   "market": "NET",
+   "state": "STATE_GUAYANA",
+   "country": "SRM"
+  },
+  {
+   "market": "NET",
+   "state": "STATE_WESTERN_NEW_GUINEA",
+   "country": "DEI"
+  },
+  {
+   "market": "NET",
+   "state": "STATE_WEST_MICRONESIA",
+   "country": "DEI"
+  },
+  {
+   "market": "POR",
+   "state": "STATE_AZORES",
+   "country": "POR"
+  },
+  {
+   "market": "POR",
+   "state": "STATE_GUINEA",
+   "country": "PGU"
+  },
+  {
+   "market": "POR",
+   "state": "STATE_SENEGAL",
+   "country": "PGU"
+  },
+  {
+   "market": "POR",
+   "state": "STATE_GUJARAT",
+   "country": "GOA"
+  },
+  {
+   "market": "POR",
+   "state": "STATE_MADEIRA",
+   "country": "POR"
+  },
+  {
+   "market": "POR",
+   "state": "STATE_SOUTH_CAMEROON",
+   "country": "STP"
+  },
+  {
+   "market": "POR",
+   "state": "STATE_SUNDA_ISLANDS",
+   "country": "TMR"
+  },
+  {
+   "market": "RUS",
+   "state": "STATE_SAKHALIN",
+   "country": "RUS"
+  },
+  {
+   "market": "SCA",
+   "state": "STATE_GOTLAND",
+   "country": "SCA"
+  },
+  {
+   "market": "SCA",
+   "state": "STATE_ICELAND",
+   "country": "SCA"
+  },
+  {
+   "market": "SCA",
+   "state": "STATE_WEST_INDIES",
+   "country": "DWI"
+  },
+  {
+   "market": "SPA",
+   "state": "STATE_BALEARIC_ISLANDS",
+   "country": "SPA"
+  },
+  {
+   "market": "SPA",
+   "state": "STATE_CANARY_ISLANDS",
+   "country": "SPA"
+  },
+  {
+   "market": "SPA",
+   "state": "STATE_GABON",
+   "country": "SGN"
+  },
+  {
+   "market": "SPA",
+   "state": "STATE_SOUTH_CAMEROON",
+   "country": "SGN"
+  },
+  {
+   "market": "SPA",
+   "state": "STATE_TAHITI",
+   "country": "CHL"
+  },
+  {
+   "market": "SPA",
+   "state": "STATE_WEST_INDIES",
+   "country": "VNZ"
+  },
+  {
+   "market": "TUR",
+   "state": "STATE_CRETE",
+   "country": "TUR"
+  },
+  {
+   "market": "TUR",
+   "state": "STATE_CRIMEA",
+   "country": "TUR"
+  },
+  {
+   "market": "TUR",
+   "state": "STATE_CYPRUS",
+   "country": "TUR"
+  },
+  {
+   "market": "USA",
+   "state": "STATE_ALASKA",
+   "country": "USA"
+  },
+  {
+   "market": "USA",
+   "state": "STATE_CENTRAL_CUBA",
+   "country": "USA"
+  },
+  {
+   "market": "USA",
+   "state": "STATE_EASTERN_CUBA",
+   "country": "USA"
+  },
+  {
+   "market": "USA",
+   "state": "STATE_WESTERN_CUBA",
+   "country": "USA"
+  },
+  {
+   "market": "USA",
+   "state": "STATE_EAST_MICRONESIA",
+   "country": "USA"
+  },
+  {
+   "market": "USA",
+   "state": "STATE_HAWAIIAN_ISLANDS",
+   "country": "USA"
+  },
+  {
+   "market": "USA",
+   "state": "STATE_PANAMA",
+   "country": "USA"
+  }
+ ],
+ "ports_added": [
+  {
+   "state": "STATE_ALASKA",
+   "country": "USA",
+   "why": "link to USA",
+   "pms": [
+    "pm_anchorage",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_AZORES",
+   "country": "POR",
+   "why": "link to POR",
+   "pms": [
+    "pm_basic_port",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_BALEARIC_ISLANDS",
+   "country": "SPA",
+   "why": "link to SPA",
+   "pms": [
+    "pm_basic_port",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_BOUGAINVILLE",
+   "country": "NGB",
+   "why": "link to GBR",
+   "pms": [
+    "pm_anchorage",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_CANARY_ISLANDS",
+   "country": "SPA",
+   "why": "link to SPA",
+   "pms": [
+    "pm_basic_port",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_CELEBES",
+   "country": "DEI",
+   "why": "link to NET",
+   "pms": [
+    "pm_basic_port",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_CEYLON",
+   "country": "MAU",
+   "why": "link to GBR",
+   "pms": [
+    "pm_anchorage",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_CEYLON",
+   "country": "MLD",
+   "why": "link to GBR",
+   "pms": [
+    "pm_anchorage",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_CIRCARS",
+   "country": "PND",
+   "why": "link to FRA",
+   "pms": [
+    "pm_anchorage",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_CONGO",
+   "country": "FEA",
+   "why": "link to FRA",
+   "pms": [
+    "pm_basic_port",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_CORSICA",
+   "country": "FRA",
+   "why": "link to FRA",
+   "pms": [
+    "pm_basic_port",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_CRETE",
+   "country": "TUR",
+   "why": "link to TUR",
+   "pms": [
+    "pm_basic_port",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_CRIMEA",
+   "country": "TUR",
+   "why": "link to TUR",
+   "pms": [
+    "pm_basic_port",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_CYPRUS",
+   "country": "TUR",
+   "why": "link to TUR",
+   "pms": [
+    "pm_basic_port",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_EASTERN_CAPE",
+   "country": "SAF",
+   "why": "link to GBR",
+   "pms": [
+    "pm_basic_port",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_EAST_BORNEO",
+   "country": "DEI",
+   "why": "link to NET",
+   "pms": [
+    "pm_basic_port",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_EAST_JAVA",
+   "country": "MLY",
+   "why": "link to GBR",
+   "pms": [
+    "pm_anchorage",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_EAST_MICRONESIA",
+   "country": "GEI",
+   "why": "link to GBR",
+   "pms": [
+    "pm_anchorage",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_EAST_MICRONESIA",
+   "country": "MCR",
+   "why": "link to JAP",
+   "pms": [
+    "pm_anchorage",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_EAST_MICRONESIA",
+   "country": "USA",
+   "why": "link to USA",
+   "pms": [
+    "pm_anchorage",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_GABON",
+   "country": "SGN",
+   "why": "link to SPA",
+   "pms": [
+    "pm_anchorage",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_GOTLAND",
+   "country": "SCA",
+   "why": "link to SCA",
+   "pms": [
+    "pm_anchorage",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_GUAYANA",
+   "country": "GUF",
+   "why": "link to FRA",
+   "pms": [
+    "pm_anchorage",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_GUAYANA",
+   "country": "SRM",
+   "why": "link to NET",
+   "pms": [
+    "pm_anchorage",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_GUINEA",
+   "country": "PGU",
+   "why": "link to POR",
+   "pms": [
+    "pm_basic_port",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_GUJARAT",
+   "country": "GOA",
+   "why": "link to POR",
+   "pms": [
+    "pm_anchorage",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_HAWAIIAN_ISLANDS",
+   "country": "USA",
+   "why": "link to USA",
+   "pms": [
+    "pm_basic_port",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_ICELAND",
+   "country": "SCA",
+   "why": "link to SCA",
+   "pms": [
+    "pm_anchorage",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_INDIAN_OCEAN_TERRITORY",
+   "country": "REU",
+   "why": "link to FRA",
+   "pms": [
+    "pm_basic_port",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_INDIAN_OCEAN_TERRITORY",
+   "country": "SEY",
+   "why": "link to GBR",
+   "pms": [
+    "pm_anchorage",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_MADEIRA",
+   "country": "POR",
+   "why": "link to POR",
+   "pms": [
+    "pm_basic_port",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_NEWFOUNDLAND",
+   "country": "SPM",
+   "why": "link to FRA",
+   "pms": [
+    "pm_anchorage",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_PANAMA",
+   "country": "USA",
+   "why": "link to USA",
+   "pms": [
+    "pm_anchorage",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_PEGU",
+   "country": "BIC",
+   "why": "link to GBR",
+   "pms": [
+    "pm_anchorage",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_PELOPONNESE",
+   "country": "ION",
+   "why": "link to GBR",
+   "pms": [
+    "pm_anchorage",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_SAKHALIN",
+   "country": "RUS",
+   "why": "link to RUS",
+   "pms": [
+    "pm_anchorage",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_SARDINIA",
+   "country": "ITA",
+   "why": "link to ITA",
+   "pms": [
+    "pm_basic_port",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_SENEGAL",
+   "country": "GAM",
+   "why": "link to GBR",
+   "pms": [
+    "pm_anchorage",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_SHANDONG",
+   "country": "GBR",
+   "why": "link to GBR",
+   "pms": [
+    "pm_basic_port",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_SOMALILAND",
+   "country": "ITS",
+   "why": "link to ITA",
+   "pms": [
+    "pm_basic_port",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_SOUTH_ATLANTIC_ISLANDS",
+   "country": "SHL",
+   "why": "link to GBR",
+   "pms": [
+    "pm_anchorage",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_SOUTH_CAMEROON",
+   "country": "SGN",
+   "why": "link to SPA",
+   "pms": [
+    "pm_anchorage",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_SOUTH_CAMEROON",
+   "country": "STP",
+   "why": "link to POR",
+   "pms": [
+    "pm_anchorage",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_SUNDA_ISLANDS",
+   "country": "TMR",
+   "why": "link to POR",
+   "pms": [
+    "pm_basic_port",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_TAHITI",
+   "country": "CHL",
+   "why": "link to SPA",
+   "pms": [
+    "pm_anchorage",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_TAHITI",
+   "country": "PTC",
+   "why": "link to GBR",
+   "pms": [
+    "pm_anchorage",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_TRAVANCORE",
+   "country": "PND",
+   "why": "link to FRA",
+   "pms": [
+    "pm_anchorage",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_UPPER_ANDALUSIA",
+   "country": "GBR",
+   "why": "link to GBR",
+   "pms": [
+    "pm_anchorage",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_WESTERN_CUBA",
+   "country": "USA",
+   "why": "link to USA",
+   "pms": [
+    "pm_basic_port",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_WESTERN_NEW_GUINEA",
+   "country": "DEI",
+   "why": "link to NET",
+   "pms": [
+    "pm_basic_port",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_WEST_BENGAL",
+   "country": "PND",
+   "why": "link to FRA",
+   "pms": [
+    "pm_anchorage",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_WEST_INDIES",
+   "country": "DWI",
+   "why": "link to SCA",
+   "pms": [
+    "pm_anchorage",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_WEST_INDIES",
+   "country": "GDL",
+   "why": "link to FRA",
+   "pms": [
+    "pm_basic_port",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_WEST_INDIES",
+   "country": "LWI",
+   "why": "link to GBR",
+   "pms": [
+    "pm_anchorage",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_WEST_INDIES",
+   "country": "MTQ",
+   "why": "link to FRA",
+   "pms": [
+    "pm_basic_port",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_WEST_INDIES",
+   "country": "TTB",
+   "why": "link to GBR",
+   "pms": [
+    "pm_basic_port",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_WEST_INDIES",
+   "country": "VNZ",
+   "why": "link to SPA",
+   "pms": [
+    "pm_anchorage",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_WEST_MICRONESIA",
+   "country": "DEI",
+   "why": "link to NET",
+   "pms": [
+    "pm_anchorage",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_ZHEJIANG",
+   "country": "IEA",
+   "why": "link to ITA",
+   "pms": [
+    "pm_basic_port",
+    "pm_no_desalinated_water"
+   ]
+  },
+  {
+   "state": "STATE_ZHEJIANG",
+   "country": "NBO",
+   "why": "link to GBR",
+   "pms": [
+    "pm_basic_port",
+    "pm_no_desalinated_water"
+   ]
+  }
+ ],
+ "harbor_nodes_added": [
+  {
+   "province": "x60E0B0",
+   "x": 5360,
+   "y": 1412
+  },
+  {
+   "province": "x0CB556",
+   "x": 3764,
+   "y": 1331
+  },
+  {
+   "province": "x5C2239",
+   "x": 6511,
+   "y": 1281
+  },
+  {
+   "province": "x9A79DC",
+   "x": 1621,
+   "y": 873
+  },
+  {
+   "province": "x5C2250",
+   "x": 6276,
+   "y": 1178
+  },
+  {
+   "province": "xB5760C",
+   "x": 3962,
+   "y": 1151
+  }
+ ],
+ "made_passable": [
+  {
+   "state": "STATE_AMAZONAS",
+   "country": "PEU",
+   "provinces": [
+    "x40C090",
+    "x47D820",
+    "x817AFB",
+    "xFCD456"
+   ]
+  },
+  {
+   "state": "STATE_ASSAM",
+   "country": "BUR",
+   "provinces": [
+    "x673438"
+   ]
+  },
+  {
+   "state": "STATE_CHAD",
+   "country": "FWA",
+   "provinces": [
+    "x2935A4"
+   ]
+  },
+  {
+   "state": "STATE_EAST_JAVA",
+   "country": "MLY",
+   "provinces": [
+    "x5C2239",
+    "x5C2250"
+   ]
+  },
+  {
+   "state": "STATE_EAST_SAHARA",
+   "country": "ALD",
+   "provinces": [
+    "x31F0C0",
+    "x38156A"
+   ]
+  },
+  {
+   "state": "STATE_INDIAN_OCEAN_TERRITORY",
+   "country": "SEY",
+   "provinces": [
+    "x60E0B0"
+   ]
+  },
+  {
+   "state": "STATE_KABUL",
+   "country": "BIC",
+   "provinces": [
+    "x272245"
+   ]
+  },
+  {
+   "state": "STATE_LOS_RIOS",
+   "country": "ARG",
+   "provinces": [
+    "x304688"
+   ]
+  },
+  {
+   "state": "STATE_NEJD",
+   "country": "ADE",
+   "provinces": [
+    "x70AFC0",
+    "x78581D",
+    "xEB098E"
+   ]
+  },
+  {
+   "state": "STATE_NEJD",
+   "country": "OMA",
+   "provinces": [
+    "x090696",
+    "x2B1EB3",
+    "x43837A",
+    "x7AA367",
+    "x8D6BC4",
+    "x90AE99",
+    "xD54924",
+    "xE2051D"
+   ]
+  },
+  {
+   "state": "STATE_SOUTH_ATLANTIC_ISLANDS",
+   "country": "SHL",
+   "provinces": [
+    "x0CB556",
+    "xB5760C"
+   ]
+  },
+  {
+   "state": "STATE_TAHITI",
+   "country": "CHL",
+   "provinces": [
+    "x9A79DC"
+   ]
+  },
+  {
+   "state": "STATE_TIMBUKTU",
+   "country": "ALD",
+   "provinces": [
+    "xABC548"
+   ]
+  }
+ ],
+ "still_isolated": []
+}

@@ -1,0 +1,3792 @@
+{
+ "countries": {
+  "GER": {
+   "literacy": 0.99,
+   "sol_target": 16,
+   "wage_job_share": 0.89,
+   "gdp_gbp_million_1938": 9500,
+   "industry_mix": {
+    "coal": 14,
+    "iron": 5,
+    "steel": 12,
+    "tools": 8,
+    "textiles": 9,
+    "food": 10,
+    "chemicals": 12,
+    "engines_machinery": 13,
+    "arms": 5,
+    "shipyards": 3,
+    "electricity": 7,
+    "oil": 1,
+    "automobiles": 4,
+    "consumer_other": 8
+   },
+   "manufacturing_world_share_pct": 14.0,
+   "army_peacetime_personnel": 650000,
+   "navy": {
+    "battleship": 18,
+    "carrier": 3,
+    "cruiser": 36,
+    "destroyer": 110,
+    "submarine": 60
+   },
+   "naval_base_states": [
+    "STATE_SCHLESWIG_HOLSTEIN",
+    "STATE_ELBE",
+    "STATE_WEST_PRUSSIA"
+   ],
+   "institutions": {
+    "institution_schools": 4,
+    "institution_health_system": 3,
+    "institution_social_security": 3,
+    "institution_workplace_safety": 3,
+    "institution_police": 3,
+    "institution_home_affairs": 2,
+    "institution_colonial_affairs": 3
+   },
+   "treasury_pct_gdp": -35,
+   "tech_level": 5,
+   "notes": "本土约8300万：1937年版图内1939年普查约6930万，加阿尔萨斯-洛林、波森、西普鲁士、上西里西亚东部、但泽、梅梅尔、北石勒苏益格等未割出地区约700万，再按无大战（无军人阵亡、无战时出生缺口）上调约7%。卢森堡和欧本之外的瓦隆部分在 STATE_WALLONIA（别的表）。GDP按购买力口径以德国为锚。油田：汉诺威（Nienhagen/Wietze）、汉堡附近、阿尔萨斯Pechelbronn在1938年均已投产。"
+  },
+  "TOG": {
+   "literacy": 0.18,
+   "sol_target": 7,
+   "wage_job_share": 0.1,
+   "gdp_gbp_million_1938": 17,
+   "industry_mix": {
+    "food": 60,
+    "textiles": 20,
+    "consumer_other": 20
+   },
+   "manufacturing_world_share_pct": 0.003,
+   "army_peacetime_personnel": 1200,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_health_system": 1,
+    "institution_police": 1
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 1,
+   "notes": "德属多哥约130万（含沃尔特河以西的原英占部分），教会学校较密。"
+  },
+  "CMR": {
+   "literacy": 0.14,
+   "sol_target": 7,
+   "wage_job_share": 0.08,
+   "gdp_gbp_million_1938": 55,
+   "industry_mix": {
+    "food": 60,
+    "textiles": 10,
+    "consumer_other": 30
+   },
+   "manufacturing_world_share_pct": 0.01,
+   "army_peacetime_personnel": 6000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [
+    "STATE_SOUTH_CAMEROON"
+   ],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_health_system": 1,
+    "institution_police": 1
+   },
+   "treasury_pct_gdp": -10,
+   "tech_level": 1,
+   "notes": "德属喀麦隆含1911年新喀麦隆；本表两州约230万，其余省份在尼日利亚、博尔努、瓦达伊、乌班吉、刚果、加蓬各州（由别的表给人口），全境约400万。橡胶：南喀麦隆德国种植园在产。"
+  },
+  "GDA": {
+   "literacy": 0.17,
+   "sol_target": 6,
+   "wage_job_share": 0.08,
+   "gdp_gbp_million_1938": 110,
+   "industry_mix": {
+    "iron": 3,
+    "textiles": 10,
+    "food": 65,
+    "consumer_other": 22
+   },
+   "manufacturing_world_share_pct": 0.02,
+   "army_peacetime_personnel": 10000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [
+    "STATE_ZANZIBAR"
+   ],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_health_system": 1,
+    "institution_police": 2
+   },
+   "treasury_pct_gdp": -10,
+   "tech_level": 1,
+   "notes": "德属东非含卢旺达-布隆迪，约940万；没有一战东非战役，人口未受损。橡胶：海岸与乌桑巴拉种植园小规模在产；金：Geita/Lupa 1930年代在采。"
+  },
+  "GSA": {
+   "literacy": 0.35,
+   "sol_target": 10,
+   "wage_job_share": 0.35,
+   "gdp_gbp_million_1938": 22,
+   "industry_mix": {
+    "iron": 5,
+    "food": 55,
+    "consumer_other": 25,
+    "electricity": 5,
+    "tools": 10
+   },
+   "manufacturing_world_share_pct": 0.005,
+   "army_peacetime_personnel": 3000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [
+    "STATE_HEREROLAND"
+   ],
+   "institutions": {
+    "institution_schools": 2,
+    "institution_health_system": 2,
+    "institution_police": 3
+   },
+   "treasury_pct_gdp": -15,
+   "tech_level": 2,
+   "notes": "德国移民持续迁入，德裔约4.5万。楚梅布铅铜矿是主要工业（州表加了铅矿蕴藏）。另有6个省份在博茨瓦纳州（别的表）。"
+  },
+  "GEA": {
+   "literacy": 0.25,
+   "sol_target": 8,
+   "wage_job_share": 0.14,
+   "gdp_gbp_million_1938": 500,
+   "industry_mix": {
+    "coal": 18,
+    "iron": 3,
+    "steel": 4,
+    "tools": 3,
+    "textiles": 28,
+    "food": 24,
+    "chemicals": 4,
+    "engines_machinery": 4,
+    "arms": 2,
+    "shipyards": 3,
+    "electricity": 3,
+    "consumer_other": 12
+   },
+   "manufacturing_world_share_pct": 0.35,
+   "army_peacetime_personnel": 30000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [
+    "STATE_SHANDONG"
+   ],
+   "institutions": {
+    "institution_schools": 2,
+    "institution_health_system": 1,
+    "institution_police": 3
+   },
+   "treasury_pct_gdp": -10,
+   "tech_level": 2,
+   "notes": "德属东亚即山东（不含威海卫）约3900万；没有日本侵华和中原战事，人口略高于史实。青岛—济南—淄博有煤、纺织、啤酒等工业。东亚分舰队的舰只记在GER，青岛是其母港。陆军含德军与华人辅助部队。"
+  },
+  "KUK": {
+   "literacy": 0.97,
+   "sol_target": 15,
+   "wage_job_share": 0.67,
+   "gdp_gbp_million_1938": 800,
+   "industry_mix": {
+    "coal": 4,
+    "iron": 7,
+    "steel": 9,
+    "tools": 6,
+    "textiles": 10,
+    "food": 11,
+    "chemicals": 6,
+    "engines_machinery": 12,
+    "arms": 9,
+    "shipyards": 4,
+    "electricity": 8,
+    "automobiles": 5,
+    "oil": 1,
+    "consumer_other": 12
+   },
+   "manufacturing_world_share_pct": 1.35,
+   "army_peacetime_personnel": 80000,
+   "navy": {
+    "battleship": 6,
+    "carrier": 0,
+    "cruiser": 9,
+    "destroyer": 20,
+    "submarine": 12
+   },
+   "naval_base_states": [
+    "STATE_ISTRIA"
+   ],
+   "institutions": {
+    "institution_schools": 4,
+    "institution_health_system": 3,
+    "institution_social_security": 3,
+    "institution_workplace_safety": 2,
+    "institution_police": 3,
+    "institution_home_affairs": 3
+   },
+   "treasury_pct_gdp": -50,
+   "tech_level": 4,
+   "notes": "大奥地利合众国本部（奥地利各州、斯洛文尼亚、戈里齐亚—的里雅斯特—伊斯特拉、南蒂罗尔德语区）约930万，维也纳约245万。联邦舰队全部记在KUK，母港普拉/的里雅斯特；陆军为联邦常备军中记在本部的部分（六邦合计约48万）。州文化为全州混合值：ISTRIA中KUK部分约意40/斯洛文尼亚33/克罗地亚25，VEN部分（弗留利）约意95；SOUTH_TYROL中KUK部分几乎全为德语人口，VEN部分（特伦蒂诺）几乎全为意大利人。油田：维也纳盆地Zistersdorf 1930年代投产。"
+  },
+  "BOH": {
+   "literacy": 0.96,
+   "sol_target": 14,
+   "wage_job_share": 0.67,
+   "gdp_gbp_million_1938": 880,
+   "industry_mix": {
+    "coal": 14,
+    "iron": 4,
+    "steel": 10,
+    "tools": 6,
+    "textiles": 15,
+    "food": 12,
+    "chemicals": 7,
+    "engines_machinery": 11,
+    "arms": 8,
+    "electricity": 5,
+    "automobiles": 3,
+    "consumer_other": 14
+   },
+   "manufacturing_world_share_pct": 1.9,
+   "army_peacetime_personnel": 60000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 4,
+    "institution_health_system": 3,
+    "institution_social_security": 2,
+    "institution_workplace_safety": 2,
+    "institution_police": 3,
+    "institution_home_affairs": 2
+   },
+   "treasury_pct_gdp": -25,
+   "tech_level": 4,
+   "notes": "波希米亚王国（含摩拉维亚和西里西亚）约1130万，捷克人约2/3、德意志人约3成；帝国工业核心之一（斯柯达、布尔诺兵工）。"
+  },
+  "HUN": {
+   "literacy": 0.84,
+   "sol_target": 11,
+   "wage_job_share": 0.45,
+   "gdp_gbp_million_1938": 1050,
+   "industry_mix": {
+    "coal": 8,
+    "iron": 5,
+    "steel": 7,
+    "tools": 3,
+    "textiles": 12,
+    "food": 28,
+    "chemicals": 5,
+    "engines_machinery": 8,
+    "arms": 5,
+    "electricity": 4,
+    "oil": 1,
+    "automobiles": 1,
+    "consumer_other": 13
+   },
+   "manufacturing_world_share_pct": 1.0,
+   "army_peacetime_personnel": 130000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 3,
+    "institution_health_system": 2,
+    "institution_social_security": 2,
+    "institution_workplace_safety": 1,
+    "institution_police": 3,
+    "institution_home_affairs": 3
+   },
+   "treasury_pct_gdp": -45,
+   "tech_level": 3,
+   "notes": "匈牙利王国按1910年圣冠领地（不含克罗地亚）约2180万，马扎尔化继续推进；陆军相当于匈牙利国防军（Honvéd）。油田：佐洛州Lispe 1937年发现并投产。"
+  },
+  "GAL": {
+   "literacy": 0.68,
+   "sol_target": 9,
+   "wage_job_share": 0.27,
+   "gdp_gbp_million_1938": 310,
+   "industry_mix": {
+    "coal": 14,
+    "iron": 1,
+    "textiles": 10,
+    "food": 35,
+    "chemicals": 8,
+    "oil": 18,
+    "electricity": 3,
+    "consumer_other": 11
+   },
+   "manufacturing_world_share_pct": 0.25,
+   "army_peacetime_personnel": 40000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 2,
+    "institution_health_system": 1,
+    "institution_social_security": 1,
+    "institution_workplace_safety": 1,
+    "institution_police": 2,
+    "institution_home_affairs": 2
+   },
+   "treasury_pct_gdp": -30,
+   "tech_level": 2,
+   "notes": "加利西亚与洛多梅里亚加布科维纳约1060万；没有一战的战场破坏。油田：Borysław（东）和Jasło—Krosno（西）。"
+  },
+  "CRO": {
+   "literacy": 0.72,
+   "sol_target": 10,
+   "wage_job_share": 0.28,
+   "gdp_gbp_million_1938": 135,
+   "industry_mix": {
+    "coal": 6,
+    "textiles": 16,
+    "food": 36,
+    "chemicals": 6,
+    "shipyards": 8,
+    "electricity": 6,
+    "engines_machinery": 4,
+    "consumer_other": 18
+   },
+   "manufacturing_world_share_pct": 0.12,
+   "army_peacetime_personnel": 20000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [
+    "STATE_DALMATIA",
+    "STATE_CROATIA"
+   ],
+   "institutions": {
+    "institution_schools": 2,
+    "institution_health_system": 1,
+    "institution_social_security": 1,
+    "institution_workplace_safety": 1,
+    "institution_police": 2,
+    "institution_home_affairs": 2
+   },
+   "treasury_pct_gdp": -30,
+   "tech_level": 2,
+   "notes": "克罗地亚—斯拉沃尼亚加达尔马提亚约370万，阜姆是出海口。舰队归联邦（记在KUK）。"
+  },
+  "VEN": {
+   "literacy": 0.88,
+   "sol_target": 11,
+   "wage_job_share": 0.47,
+   "gdp_gbp_million_1938": 320,
+   "industry_mix": {
+    "textiles": 28,
+    "food": 22,
+    "chemicals": 10,
+    "engines_machinery": 7,
+    "steel": 3,
+    "shipyards": 6,
+    "electricity": 10,
+    "arms": 2,
+    "consumer_other": 14
+   },
+   "manufacturing_world_share_pct": 0.45,
+   "army_peacetime_personnel": 30000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [
+    "STATE_VENETIA"
+   ],
+   "institutions": {
+    "institution_schools": 3,
+    "institution_health_system": 2,
+    "institution_social_security": 2,
+    "institution_workplace_safety": 2,
+    "institution_police": 3,
+    "institution_home_affairs": 2
+   },
+   "treasury_pct_gdp": -25,
+   "tech_level": 3,
+   "notes": "威尼西亚王国（威尼托、弗留利、特伦蒂诺）约550万；没有一战战场，仍在奥地利关税区内，阿尔卑斯水电和马格拉港工业照史实规模略小。"
+  },
+  "ITA": {
+   "literacy": 0.8,
+   "sol_target": 12,
+   "wage_job_share": 0.53,
+   "gdp_gbp_million_1938": 2600,
+   "industry_mix": {
+    "coal": 1,
+    "iron": 2,
+    "steel": 8,
+    "tools": 5,
+    "textiles": 19,
+    "food": 16,
+    "chemicals": 9,
+    "engines_machinery": 11,
+    "arms": 6,
+    "shipyards": 6,
+    "electricity": 9,
+    "oil": 1,
+    "automobiles": 6,
+    "consumer_other": 11
+   },
+   "manufacturing_world_share_pct": 2.6,
+   "army_peacetime_personnel": 240000,
+   "navy": {
+    "battleship": 6,
+    "carrier": 0,
+    "cruiser": 18,
+    "destroyer": 60,
+    "submarine": 50
+   },
+   "naval_base_states": [
+    "STATE_APULIA",
+    "STATE_PIEDMONT",
+    "STATE_CAMPANIA",
+    "STATE_SICILY"
+   ],
+   "institutions": {
+    "institution_schools": 3,
+    "institution_health_system": 2,
+    "institution_social_security": 2,
+    "institution_workplace_safety": 2,
+    "institution_police": 3,
+    "institution_home_affairs": 2,
+    "institution_colonial_affairs": 3
+   },
+   "treasury_pct_gdp": -60,
+   "tech_level": 4,
+   "notes": "本土约3830万：1936年普查减去仍属奥地利的威尼托、弗留利、特伦蒂诺、尤利亚约690万，加上没有一战损失约200万。没有法西斯政权，军备和自给工业低于史实；海军对手是奥地利。"
+  },
+  "TUN": {
+   "literacy": 0.22,
+   "sol_target": 9,
+   "wage_job_share": 0.3,
+   "gdp_gbp_million_1938": 100,
+   "industry_mix": {
+    "iron": 8,
+    "food": 55,
+    "textiles": 15,
+    "chemicals": 4,
+    "consumer_other": 18
+   },
+   "manufacturing_world_share_pct": 0.04,
+   "army_peacetime_personnel": 12000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [
+    "STATE_TUNISIA"
+   ],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_health_system": 1,
+    "institution_police": 2,
+    "institution_home_affairs": 1
+   },
+   "treasury_pct_gdp": -30,
+   "tech_level": 2,
+   "notes": "意大利保护国约265万，意大利移民约27万（史实法国时代约9万意大利人加10万法国人）。州表加了Djerissa铁矿。"
+  },
+  "LBY": {
+   "literacy": 0.2,
+   "sol_target": 9,
+   "wage_job_share": 0.22,
+   "gdp_gbp_million_1938": 40,
+   "industry_mix": {
+    "food": 60,
+    "textiles": 15,
+    "consumer_other": 25
+   },
+   "manufacturing_world_share_pct": 0.01,
+   "army_peacetime_personnel": 20000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [
+    "STATE_TRIPOLI"
+   ],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_health_system": 1,
+    "institution_police": 3
+   },
+   "treasury_pct_gdp": -10,
+   "tech_level": 2,
+   "notes": "约115万，其中意大利移民约13万；没有法西斯时期的昔兰尼加集中营，本地人口高于史实。1938年尚未发现石油。"
+  },
+  "ERI": {
+   "literacy": 0.12,
+   "sol_target": 7,
+   "wage_job_share": 0.2,
+   "gdp_gbp_million_1938": 16,
+   "industry_mix": {
+    "food": 50,
+    "textiles": 15,
+    "consumer_other": 25,
+    "shipyards": 10
+   },
+   "manufacturing_world_share_pct": 0.005,
+   "army_peacetime_personnel": 10000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [
+    "STATE_ERITREA"
+   ],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_health_system": 1,
+    "institution_police": 2
+   },
+   "treasury_pct_gdp": -10,
+   "tech_level": 1,
+   "notes": "厄立特里亚约65万，意大利人约5万（吞并埃塞俄比亚后的后勤基地）。"
+  },
+  "AOI": {
+   "literacy": 0.05,
+   "sol_target": 6,
+   "wage_job_share": 0.06,
+   "gdp_gbp_million_1938": 130,
+   "industry_mix": {
+    "food": 65,
+    "textiles": 15,
+    "consumer_other": 20
+   },
+   "manufacturing_world_share_pct": 0.02,
+   "army_peacetime_personnel": 55000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 0,
+    "institution_health_system": 0,
+    "institution_police": 2
+   },
+   "treasury_pct_gdp": -20,
+   "tech_level": 1,
+   "notes": "1936年刚吞并的埃塞俄比亚约1150万，占领军含殖民地部队；注意州名与枢纽不一致：STATE_AMHARA实为西南部（季马、锡达莫），STATE_GONDER为北部高原（阿姆哈拉与提格雷）。"
+  },
+  "ITS": {
+   "literacy": 0.05,
+   "sol_target": 6,
+   "wage_job_share": 0.1,
+   "gdp_gbp_million_1938": 14,
+   "industry_mix": {
+    "food": 70,
+    "textiles": 10,
+    "consumer_other": 20
+   },
+   "manufacturing_world_share_pct": 0.003,
+   "army_peacetime_personnel": 6000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [
+    "STATE_SOMALILAND"
+   ],
+   "institutions": {
+    "institution_schools": 0,
+    "institution_health_system": 0,
+    "institution_police": 2
+   },
+   "treasury_pct_gdp": -10,
+   "tech_level": 1,
+   "notes": "意属索马里约110万，朱巴和谢贝利河香蕉种植园。"
+  },
+  "DOD": {
+   "literacy": 0.65,
+   "sol_target": 11,
+   "wage_job_share": 0.35,
+   "gdp_gbp_million_1938": 5,
+   "industry_mix": {
+    "food": 45,
+    "textiles": 10,
+    "shipyards": 10,
+    "consumer_other": 35
+   },
+   "manufacturing_world_share_pct": 0.002,
+   "army_peacetime_personnel": 3000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [
+    "STATE_EAST_AEGEAN_ISLANDS"
+   ],
+   "institutions": {
+    "institution_schools": 2,
+    "institution_health_system": 2,
+    "institution_police": 3
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 2,
+   "notes": "多德卡尼斯约14万；1912年占领后一直不还。"
+  },
+  "IEA": {
+   "literacy": 0.28,
+   "sol_target": 9,
+   "wage_job_share": 0.2,
+   "gdp_gbp_million_1938": 6,
+   "industry_mix": {
+    "food": 45,
+    "textiles": 25,
+    "shipyards": 10,
+    "consumer_other": 20
+   },
+   "manufacturing_world_share_pct": 0.005,
+   "army_peacetime_personnel": 3000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [
+    "STATE_ZHEJIANG"
+   ],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_health_system": 1,
+    "institution_police": 3
+   },
+   "treasury_pct_gdp": -15,
+   "tech_level": 2,
+   "notes": "意属东亚即三门湾，约20万（人口在浙江州的表里）。"
+  },
+  "SCA": {
+   "literacy": 0.99,
+   "sol_target": 15,
+   "wage_job_share": 0.72,
+   "gdp_gbp_million_1938": 1800,
+   "industry_mix": {
+    "coal": 1,
+    "iron": 12,
+    "steel": 6,
+    "tools": 7,
+    "textiles": 8,
+    "food": 18,
+    "chemicals": 6,
+    "engines_machinery": 12,
+    "arms": 3,
+    "shipyards": 9,
+    "electricity": 13,
+    "automobiles": 2,
+    "consumer_other": 18
+   },
+   "manufacturing_world_share_pct": 2.1,
+   "army_peacetime_personnel": 80000,
+   "navy": {
+    "battleship": 4,
+    "carrier": 0,
+    "cruiser": 7,
+    "destroyer": 24,
+    "submarine": 14
+   },
+   "naval_base_states": [
+    "STATE_SVEALAND",
+    "STATE_SCANIA",
+    "STATE_ZEALAND",
+    "STATE_WESTERN_NORWAY",
+    "STATE_UUSIMAA"
+   ],
+   "institutions": {
+    "institution_schools": 5,
+    "institution_health_system": 3,
+    "institution_social_security": 3,
+    "institution_workplace_safety": 3,
+    "institution_police": 2,
+    "institution_home_affairs": 2,
+    "institution_colonial_affairs": 1
+   },
+   "treasury_pct_gdp": -15,
+   "tech_level": 4,
+   "notes": "瑞典、丹麦（不含北石勒苏益格）、挪威、冰岛、芬兰（1743年界，不含维堡一带）合计约1640万。battleship指瑞典式岸防铁甲舰。对俄边境使常备军高于史实四国之和。州表加了Outokumpu铜矿和Boliden金矿。"
+  },
+  "GRN": {
+   "literacy": 0.9,
+   "sol_target": 10,
+   "wage_job_share": 0.25,
+   "gdp_gbp_million_1938": 1,
+   "industry_mix": {
+    "food": 80,
+    "consumer_other": 20
+   },
+   "manufacturing_world_share_pct": 0.0,
+   "army_peacetime_personnel": 50,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 2,
+    "institution_health_system": 2,
+    "institution_police": 1
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 1,
+   "notes": "约1.9万人，渔猎和冰晶石。"
+  },
+  "DWI": {
+   "literacy": 0.82,
+   "sol_target": 10,
+   "wage_job_share": 0.55,
+   "gdp_gbp_million_1938": 1,
+   "industry_mix": {
+    "food": 70,
+    "consumer_other": 30
+   },
+   "manufacturing_world_share_pct": 0.001,
+   "army_peacetime_personnel": 200,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [
+    "STATE_WEST_INDIES"
+   ],
+   "institutions": {
+    "institution_schools": 2,
+    "institution_health_system": 1,
+    "institution_police": 2
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 2,
+   "notes": "圣托马斯、圣克罗伊、圣约翰与圣巴泰勒米合计约2.8万（人口在西印度州的表里）。"
+  },
+  "TUR": {
+   "literacy": 0.4,
+   "sol_target": 9,
+   "wage_job_share": 0.24,
+   "gdp_gbp_million_1938": 1600,
+   "industry_mix": {
+    "coal": 7,
+    "iron": 4,
+    "steel": 4,
+    "tools": 3,
+    "textiles": 25,
+    "food": 27,
+    "chemicals": 4,
+    "engines_machinery": 3,
+    "arms": 6,
+    "shipyards": 2,
+    "electricity": 3,
+    "oil": 7,
+    "consumer_other": 12
+   },
+   "manufacturing_world_share_pct": 0.9,
+   "army_peacetime_personnel": 420000,
+   "navy": {
+    "battleship": 2,
+    "carrier": 0,
+    "cruiser": 4,
+    "destroyer": 18,
+    "submarine": 12
+   },
+   "naval_base_states": [
+    "STATE_EASTERN_THRACE",
+    "STATE_AYDIN",
+    "STATE_CRIMEA",
+    "STATE_BASRA"
+   ],
+   "institutions": {
+    "institution_schools": 2,
+    "institution_health_system": 1,
+    "institution_social_security": 0,
+    "institution_workplace_safety": 1,
+    "institution_police": 3,
+    "institution_home_affairs": 3
+   },
+   "treasury_pct_gdp": -45,
+   "tech_level": 3,
+   "notes": "直辖约6000万（含也门和法尔斯州内约115万）：没有一战、亚美尼亚大屠杀和希土人口交换，安纳托利亚约2000万且亚美尼亚人、希腊人仍在；巴尔干穆斯林没有大规模外迁；含1924年分得的西波斯。油：基尔库克、胡齐斯坦（英国公司按旧油契开采、按吨纳税）、Naft-i-Shah/哈纳金、阿尔巴尼亚Kuçova；铁：Divriği 1938年投产。科威特Burgan 1938年2月才发现、沙特达曼刚出油，均未列入。"
+  },
+  "GRE": {
+   "literacy": 0.64,
+   "sol_target": 10,
+   "wage_job_share": 0.34,
+   "gdp_gbp_million_1938": 115,
+   "industry_mix": {
+    "iron": 3,
+    "textiles": 28,
+    "food": 32,
+    "chemicals": 6,
+    "shipyards": 8,
+    "arms": 3,
+    "electricity": 4,
+    "consumer_other": 16
+   },
+   "manufacturing_world_share_pct": 0.09,
+   "army_peacetime_personnel": 30000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 1,
+    "destroyer": 4,
+    "submarine": 2
+   },
+   "naval_base_states": [
+    "STATE_ATTICA"
+   ],
+   "institutions": {
+    "institution_schools": 3,
+    "institution_health_system": 1,
+    "institution_police": 2,
+    "institution_home_affairs": 1
+   },
+   "treasury_pct_gdp": -60,
+   "tech_level": 2,
+   "notes": "希腊公国限于1829年界线（阿尔塔—沃洛斯线以南）约270万；没有小亚难民，雅典远小于史实。爱奥尼亚群岛仍属英国。"
+  },
+  "SER": {
+   "literacy": 0.52,
+   "sol_target": 9,
+   "wage_job_share": 0.18,
+   "gdp_gbp_million_1938": 75,
+   "industry_mix": {
+    "coal": 6,
+    "iron": 3,
+    "textiles": 16,
+    "food": 45,
+    "arms": 5,
+    "consumer_other": 25
+   },
+   "manufacturing_world_share_pct": 0.05,
+   "army_peacetime_personnel": 35000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 2,
+    "institution_health_system": 1,
+    "institution_police": 2,
+    "institution_home_affairs": 1
+   },
+   "treasury_pct_gdp": -35,
+   "tech_level": 2,
+   "notes": "塞尔维亚公国限于1829年界线（不含尼什）约275万，农业国。"
+  },
+  "WAL": {
+   "literacy": 0.52,
+   "sol_target": 9,
+   "wage_job_share": 0.22,
+   "gdp_gbp_million_1938": 180,
+   "industry_mix": {
+    "coal": 3,
+    "iron": 2,
+    "steel": 3,
+    "textiles": 14,
+    "food": 36,
+    "chemicals": 6,
+    "oil": 24,
+    "engines_machinery": 2,
+    "arms": 2,
+    "consumer_other": 8
+   },
+   "manufacturing_world_share_pct": 0.17,
+   "army_peacetime_personnel": 55000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 2,
+    "institution_health_system": 1,
+    "institution_police": 3,
+    "institution_home_affairs": 2
+   },
+   "treasury_pct_gdp": -30,
+   "tech_level": 2,
+   "notes": "瓦拉几亚约580万；普洛耶什蒂是欧洲最大油田之一（1938年罗马尼亚原油约660万吨）。"
+  },
+  "MOL": {
+   "literacy": 0.5,
+   "sol_target": 9,
+   "wage_job_share": 0.18,
+   "gdp_gbp_million_1938": 130,
+   "industry_mix": {
+    "coal": 1,
+    "textiles": 14,
+    "food": 52,
+    "chemicals": 4,
+    "oil": 6,
+    "consumer_other": 23
+   },
+   "manufacturing_world_share_pct": 0.08,
+   "army_peacetime_personnel": 40000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 2,
+    "institution_health_system": 1,
+    "institution_police": 3,
+    "institution_home_affairs": 2
+   },
+   "treasury_pct_gdp": -30,
+   "tech_level": 2,
+   "notes": "摩尔达维亚含北比萨拉比亚约530万，雅西等地犹太人多。油田：Moinești—Bacău在产。"
+  },
+  "KWT": {
+   "literacy": 0.15,
+   "sol_target": 9,
+   "wage_job_share": 0.45,
+   "gdp_gbp_million_1938": 4,
+   "industry_mix": {
+    "food": 40,
+    "shipyards": 25,
+    "consumer_other": 35
+   },
+   "manufacturing_world_share_pct": 0.0,
+   "army_peacetime_personnel": 1500,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [
+    "STATE_BASRA"
+   ],
+   "institutions": {
+    "institution_police": 1
+   },
+   "treasury_pct_gdp": 10,
+   "tech_level": 2,
+   "notes": "约11万（含哈伊勒州内地块）；采珠、造帆船、转口贸易；油田1938年刚发现尚未开采。"
+  },
+  "JBS": {
+   "literacy": 0.07,
+   "sol_target": 6,
+   "wage_job_share": 0.08,
+   "gdp_gbp_million_1938": 3,
+   "industry_mix": {
+    "food": 60,
+    "textiles": 15,
+    "consumer_other": 25
+   },
+   "manufacturing_world_share_pct": 0.0,
+   "army_peacetime_personnel": 3000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_police": 1
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 1,
+   "notes": "哈伊勒拉希德酋长国约18万。"
+  },
+  "NEJ": {
+   "literacy": 0.08,
+   "sol_target": 6,
+   "wage_job_share": 0.09,
+   "gdp_gbp_million_1938": 13,
+   "industry_mix": {
+    "food": 60,
+    "textiles": 15,
+    "arms": 3,
+    "consumer_other": 22
+   },
+   "manufacturing_world_share_pct": 0.0,
+   "army_peacetime_personnel": 12000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_police": 1,
+    "institution_home_affairs": 1
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 1,
+   "notes": "内志约95万（含布赖代、代赫兰一带和也门州2个省份）；奥斯曼属国，没有美国石油租约。"
+  },
+  "YEM": {
+   "literacy": 0.08,
+   "sol_target": 6,
+   "wage_job_share": 0.1,
+   "gdp_gbp_million_1938": 35,
+   "industry_mix": {
+    "food": 60,
+    "textiles": 18,
+    "consumer_other": 22
+   },
+   "manufacturing_world_share_pct": 0.01,
+   "army_peacetime_personnel": 15000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [
+    "STATE_YEMEN"
+   ],
+   "institutions": {
+    "institution_police": 1,
+    "institution_home_affairs": 1
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 1,
+   "notes": "也门教长国；人口在也门州的表里（YEM部分约215万）。"
+  }
+ },
+ "states": {
+  "STATE_SVEALAND": {
+   "pop_1938": 2300000,
+   "cultures": {
+    "swedish": 0.975,
+    "finnish": 0.018,
+    "ashkenazi": 0.003,
+    "sami": 0.002,
+    "norwegian": 0.002
+   },
+   "religions": {
+    "protestant": 0.985,
+    "jewish": 0.003,
+    "catholic": 0.002,
+    "atheist": 0.01
+   },
+   "urban_share": 0.56
+  },
+  "STATE_GOTALAND": {
+   "pop_1938": 2050000,
+   "cultures": {
+    "swedish": 0.988,
+    "finnish": 0.005,
+    "ashkenazi": 0.003,
+    "danish": 0.002,
+    "norwegian": 0.002
+   },
+   "religions": {
+    "protestant": 0.987,
+    "jewish": 0.003,
+    "atheist": 0.01
+   },
+   "urban_share": 0.4
+  },
+  "STATE_SCANIA": {
+   "pop_1938": 900000,
+   "cultures": {
+    "swedish": 0.975,
+    "danish": 0.018,
+    "ashkenazi": 0.004,
+    "finnish": 0.003
+   },
+   "religions": {
+    "protestant": 0.987,
+    "jewish": 0.004,
+    "catholic": 0.003,
+    "atheist": 0.006
+   },
+   "urban_share": 0.45
+  },
+  "STATE_NORRLAND": {
+   "pop_1938": 1120000,
+   "cultures": {
+    "swedish": 0.94,
+    "finnish": 0.035,
+    "sami": 0.025
+   },
+   "religions": {
+    "protestant": 0.99,
+    "atheist": 0.01
+   },
+   "urban_share": 0.25
+  },
+  "STATE_GOTLAND": {
+   "pop_1938": 58000,
+   "cultures": {
+    "swedish": 1.0
+   },
+   "religions": {
+    "protestant": 0.995,
+    "atheist": 0.005
+   },
+   "urban_share": 0.2
+  },
+  "STATE_JUTLAND": {
+   "pop_1938": 1850000,
+   "cultures": {
+    "danish": 0.99,
+    "north_german": 0.01
+   },
+   "religions": {
+    "protestant": 0.985,
+    "catholic": 0.005,
+    "atheist": 0.01
+   },
+   "urban_share": 0.42
+  },
+  "STATE_ZEALAND": {
+   "pop_1938": 1800000,
+   "cultures": {
+    "danish": 0.97,
+    "swedish": 0.015,
+    "north_german": 0.009,
+    "ashkenazi": 0.006
+   },
+   "religions": {
+    "protestant": 0.975,
+    "catholic": 0.008,
+    "jewish": 0.006,
+    "atheist": 0.011
+   },
+   "urban_share": 0.66
+  },
+  "STATE_WESTERN_NORWAY": {
+   "pop_1938": 840000,
+   "cultures": {
+    "norwegian": 0.997,
+    "danish": 0.003
+   },
+   "religions": {
+    "protestant": 0.99,
+    "catholic": 0.002,
+    "atheist": 0.008
+   },
+   "urban_share": 0.32
+  },
+  "STATE_NORTHERN_NORWAY": {
+   "pop_1938": 720000,
+   "cultures": {
+    "norwegian": 0.915,
+    "sami": 0.06,
+    "finnish": 0.025
+   },
+   "religions": {
+    "protestant": 0.995,
+    "atheist": 0.005
+   },
+   "urban_share": 0.28
+  },
+  "STATE_EASTERN_NORWAY": {
+   "pop_1938": 1400000,
+   "cultures": {
+    "norwegian": 0.982,
+    "swedish": 0.012,
+    "danish": 0.003,
+    "finnish": 0.002,
+    "ashkenazi": 0.001
+   },
+   "religions": {
+    "protestant": 0.975,
+    "catholic": 0.003,
+    "jewish": 0.002,
+    "atheist": 0.02
+   },
+   "urban_share": 0.46
+  },
+  "STATE_ICELAND": {
+   "pop_1938": 119000,
+   "cultures": {
+    "icelandic": 0.99,
+    "danish": 0.01
+   },
+   "religions": {
+    "protestant": 0.995,
+    "atheist": 0.005
+   },
+   "urban_share": 0.45
+  },
+  "STATE_GREENLAND": {
+   "pop_1938": 19000,
+   "cultures": {
+    "inuit": 0.965,
+    "danish": 0.03,
+    "norwegian": 0.005
+   },
+   "religions": {
+    "protestant": 0.99,
+    "animist": 0.01
+   },
+   "urban_share": 0.12
+  },
+  "STATE_UUSIMAA": {
+   "pop_1938": 1620000,
+   "cultures": {
+    "finnish": 0.81,
+    "swedish": 0.185,
+    "russian": 0.003,
+    "ashkenazi": 0.002
+   },
+   "religions": {
+    "protestant": 0.98,
+    "orthodox": 0.008,
+    "jewish": 0.002,
+    "atheist": 0.01
+   },
+   "urban_share": 0.36
+  },
+  "STATE_KUOPIO": {
+   "pop_1938": 630000,
+   "cultures": {
+    "finnish": 0.98,
+    "karelian": 0.012,
+    "swedish": 0.005,
+    "russian": 0.003
+   },
+   "religions": {
+    "protestant": 0.955,
+    "orthodox": 0.04,
+    "atheist": 0.005
+   },
+   "urban_share": 0.12
+  },
+  "STATE_OSTROBOTHNIA": {
+   "pop_1938": 560000,
+   "cultures": {
+    "finnish": 0.7,
+    "swedish": 0.3
+   },
+   "religions": {
+    "protestant": 0.995,
+    "atheist": 0.005
+   },
+   "urban_share": 0.18
+  },
+  "STATE_OULU": {
+   "pop_1938": 430000,
+   "cultures": {
+    "finnish": 0.965,
+    "swedish": 0.02,
+    "sami": 0.015
+   },
+   "religions": {
+    "protestant": 0.985,
+    "orthodox": 0.008,
+    "atheist": 0.007
+   },
+   "urban_share": 0.18
+  },
+  "STATE_ALAND": {
+   "pop_1938": 28000,
+   "cultures": {
+    "swedish": 0.96,
+    "finnish": 0.04
+   },
+   "religions": {
+    "protestant": 0.998,
+    "atheist": 0.002
+   },
+   "urban_share": 0.2
+  },
+  "STATE_ALSACE_LORRAINE": {
+   "pop_1938": 2100000,
+   "cultures": {
+    "alemannic": 0.55,
+    "south_german": 0.15,
+    "french": 0.17,
+    "north_german": 0.11,
+    "ashkenazi": 0.015,
+    "north_italian": 0.005
+   },
+   "religions": {
+    "catholic": 0.755,
+    "protestant": 0.215,
+    "jewish": 0.015,
+    "atheist": 0.015
+   },
+   "urban_share": 0.52
+  },
+  "STATE_POMERANIA": {
+   "pop_1938": 2450000,
+   "cultures": {
+    "north_german": 0.975,
+    "polish": 0.02,
+    "ashkenazi": 0.005
+   },
+   "religions": {
+    "protestant": 0.9,
+    "catholic": 0.075,
+    "jewish": 0.005,
+    "atheist": 0.02
+   },
+   "urban_share": 0.46
+  },
+  "STATE_ELBE": {
+   "pop_1938": 3450000,
+   "cultures": {
+    "north_german": 0.975,
+    "ashkenazi": 0.008,
+    "polish": 0.007,
+    "danish": 0.005,
+    "dutch": 0.005
+   },
+   "religions": {
+    "protestant": 0.83,
+    "catholic": 0.1,
+    "jewish": 0.01,
+    "atheist": 0.06
+   },
+   "urban_share": 0.7
+  },
+  "STATE_WESTPHALIA": {
+   "pop_1938": 5500000,
+   "cultures": {
+    "north_german": 0.94,
+    "polish": 0.05,
+    "dutch": 0.005,
+    "ashkenazi": 0.005
+   },
+   "religions": {
+    "catholic": 0.55,
+    "protestant": 0.41,
+    "jewish": 0.005,
+    "atheist": 0.035
+   },
+   "urban_share": 0.7
+  },
+  "STATE_ANHALT": {
+   "pop_1938": 3550000,
+   "cultures": {
+    "north_german": 0.985,
+    "polish": 0.01,
+    "ashkenazi": 0.005
+   },
+   "religions": {
+    "protestant": 0.88,
+    "catholic": 0.06,
+    "jewish": 0.005,
+    "atheist": 0.055
+   },
+   "urban_share": 0.56
+  },
+  "STATE_RHINELAND": {
+   "pop_1938": 3700000,
+   "cultures": {
+    "north_german": 0.55,
+    "south_german": 0.43,
+    "french": 0.01,
+    "ashkenazi": 0.01
+   },
+   "religions": {
+    "catholic": 0.62,
+    "protestant": 0.35,
+    "jewish": 0.01,
+    "atheist": 0.02
+   },
+   "urban_share": 0.57
+  },
+  "STATE_NORTH_RHINE": {
+   "pop_1938": 3000000,
+   "cultures": {
+    "north_german": 0.975,
+    "polish": 0.01,
+    "wallonian": 0.008,
+    "ashkenazi": 0.007
+   },
+   "religions": {
+    "catholic": 0.77,
+    "protestant": 0.19,
+    "jewish": 0.01,
+    "atheist": 0.03
+   },
+   "urban_share": 0.76
+  },
+  "STATE_BRANDENBURG": {
+   "pop_1938": 8100000,
+   "cultures": {
+    "north_german": 0.955,
+    "polish": 0.015,
+    "sorb": 0.006,
+    "ashkenazi": 0.022,
+    "czech": 0.002
+   },
+   "religions": {
+    "protestant": 0.8,
+    "catholic": 0.1,
+    "jewish": 0.022,
+    "atheist": 0.078
+   },
+   "urban_share": 0.78
+  },
+  "STATE_SCHLESWIG_HOLSTEIN": {
+   "pop_1938": 1900000,
+   "cultures": {
+    "north_german": 0.92,
+    "danish": 0.075,
+    "polish": 0.003,
+    "ashkenazi": 0.002
+   },
+   "religions": {
+    "protestant": 0.94,
+    "catholic": 0.04,
+    "jewish": 0.002,
+    "atheist": 0.018
+   },
+   "urban_share": 0.55
+  },
+  "STATE_WURTTEMBERG": {
+   "pop_1938": 3200000,
+   "cultures": {
+    "south_german": 0.985,
+    "north_german": 0.005,
+    "north_italian": 0.005,
+    "ashkenazi": 0.005
+   },
+   "religions": {
+    "protestant": 0.67,
+    "catholic": 0.31,
+    "jewish": 0.005,
+    "atheist": 0.015
+   },
+   "urban_share": 0.5
+  },
+  "STATE_BADEN": {
+   "pop_1938": 2250000,
+   "cultures": {
+    "south_german": 0.9,
+    "alemannic": 0.085,
+    "ashkenazi": 0.01,
+    "north_italian": 0.005
+   },
+   "religions": {
+    "catholic": 0.6,
+    "protestant": 0.37,
+    "jewish": 0.01,
+    "atheist": 0.02
+   },
+   "urban_share": 0.5
+  },
+  "STATE_HANNOVER": {
+   "pop_1938": 4000000,
+   "cultures": {
+    "north_german": 0.985,
+    "dutch": 0.008,
+    "ashkenazi": 0.005,
+    "polish": 0.002
+   },
+   "religions": {
+    "protestant": 0.74,
+    "catholic": 0.23,
+    "jewish": 0.006,
+    "atheist": 0.024
+   },
+   "urban_share": 0.5
+  },
+  "STATE_BRUNSWICK": {
+   "pop_1938": 1300000,
+   "cultures": {
+    "north_german": 0.99,
+    "polish": 0.005,
+    "ashkenazi": 0.005
+   },
+   "religions": {
+    "protestant": 0.86,
+    "catholic": 0.1,
+    "jewish": 0.005,
+    "atheist": 0.035
+   },
+   "urban_share": 0.52
+  },
+  "STATE_BAVARIA": {
+   "pop_1938": 4750000,
+   "cultures": {
+    "south_german": 0.985,
+    "north_german": 0.008,
+    "ashkenazi": 0.005,
+    "czech": 0.002
+   },
+   "religions": {
+    "catholic": 0.86,
+    "protestant": 0.12,
+    "jewish": 0.006,
+    "atheist": 0.014
+   },
+   "urban_share": 0.48
+  },
+  "STATE_FRANCONIA": {
+   "pop_1938": 2900000,
+   "cultures": {
+    "south_german": 0.99,
+    "ashkenazi": 0.008,
+    "czech": 0.002
+   },
+   "religions": {
+    "catholic": 0.51,
+    "protestant": 0.47,
+    "jewish": 0.01,
+    "atheist": 0.01
+   },
+   "urban_share": 0.48
+  },
+  "STATE_SAXONY": {
+   "pop_1938": 8200000,
+   "cultures": {
+    "north_german": 0.975,
+    "sorb": 0.012,
+    "ashkenazi": 0.006,
+    "polish": 0.004,
+    "czech": 0.003
+   },
+   "religions": {
+    "protestant": 0.89,
+    "catholic": 0.05,
+    "jewish": 0.006,
+    "atheist": 0.054
+   },
+   "urban_share": 0.66
+  },
+  "STATE_HESSE": {
+   "pop_1938": 4400000,
+   "cultures": {
+    "north_german": 0.7,
+    "south_german": 0.285,
+    "ashkenazi": 0.013,
+    "french": 0.002
+   },
+   "religions": {
+    "protestant": 0.64,
+    "catholic": 0.33,
+    "jewish": 0.015,
+    "atheist": 0.015
+   },
+   "urban_share": 0.56
+  },
+  "STATE_MECKLENBURG": {
+   "pop_1938": 960000,
+   "cultures": {
+    "north_german": 0.985,
+    "polish": 0.01,
+    "ashkenazi": 0.005
+   },
+   "religions": {
+    "protestant": 0.94,
+    "catholic": 0.04,
+    "jewish": 0.005,
+    "atheist": 0.015
+   },
+   "urban_share": 0.4
+  },
+  "STATE_RUHR": {
+   "pop_1938": 4000000,
+   "cultures": {
+    "north_german": 0.945,
+    "polish": 0.04,
+    "dutch": 0.008,
+    "ashkenazi": 0.007
+   },
+   "religions": {
+    "catholic": 0.5,
+    "protestant": 0.44,
+    "jewish": 0.01,
+    "atheist": 0.05
+   },
+   "urban_share": 0.85
+  },
+  "STATE_LOWER_SILESIA": {
+   "pop_1938": 3500000,
+   "cultures": {
+    "north_german": 0.955,
+    "polish": 0.025,
+    "sorb": 0.008,
+    "ashkenazi": 0.007,
+    "czech": 0.005
+   },
+   "religions": {
+    "protestant": 0.63,
+    "catholic": 0.34,
+    "jewish": 0.01,
+    "atheist": 0.02
+   },
+   "urban_share": 0.52
+  },
+  "STATE_UPPER_SILESIA": {
+   "pop_1938": 2850000,
+   "cultures": {
+    "polish": 0.53,
+    "north_german": 0.455,
+    "czech": 0.008,
+    "ashkenazi": 0.007
+   },
+   "religions": {
+    "catholic": 0.9,
+    "protestant": 0.085,
+    "jewish": 0.01,
+    "atheist": 0.005
+   },
+   "urban_share": 0.55
+  },
+  "STATE_WEST_PRUSSIA": {
+   "pop_1938": 2050000,
+   "cultures": {
+    "north_german": 0.61,
+    "polish": 0.382,
+    "ashkenazi": 0.008
+   },
+   "religions": {
+    "catholic": 0.5,
+    "protestant": 0.48,
+    "jewish": 0.01,
+    "atheist": 0.01
+   },
+   "urban_share": 0.44
+  },
+  "STATE_EAST_PRUSSIA": {
+   "pop_1938": 2550000,
+   "cultures": {
+    "north_german": 0.89,
+    "polish": 0.065,
+    "lithuanian": 0.04,
+    "ashkenazi": 0.005
+   },
+   "religions": {
+    "protestant": 0.82,
+    "catholic": 0.16,
+    "jewish": 0.005,
+    "atheist": 0.015
+   },
+   "urban_share": 0.36
+  },
+  "STATE_POSEN": {
+   "pop_1938": 2350000,
+   "cultures": {
+    "polish": 0.64,
+    "north_german": 0.347,
+    "ashkenazi": 0.013
+   },
+   "religions": {
+    "catholic": 0.67,
+    "protestant": 0.312,
+    "jewish": 0.013,
+    "atheist": 0.005
+   },
+   "urban_share": 0.36
+  },
+  "STATE_AUSTRIA": {
+   "pop_1938": 4950000,
+   "cultures": {
+    "south_german": 0.898,
+    "czech": 0.045,
+    "ashkenazi": 0.035,
+    "hungarian": 0.008,
+    "polish": 0.005,
+    "slovak": 0.004,
+    "croat": 0.003,
+    "slovene": 0.002
+   },
+   "religions": {
+    "catholic": 0.875,
+    "protestant": 0.04,
+    "jewish": 0.042,
+    "atheist": 0.04,
+    "orthodox": 0.003
+   },
+   "urban_share": 0.66
+  },
+  "STATE_STYRIA": {
+   "pop_1938": 1550000,
+   "cultures": {
+    "south_german": 0.97,
+    "slovene": 0.02,
+    "hungarian": 0.004,
+    "ashkenazi": 0.003,
+    "croat": 0.003
+   },
+   "religions": {
+    "catholic": 0.93,
+    "protestant": 0.055,
+    "jewish": 0.003,
+    "atheist": 0.012
+   },
+   "urban_share": 0.36
+  },
+  "STATE_TYROL": {
+   "pop_1938": 820000,
+   "cultures": {
+    "south_german": 0.9,
+    "alemannic": 0.09,
+    "north_italian": 0.008,
+    "ashkenazi": 0.002
+   },
+   "religions": {
+    "catholic": 0.97,
+    "protestant": 0.022,
+    "jewish": 0.003,
+    "atheist": 0.005
+   },
+   "urban_share": 0.33
+  },
+  "STATE_SOUTH_TYROL": {
+   "pop_1938": 680000,
+   "by_owner": {
+    "KUK": 270000,
+    "VEN": 410000
+   },
+   "cultures": {
+    "north_italian": 0.6,
+    "south_german": 0.4
+   },
+   "religions": {
+    "catholic": 0.993,
+    "protestant": 0.003,
+    "jewish": 0.001,
+    "atheist": 0.003
+   },
+   "urban_share": 0.28
+  },
+  "STATE_SLOVENIA": {
+   "pop_1938": 1220000,
+   "cultures": {
+    "slovene": 0.955,
+    "south_german": 0.035,
+    "croat": 0.008,
+    "ashkenazi": 0.002
+   },
+   "religions": {
+    "catholic": 0.975,
+    "protestant": 0.018,
+    "orthodox": 0.005,
+    "jewish": 0.002
+   },
+   "urban_share": 0.23
+  },
+  "STATE_ISTRIA": {
+   "pop_1938": 1580000,
+   "by_owner": {
+    "KUK": 1030000,
+    "VEN": 550000
+   },
+   "cultures": {
+    "north_italian": 0.59,
+    "slovene": 0.23,
+    "croat": 0.16,
+    "south_german": 0.015,
+    "ashkenazi": 0.005
+   },
+   "religions": {
+    "catholic": 0.98,
+    "jewish": 0.006,
+    "orthodox": 0.004,
+    "atheist": 0.01
+   },
+   "urban_share": 0.45
+  },
+  "STATE_VENETIA": {
+   "pop_1938": 4500000,
+   "cultures": {
+    "north_italian": 0.993,
+    "south_german": 0.004,
+    "slovene": 0.002,
+    "ashkenazi": 0.001
+   },
+   "religions": {
+    "catholic": 0.99,
+    "jewish": 0.002,
+    "atheist": 0.008
+   },
+   "urban_share": 0.38
+  },
+  "STATE_BOHEMIA": {
+   "pop_1938": 7450000,
+   "cultures": {
+    "czech": 0.66,
+    "south_german": 0.326,
+    "ashkenazi": 0.01,
+    "slovak": 0.003,
+    "polish": 0.001
+   },
+   "religions": {
+    "catholic": 0.85,
+    "protestant": 0.055,
+    "jewish": 0.012,
+    "atheist": 0.083
+   },
+   "urban_share": 0.52
+  },
+  "STATE_MORAVIA": {
+   "pop_1938": 3850000,
+   "cultures": {
+    "czech": 0.718,
+    "south_german": 0.222,
+    "polish": 0.045,
+    "ashkenazi": 0.012,
+    "slovak": 0.003
+   },
+   "religions": {
+    "catholic": 0.9,
+    "protestant": 0.045,
+    "jewish": 0.015,
+    "atheist": 0.04
+   },
+   "urban_share": 0.46
+  },
+  "STATE_WEST_GALICIA": {
+   "pop_1938": 3850000,
+   "cultures": {
+    "polish": 0.905,
+    "ashkenazi": 0.08,
+    "ukrainian": 0.01,
+    "south_german": 0.005
+   },
+   "religions": {
+    "catholic": 0.91,
+    "jewish": 0.085,
+    "protestant": 0.005
+   },
+   "urban_share": 0.24
+  },
+  "STATE_EAST_GALICIA": {
+   "pop_1938": 5800000,
+   "cultures": {
+    "ukrainian": 0.6,
+    "polish": 0.285,
+    "ashkenazi": 0.11,
+    "south_german": 0.005
+   },
+   "religions": {
+    "catholic": 0.875,
+    "jewish": 0.12,
+    "protestant": 0.004,
+    "orthodox": 0.001
+   },
+   "urban_share": 0.21
+  },
+  "STATE_BUKOVINA": {
+   "pop_1938": 960000,
+   "cultures": {
+    "ukrainian": 0.39,
+    "romanian": 0.36,
+    "ashkenazi": 0.12,
+    "south_german": 0.08,
+    "polish": 0.04,
+    "hungarian": 0.01
+   },
+   "religions": {
+    "orthodox": 0.69,
+    "catholic": 0.15,
+    "jewish": 0.12,
+    "protestant": 0.04
+   },
+   "urban_share": 0.23
+  },
+  "STATE_CENTRAL_HUNGARY": {
+   "pop_1938": 4900000,
+   "cultures": {
+    "hungarian": 0.89,
+    "south_german": 0.038,
+    "ashkenazi": 0.035,
+    "slovak": 0.027,
+    "romanian": 0.005,
+    "serb": 0.005
+   },
+   "religions": {
+    "catholic": 0.62,
+    "protestant": 0.29,
+    "jewish": 0.078,
+    "orthodox": 0.012
+   },
+   "urban_share": 0.6
+  },
+  "STATE_BEKES": {
+   "pop_1938": 2500000,
+   "cultures": {
+    "hungarian": 0.62,
+    "romanian": 0.3,
+    "south_german": 0.035,
+    "ashkenazi": 0.025,
+    "ukrainian": 0.01,
+    "slovak": 0.01
+   },
+   "religions": {
+    "protestant": 0.37,
+    "catholic": 0.3,
+    "orthodox": 0.26,
+    "jewish": 0.07
+   },
+   "urban_share": 0.3
+  },
+  "STATE_TRANSDANUBIA": {
+   "pop_1938": 3400000,
+   "cultures": {
+    "hungarian": 0.805,
+    "south_german": 0.13,
+    "croat": 0.04,
+    "slovene": 0.01,
+    "slovak": 0.008,
+    "ashkenazi": 0.007
+   },
+   "religions": {
+    "catholic": 0.76,
+    "protestant": 0.195,
+    "jewish": 0.04,
+    "orthodox": 0.005
+   },
+   "urban_share": 0.31
+  },
+  "STATE_DELVIDEK": {
+   "pop_1938": 1600000,
+   "cultures": {
+    "hungarian": 0.37,
+    "serb": 0.3,
+    "south_german": 0.23,
+    "croat": 0.045,
+    "slovak": 0.03,
+    "romanian": 0.015,
+    "ashkenazi": 0.01
+   },
+   "religions": {
+    "catholic": 0.56,
+    "orthodox": 0.31,
+    "protestant": 0.11,
+    "jewish": 0.02
+   },
+   "urban_share": 0.33
+  },
+  "STATE_BANAT": {
+   "pop_1938": 1100000,
+   "cultures": {
+    "romanian": 0.5,
+    "south_german": 0.24,
+    "hungarian": 0.14,
+    "serb": 0.085,
+    "bulgarian": 0.01,
+    "czech": 0.008,
+    "slovak": 0.007,
+    "ashkenazi": 0.01
+   },
+   "religions": {
+    "orthodox": 0.57,
+    "catholic": 0.34,
+    "protestant": 0.062,
+    "jewish": 0.028
+   },
+   "urban_share": 0.29
+  },
+  "STATE_SLOVAKIA": {
+   "pop_1938": 3700000,
+   "cultures": {
+    "slovak": 0.635,
+    "hungarian": 0.28,
+    "south_german": 0.05,
+    "ukrainian": 0.02,
+    "ashkenazi": 0.012,
+    "czech": 0.003
+   },
+   "religions": {
+    "catholic": 0.78,
+    "protestant": 0.16,
+    "jewish": 0.045,
+    "orthodox": 0.015
+   },
+   "urban_share": 0.27
+  },
+  "STATE_RUTHENIA": {
+   "pop_1938": 850000,
+   "cultures": {
+    "ukrainian": 0.58,
+    "hungarian": 0.23,
+    "ashkenazi": 0.14,
+    "romanian": 0.03,
+    "south_german": 0.015,
+    "slovak": 0.005
+   },
+   "religions": {
+    "catholic": 0.71,
+    "jewish": 0.14,
+    "protestant": 0.1,
+    "orthodox": 0.05
+   },
+   "urban_share": 0.18
+  },
+  "STATE_SOUTHERN_TRANSYLVANIA": {
+   "pop_1938": 1600000,
+   "cultures": {
+    "romanian": 0.655,
+    "hungarian": 0.165,
+    "south_german": 0.12,
+    "szekely": 0.04,
+    "ashkenazi": 0.02
+   },
+   "religions": {
+    "orthodox": 0.52,
+    "catholic": 0.24,
+    "protestant": 0.22,
+    "jewish": 0.02
+   },
+   "urban_share": 0.24
+  },
+  "STATE_NORTHERN_TRANSYLVANIA": {
+   "pop_1938": 2200000,
+   "cultures": {
+    "romanian": 0.515,
+    "hungarian": 0.215,
+    "szekely": 0.18,
+    "south_german": 0.055,
+    "ashkenazi": 0.035
+   },
+   "religions": {
+    "catholic": 0.36,
+    "orthodox": 0.29,
+    "protestant": 0.31,
+    "jewish": 0.04
+   },
+   "urban_share": 0.22
+  },
+  "STATE_DALMATIA": {
+   "pop_1938": 750000,
+   "cultures": {
+    "croat": 0.8,
+    "serb": 0.17,
+    "north_italian": 0.027,
+    "sephardic": 0.003
+   },
+   "religions": {
+    "catholic": 0.823,
+    "orthodox": 0.17,
+    "sunni": 0.005,
+    "jewish": 0.002
+   },
+   "urban_share": 0.2
+  },
+  "STATE_CROATIA": {
+   "pop_1938": 1750000,
+   "cultures": {
+    "croat": 0.755,
+    "serb": 0.185,
+    "south_german": 0.02,
+    "hungarian": 0.02,
+    "slovene": 0.01,
+    "ashkenazi": 0.008,
+    "czech": 0.002
+   },
+   "religions": {
+    "catholic": 0.8,
+    "orthodox": 0.185,
+    "jewish": 0.01,
+    "protestant": 0.005
+   },
+   "urban_share": 0.27
+  },
+  "STATE_SLAVONIA": {
+   "pop_1938": 1200000,
+   "cultures": {
+    "croat": 0.62,
+    "serb": 0.23,
+    "south_german": 0.085,
+    "hungarian": 0.05,
+    "czech": 0.008,
+    "ashkenazi": 0.007
+   },
+   "religions": {
+    "catholic": 0.74,
+    "orthodox": 0.23,
+    "protestant": 0.02,
+    "jewish": 0.01
+   },
+   "urban_share": 0.2
+  },
+  "STATE_LOMBARDY": {
+   "pop_1938": 5900000,
+   "cultures": {
+    "north_italian": 0.993,
+    "south_italian": 0.005,
+    "ashkenazi": 0.002
+   },
+   "religions": {
+    "catholic": 0.993,
+    "protestant": 0.002,
+    "jewish": 0.002,
+    "atheist": 0.003
+   },
+   "urban_share": 0.55
+  },
+  "STATE_PIEDMONT": {
+   "pop_1938": 5150000,
+   "cultures": {
+    "north_italian": 0.976,
+    "francoprovencal": 0.015,
+    "french": 0.005,
+    "south_italian": 0.002,
+    "ashkenazi": 0.002
+   },
+   "religions": {
+    "catholic": 0.98,
+    "protestant": 0.012,
+    "jewish": 0.003,
+    "atheist": 0.005
+   },
+   "urban_share": 0.52
+  },
+  "STATE_SARDINIA": {
+   "pop_1938": 1050000,
+   "cultures": {
+    "south_italian": 0.99,
+    "catalan": 0.01
+   },
+   "religions": {
+    "catholic": 0.998,
+    "atheist": 0.002
+   },
+   "urban_share": 0.28
+  },
+  "STATE_UMBRIA": {
+   "pop_1938": 2080000,
+   "cultures": {
+    "south_italian": 0.999,
+    "sephardic": 0.001
+   },
+   "religions": {
+    "catholic": 0.99,
+    "jewish": 0.001,
+    "atheist": 0.009
+   },
+   "urban_share": 0.3
+  },
+  "STATE_CAMPANIA": {
+   "pop_1938": 4150000,
+   "cultures": {
+    "south_italian": 0.999,
+    "sephardic": 0.001
+   },
+   "religions": {
+    "catholic": 0.996,
+    "jewish": 0.001,
+    "atheist": 0.003
+   },
+   "urban_share": 0.46
+  },
+  "STATE_CALABRIA": {
+   "pop_1938": 2000000,
+   "cultures": {
+    "south_italian": 0.97,
+    "albanian": 0.025,
+    "greek": 0.005
+   },
+   "religions": {
+    "catholic": 0.998,
+    "protestant": 0.002
+   },
+   "urban_share": 0.22
+  },
+  "STATE_APULIA": {
+   "pop_1938": 2750000,
+   "cultures": {
+    "south_italian": 0.992,
+    "albanian": 0.004,
+    "greek": 0.004
+   },
+   "religions": {
+    "catholic": 0.997,
+    "orthodox": 0.003
+   },
+   "urban_share": 0.46
+  },
+  "STATE_ABRUZZO": {
+   "pop_1938": 1650000,
+   "cultures": {
+    "south_italian": 1.0
+   },
+   "religions": {
+    "catholic": 0.998,
+    "protestant": 0.002
+   },
+   "urban_share": 0.2
+  },
+  "STATE_EMILIA": {
+   "pop_1938": 2200000,
+   "cultures": {
+    "north_italian": 0.998,
+    "ashkenazi": 0.002
+   },
+   "religions": {
+    "catholic": 0.99,
+    "jewish": 0.002,
+    "atheist": 0.008
+   },
+   "urban_share": 0.35
+  },
+  "STATE_TUSCANY": {
+   "pop_1938": 2550000,
+   "cultures": {
+    "north_italian": 0.995,
+    "sephardic": 0.005
+   },
+   "religions": {
+    "catholic": 0.979,
+    "jewish": 0.005,
+    "protestant": 0.001,
+    "atheist": 0.015
+   },
+   "urban_share": 0.45
+  },
+  "STATE_ROMAGNA": {
+   "pop_1938": 1950000,
+   "cultures": {
+    "north_italian": 0.996,
+    "ashkenazi": 0.004
+   },
+   "religions": {
+    "catholic": 0.975,
+    "jewish": 0.004,
+    "atheist": 0.021
+   },
+   "urban_share": 0.4
+  },
+  "STATE_LAZIO": {
+   "pop_1938": 2700000,
+   "cultures": {
+    "south_italian": 0.958,
+    "north_italian": 0.035,
+    "sephardic": 0.007
+   },
+   "religions": {
+    "catholic": 0.984,
+    "jewish": 0.007,
+    "protestant": 0.002,
+    "atheist": 0.007
+   },
+   "urban_share": 0.62
+  },
+  "STATE_SICILY": {
+   "pop_1938": 4150000,
+   "cultures": {
+    "south_italian": 0.992,
+    "albanian": 0.006,
+    "greek": 0.002
+   },
+   "religions": {
+    "catholic": 0.997,
+    "protestant": 0.002,
+    "atheist": 0.001
+   },
+   "urban_share": 0.46
+  },
+  "STATE_EASTERN_THRACE": {
+   "pop_1938": 2400000,
+   "cultures": {
+    "turkish": 0.63,
+    "greek": 0.18,
+    "armenian": 0.08,
+    "sephardic": 0.035,
+    "bulgarian": 0.03,
+    "mashriqi": 0.015,
+    "albanian": 0.015,
+    "circassian": 0.008,
+    "north_italian": 0.004,
+    "french": 0.003
+   },
+   "religions": {
+    "sunni": 0.668,
+    "orthodox": 0.22,
+    "oriental_orthodox": 0.065,
+    "jewish": 0.037,
+    "catholic": 0.008,
+    "protestant": 0.002
+   },
+   "urban_share": 0.72
+  },
+  "STATE_DOBRUDJA": {
+   "pop_1938": 850000,
+   "cultures": {
+    "romanian": 0.3,
+    "bulgarian": 0.3,
+    "turkish": 0.24,
+    "crimean_tatar": 0.07,
+    "ukrainian": 0.04,
+    "greek": 0.025,
+    "russian": 0.02,
+    "east_german": 0.005
+   },
+   "religions": {
+    "orthodox": 0.66,
+    "sunni": 0.32,
+    "jewish": 0.008,
+    "catholic": 0.008,
+    "protestant": 0.004
+   },
+   "urban_share": 0.22
+  },
+  "STATE_ALBANIA": {
+   "pop_1938": 1300000,
+   "cultures": {
+    "albanian": 0.93,
+    "greek": 0.06,
+    "romanian": 0.01
+   },
+   "religions": {
+    "sunni": 0.68,
+    "orthodox": 0.21,
+    "catholic": 0.11
+   },
+   "urban_share": 0.17
+  },
+  "STATE_BOSNIA": {
+   "pop_1938": 2450000,
+   "cultures": {
+    "serb": 0.43,
+    "bosniak": 0.33,
+    "croat": 0.22,
+    "turkish": 0.01,
+    "sephardic": 0.008,
+    "albanian": 0.002
+   },
+   "religions": {
+    "orthodox": 0.43,
+    "sunni": 0.346,
+    "catholic": 0.214,
+    "jewish": 0.008,
+    "protestant": 0.002
+   },
+   "urban_share": 0.16
+  },
+  "STATE_NORTHERN_THRACE": {
+   "pop_1938": 2200000,
+   "cultures": {
+    "bulgarian": 0.69,
+    "turkish": 0.235,
+    "greek": 0.055,
+    "armenian": 0.01,
+    "sephardic": 0.01
+   },
+   "religions": {
+    "orthodox": 0.73,
+    "sunni": 0.25,
+    "jewish": 0.01,
+    "oriental_orthodox": 0.007,
+    "catholic": 0.003
+   },
+   "urban_share": 0.23
+  },
+  "STATE_BULGARIA": {
+   "pop_1938": 4400000,
+   "cultures": {
+    "bulgarian": 0.762,
+    "turkish": 0.19,
+    "greek": 0.01,
+    "romanian": 0.01,
+    "sephardic": 0.008,
+    "crimean_tatar": 0.008,
+    "armenian": 0.006,
+    "circassian": 0.006
+   },
+   "religions": {
+    "orthodox": 0.75,
+    "sunni": 0.235,
+    "jewish": 0.008,
+    "oriental_orthodox": 0.005,
+    "catholic": 0.002
+   },
+   "urban_share": 0.22
+  },
+  "STATE_MONTENEGRO": {
+   "pop_1938": 450000,
+   "cultures": {
+    "serb": 0.77,
+    "bosniak": 0.11,
+    "albanian": 0.1,
+    "croat": 0.02
+   },
+   "religions": {
+    "orthodox": 0.72,
+    "sunni": 0.23,
+    "catholic": 0.05
+   },
+   "urban_share": 0.14
+  },
+  "STATE_KOSOVO": {
+   "pop_1938": 750000,
+   "cultures": {
+    "albanian": 0.65,
+    "serb": 0.22,
+    "turkish": 0.08,
+    "bosniak": 0.04,
+    "romanian": 0.01
+   },
+   "religions": {
+    "sunni": 0.74,
+    "orthodox": 0.22,
+    "catholic": 0.04
+   },
+   "urban_share": 0.16
+  },
+  "STATE_CRETE": {
+   "pop_1938": 420000,
+   "cultures": {
+    "greek": 0.73,
+    "turkish": 0.265,
+    "north_italian": 0.005
+   },
+   "religions": {
+    "orthodox": 0.73,
+    "sunni": 0.265,
+    "catholic": 0.003,
+    "jewish": 0.002
+   },
+   "urban_share": 0.24
+  },
+  "STATE_WEST_AEGEAN_ISLANDS": {
+   "pop_1938": 130000,
+   "cultures": {
+    "greek": 0.995,
+    "north_italian": 0.005
+   },
+   "religions": {
+    "orthodox": 0.96,
+    "catholic": 0.04
+   },
+   "urban_share": 0.25
+  },
+  "STATE_EAST_AEGEAN_ISLANDS": {
+   "pop_1938": 450000,
+   "by_owner": {
+    "TUR": 310000,
+    "DOD": 140000
+   },
+   "cultures": {
+    "greek": 0.86,
+    "turkish": 0.1,
+    "south_italian": 0.02,
+    "north_italian": 0.01,
+    "sephardic": 0.01
+   },
+   "religions": {
+    "orthodox": 0.86,
+    "sunni": 0.1,
+    "catholic": 0.03,
+    "jewish": 0.01
+   },
+   "urban_share": 0.28
+  },
+  "STATE_SKOPIA": {
+   "pop_1938": 1100000,
+   "cultures": {
+    "bulgarian": 0.47,
+    "albanian": 0.23,
+    "turkish": 0.19,
+    "serb": 0.07,
+    "romanian": 0.02,
+    "sephardic": 0.012,
+    "greek": 0.008
+   },
+   "religions": {
+    "orthodox": 0.55,
+    "sunni": 0.43,
+    "jewish": 0.012,
+    "catholic": 0.008
+   },
+   "urban_share": 0.21
+  },
+  "STATE_MACEDONIA": {
+   "pop_1938": 1500000,
+   "cultures": {
+    "greek": 0.44,
+    "bulgarian": 0.24,
+    "turkish": 0.22,
+    "sephardic": 0.07,
+    "romanian": 0.02,
+    "albanian": 0.01
+   },
+   "religions": {
+    "orthodox": 0.66,
+    "sunni": 0.265,
+    "jewish": 0.07,
+    "catholic": 0.005
+   },
+   "urban_share": 0.36
+  },
+  "STATE_WESTERN_THRACE": {
+   "pop_1938": 750000,
+   "cultures": {
+    "greek": 0.42,
+    "turkish": 0.33,
+    "bulgarian": 0.24,
+    "sephardic": 0.008,
+    "armenian": 0.002
+   },
+   "religions": {
+    "orthodox": 0.62,
+    "sunni": 0.37,
+    "jewish": 0.008,
+    "oriental_orthodox": 0.002
+   },
+   "urban_share": 0.24
+  },
+  "STATE_WESTERN_SERBIA": {
+   "pop_1938": 2450000,
+   "by_owner": {
+    "SER": 2200000,
+    "TUR": 250000
+   },
+   "cultures": {
+    "serb": 0.91,
+    "bosniak": 0.06,
+    "romanian": 0.01,
+    "sephardic": 0.008,
+    "albanian": 0.005,
+    "ashkenazi": 0.004,
+    "hungarian": 0.003
+   },
+   "religions": {
+    "orthodox": 0.92,
+    "sunni": 0.065,
+    "jewish": 0.01,
+    "catholic": 0.005
+   },
+   "urban_share": 0.18
+  },
+  "STATE_EASTERN_SERBIA": {
+   "pop_1938": 1450000,
+   "by_owner": {
+    "SER": 550000,
+    "TUR": 900000
+   },
+   "cultures": {
+    "serb": 0.78,
+    "albanian": 0.1,
+    "romanian": 0.07,
+    "turkish": 0.04,
+    "bulgarian": 0.01
+   },
+   "religions": {
+    "orthodox": 0.85,
+    "sunni": 0.14,
+    "catholic": 0.007,
+    "jewish": 0.003
+   },
+   "urban_share": 0.17
+  },
+  "STATE_ATTICA": {
+   "pop_1938": 1300000,
+   "cultures": {
+    "greek": 0.975,
+    "albanian": 0.02,
+    "sephardic": 0.002,
+    "north_italian": 0.003
+   },
+   "religions": {
+    "orthodox": 0.985,
+    "catholic": 0.008,
+    "jewish": 0.003,
+    "protestant": 0.002,
+    "atheist": 0.002
+   },
+   "urban_share": 0.46
+  },
+  "STATE_THESSALIA": {
+   "pop_1938": 1100000,
+   "by_owner": {
+    "GRE": 380000,
+    "TUR": 720000
+   },
+   "cultures": {
+    "greek": 0.88,
+    "albanian": 0.06,
+    "romanian": 0.03,
+    "turkish": 0.03
+   },
+   "religions": {
+    "orthodox": 0.94,
+    "sunni": 0.055,
+    "jewish": 0.005
+   },
+   "urban_share": 0.2
+  },
+  "STATE_PELOPONNESE": {
+   "pop_1938": 1330000,
+   "by_owner": {
+    "GRE": 1100000,
+    "ION": 230000
+   },
+   "cultures": {
+    "greek": 0.995,
+    "north_italian": 0.005
+   },
+   "religions": {
+    "orthodox": 0.99,
+    "catholic": 0.008,
+    "jewish": 0.002
+   },
+   "urban_share": 0.22
+  },
+  "STATE_MOLDAVIA": {
+   "pop_1938": 2750000,
+   "cultures": {
+    "romanian": 0.915,
+    "ashkenazi": 0.065,
+    "hungarian": 0.008,
+    "ukrainian": 0.005,
+    "russian": 0.005,
+    "greek": 0.002
+   },
+   "religions": {
+    "orthodox": 0.9,
+    "jewish": 0.07,
+    "catholic": 0.027,
+    "protestant": 0.003
+   },
+   "urban_share": 0.21
+  },
+  "STATE_WALLACHIA": {
+   "pop_1938": 5800000,
+   "cultures": {
+    "romanian": 0.94,
+    "ashkenazi": 0.012,
+    "hungarian": 0.012,
+    "bulgarian": 0.012,
+    "sephardic": 0.008,
+    "greek": 0.008,
+    "south_german": 0.004,
+    "turkish": 0.002,
+    "armenian": 0.002
+   },
+   "religions": {
+    "orthodox": 0.95,
+    "jewish": 0.022,
+    "catholic": 0.02,
+    "protestant": 0.007,
+    "sunni": 0.001
+   },
+   "urban_share": 0.22
+  },
+  "STATE_BESSARABIA": {
+   "pop_1938": 3200000,
+   "by_owner": {
+    "MOL": 2550000,
+    "TUR": 650000
+   },
+   "cultures": {
+    "romanian": 0.56,
+    "ukrainian": 0.12,
+    "ashkenazi": 0.1,
+    "bulgarian": 0.07,
+    "russian": 0.06,
+    "turkish": 0.05,
+    "east_german": 0.03,
+    "crimean_tatar": 0.01
+   },
+   "religions": {
+    "orthodox": 0.82,
+    "jewish": 0.1,
+    "sunni": 0.045,
+    "protestant": 0.03,
+    "catholic": 0.005
+   },
+   "urban_share": 0.16
+  },
+  "STATE_CRIMEA": {
+   "pop_1938": 950000,
+   "cultures": {
+    "crimean_tatar": 0.7,
+    "turkish": 0.08,
+    "russian": 0.06,
+    "greek": 0.05,
+    "ukrainian": 0.035,
+    "armenian": 0.025,
+    "east_german": 0.022,
+    "ashkenazi": 0.02,
+    "sephardic": 0.008
+   },
+   "religions": {
+    "sunni": 0.78,
+    "orthodox": 0.145,
+    "jewish": 0.028,
+    "oriental_orthodox": 0.025,
+    "protestant": 0.018,
+    "catholic": 0.004
+   },
+   "urban_share": 0.3
+  },
+  "STATE_HUDAVENDIGAR": {
+   "pop_1938": 1900000,
+   "cultures": {
+    "turkish": 0.8,
+    "greek": 0.11,
+    "armenian": 0.06,
+    "circassian": 0.015,
+    "albanian": 0.008,
+    "sephardic": 0.007
+   },
+   "religions": {
+    "sunni": 0.825,
+    "orthodox": 0.11,
+    "oriental_orthodox": 0.06,
+    "jewish": 0.005
+   },
+   "urban_share": 0.26
+  },
+  "STATE_AYDIN": {
+   "pop_1938": 2100000,
+   "cultures": {
+    "turkish": 0.66,
+    "greek": 0.28,
+    "sephardic": 0.02,
+    "armenian": 0.02,
+    "north_italian": 0.008,
+    "circassian": 0.005,
+    "french": 0.004,
+    "albanian": 0.003
+   },
+   "religions": {
+    "sunni": 0.67,
+    "orthodox": 0.28,
+    "jewish": 0.022,
+    "oriental_orthodox": 0.018,
+    "catholic": 0.01
+   },
+   "urban_share": 0.36
+  },
+  "STATE_KONYA": {
+   "pop_1938": 3000000,
+   "cultures": {
+    "turkish": 0.9,
+    "greek": 0.06,
+    "kurdish": 0.02,
+    "armenian": 0.012,
+    "circassian": 0.008
+   },
+   "religions": {
+    "sunni": 0.925,
+    "orthodox": 0.06,
+    "oriental_orthodox": 0.012,
+    "jewish": 0.002,
+    "catholic": 0.001
+   },
+   "urban_share": 0.17
+  },
+  "STATE_KASTAMONU": {
+   "pop_1938": 1650000,
+   "cultures": {
+    "turkish": 0.96,
+    "greek": 0.025,
+    "armenian": 0.008,
+    "circassian": 0.007
+   },
+   "religions": {
+    "sunni": 0.965,
+    "orthodox": 0.026,
+    "oriental_orthodox": 0.008,
+    "jewish": 0.001
+   },
+   "urban_share": 0.14
+  },
+  "STATE_ANKARA": {
+   "pop_1938": 2900000,
+   "cultures": {
+    "turkish": 0.78,
+    "armenian": 0.1,
+    "kurdish": 0.07,
+    "greek": 0.04,
+    "circassian": 0.01
+   },
+   "religions": {
+    "sunni": 0.72,
+    "shiite": 0.13,
+    "oriental_orthodox": 0.09,
+    "orthodox": 0.045,
+    "catholic": 0.015
+   },
+   "urban_share": 0.16
+  },
+  "STATE_DIYARBAKIR": {
+   "pop_1938": 2300000,
+   "cultures": {
+    "kurdish": 0.58,
+    "armenian": 0.17,
+    "turkish": 0.14,
+    "assyrian": 0.06,
+    "mashriqi": 0.05
+   },
+   "religions": {
+    "sunni": 0.68,
+    "oriental_orthodox": 0.21,
+    "shiite": 0.08,
+    "catholic": 0.025,
+    "protestant": 0.005
+   },
+   "urban_share": 0.18
+  },
+  "STATE_ADANA": {
+   "pop_1938": 1700000,
+   "cultures": {
+    "turkish": 0.7,
+    "armenian": 0.14,
+    "kurdish": 0.08,
+    "mashriqi": 0.04,
+    "greek": 0.03,
+    "circassian": 0.01
+   },
+   "religions": {
+    "sunni": 0.78,
+    "oriental_orthodox": 0.135,
+    "orthodox": 0.035,
+    "shiite": 0.03,
+    "catholic": 0.012,
+    "protestant": 0.008
+   },
+   "urban_share": 0.3
+  },
+  "STATE_TRABZON": {
+   "pop_1938": 2100000,
+   "cultures": {
+    "turkish": 0.75,
+    "greek": 0.17,
+    "armenian": 0.04,
+    "georgian": 0.03,
+    "circassian": 0.01
+   },
+   "religions": {
+    "sunni": 0.78,
+    "orthodox": 0.175,
+    "oriental_orthodox": 0.04,
+    "catholic": 0.005
+   },
+   "urban_share": 0.16
+  },
+  "STATE_ERZURUM": {
+   "pop_1938": 2100000,
+   "cultures": {
+    "kurdish": 0.43,
+    "turkish": 0.3,
+    "armenian": 0.25,
+    "circassian": 0.01,
+    "assyrian": 0.005,
+    "greek": 0.005
+   },
+   "religions": {
+    "sunni": 0.57,
+    "oriental_orthodox": 0.24,
+    "shiite": 0.17,
+    "catholic": 0.012,
+    "protestant": 0.005,
+    "orthodox": 0.003
+   },
+   "urban_share": 0.14
+  },
+  "STATE_KARS": {
+   "pop_1938": 650000,
+   "by_owner": {
+    "TUR": 580000,
+    "RUS": 70000
+   },
+   "cultures": {
+    "turkish": 0.3,
+    "georgian": 0.23,
+    "armenian": 0.21,
+    "kurdish": 0.17,
+    "greek": 0.05,
+    "azerbaijani": 0.03,
+    "russian": 0.005,
+    "circassian": 0.005
+   },
+   "religions": {
+    "sunni": 0.73,
+    "oriental_orthodox": 0.2,
+    "orthodox": 0.058,
+    "shiite": 0.012
+   },
+   "urban_share": 0.18
+  },
+  "STATE_SINAI": {
+   "pop_1938": 210000,
+   "by_owner": {
+    "GBR": 150000,
+    "TUR": 60000
+   },
+   "cultures": {
+    "misri": 0.7,
+    "bedouin": 0.26,
+    "greek": 0.02,
+    "french": 0.008,
+    "north_italian": 0.007,
+    "mashriqi": 0.005
+   },
+   "religions": {
+    "sunni": 0.9,
+    "oriental_orthodox": 0.05,
+    "catholic": 0.027,
+    "orthodox": 0.02,
+    "jewish": 0.003
+   },
+   "urban_share": 0.65
+  },
+  "STATE_CYPRUS": {
+   "pop_1938": 400000,
+   "cultures": {
+    "greek": 0.76,
+    "turkish": 0.23,
+    "armenian": 0.008,
+    "mashriqi": 0.002
+   },
+   "religions": {
+    "orthodox": 0.76,
+    "sunni": 0.23,
+    "oriental_orthodox": 0.008,
+    "catholic": 0.002
+   },
+   "urban_share": 0.22
+  },
+  "STATE_TRANSJORDAN": {
+   "pop_1938": 400000,
+   "cultures": {
+    "bedouin": 0.5,
+    "mashriqi": 0.47,
+    "circassian": 0.03
+   },
+   "religions": {
+    "sunni": 0.91,
+    "orthodox": 0.07,
+    "catholic": 0.02
+   },
+   "urban_share": 0.18
+  },
+  "STATE_PALESTINE": {
+   "pop_1938": 1250000,
+   "cultures": {
+    "mashriqi": 0.86,
+    "ashkenazi": 0.06,
+    "sephardic": 0.035,
+    "bedouin": 0.03,
+    "armenian": 0.005,
+    "greek": 0.004,
+    "east_german": 0.004,
+    "circassian": 0.002
+   },
+   "religions": {
+    "sunni": 0.795,
+    "jewish": 0.095,
+    "orthodox": 0.06,
+    "catholic": 0.04,
+    "oriental_orthodox": 0.005,
+    "protestant": 0.005
+   },
+   "urban_share": 0.38
+  },
+  "STATE_LEBANON": {
+   "pop_1938": 1100000,
+   "cultures": {
+    "mashriqi": 0.955,
+    "armenian": 0.015,
+    "greek": 0.01,
+    "sephardic": 0.008,
+    "french": 0.005,
+    "turkish": 0.005,
+    "circassian": 0.002
+   },
+   "religions": {
+    "catholic": 0.31,
+    "sunni": 0.28,
+    "shiite": 0.27,
+    "orthodox": 0.11,
+    "oriental_orthodox": 0.015,
+    "jewish": 0.008,
+    "protestant": 0.007
+   },
+   "urban_share": 0.42
+  },
+  "STATE_SYRIA": {
+   "pop_1938": 1700000,
+   "cultures": {
+    "mashriqi": 0.92,
+    "bedouin": 0.03,
+    "armenian": 0.015,
+    "circassian": 0.012,
+    "kurdish": 0.01,
+    "sephardic": 0.008,
+    "turkish": 0.005
+   },
+   "religions": {
+    "sunni": 0.8,
+    "orthodox": 0.09,
+    "shiite": 0.06,
+    "catholic": 0.04,
+    "oriental_orthodox": 0.007,
+    "jewish": 0.003
+   },
+   "urban_share": 0.36
+  },
+  "STATE_ALEPPO": {
+   "pop_1938": 1650000,
+   "cultures": {
+    "mashriqi": 0.72,
+    "turkish": 0.11,
+    "kurdish": 0.09,
+    "armenian": 0.05,
+    "assyrian": 0.01,
+    "sephardic": 0.008,
+    "circassian": 0.007,
+    "greek": 0.005
+   },
+   "religions": {
+    "sunni": 0.74,
+    "shiite": 0.12,
+    "orthodox": 0.07,
+    "oriental_orthodox": 0.04,
+    "catholic": 0.025,
+    "jewish": 0.005
+   },
+   "urban_share": 0.33
+  },
+  "STATE_BAGHDAD": {
+   "pop_1938": 1900000,
+   "cultures": {
+    "mashriqi": 0.83,
+    "bedouin": 0.07,
+    "sephardic": 0.045,
+    "turkish": 0.03,
+    "persian": 0.015,
+    "armenian": 0.01
+   },
+   "religions": {
+    "shiite": 0.52,
+    "sunni": 0.41,
+    "jewish": 0.05,
+    "catholic": 0.015,
+    "oriental_orthodox": 0.005
+   },
+   "urban_share": 0.35
+  },
+  "STATE_MOSUL": {
+   "pop_1938": 1200000,
+   "cultures": {
+    "kurdish": 0.56,
+    "mashriqi": 0.22,
+    "turkish": 0.11,
+    "assyrian": 0.08,
+    "sephardic": 0.012,
+    "armenian": 0.01,
+    "bedouin": 0.008
+   },
+   "religions": {
+    "sunni": 0.82,
+    "oriental_orthodox": 0.07,
+    "shiite": 0.05,
+    "catholic": 0.045,
+    "jewish": 0.012,
+    "orthodox": 0.003
+   },
+   "urban_share": 0.25
+  },
+  "STATE_DEIR_EZ_ZOR": {
+   "pop_1938": 400000,
+   "cultures": {
+    "mashriqi": 0.63,
+    "bedouin": 0.17,
+    "kurdish": 0.13,
+    "assyrian": 0.05,
+    "armenian": 0.02
+   },
+   "religions": {
+    "sunni": 0.9,
+    "oriental_orthodox": 0.06,
+    "catholic": 0.03,
+    "shiite": 0.01
+   },
+   "urban_share": 0.16
+  },
+  "STATE_BASRA": {
+   "pop_1938": 1650000,
+   "by_owner": {
+    "TUR": 1560000,
+    "KWT": 90000
+   },
+   "cultures": {
+    "mashriqi": 0.88,
+    "bedouin": 0.1,
+    "persian": 0.012,
+    "sephardic": 0.008
+   },
+   "religions": {
+    "shiite": 0.72,
+    "sunni": 0.27,
+    "jewish": 0.008,
+    "catholic": 0.002
+   },
+   "urban_share": 0.24
+  },
+  "STATE_URMIA": {
+   "pop_1938": 700000,
+   "cultures": {
+    "azerbaijani": 0.47,
+    "kurdish": 0.38,
+    "assyrian": 0.09,
+    "armenian": 0.05,
+    "persian": 0.01
+   },
+   "religions": {
+    "shiite": 0.46,
+    "sunni": 0.39,
+    "oriental_orthodox": 0.09,
+    "catholic": 0.04,
+    "protestant": 0.02
+   },
+   "urban_share": 0.18
+  },
+  "STATE_KHUZESTAN": {
+   "pop_1938": 950000,
+   "cultures": {
+    "mashriqi": 0.5,
+    "luri": 0.25,
+    "persian": 0.22,
+    "british": 0.008,
+    "armenian": 0.007,
+    "panjabi": 0.008,
+    "sephardic": 0.007
+   },
+   "religions": {
+    "shiite": 0.93,
+    "sunni": 0.05,
+    "protestant": 0.009,
+    "oriental_orthodox": 0.005,
+    "jewish": 0.006
+   },
+   "urban_share": 0.3
+  },
+  "STATE_PERSIAN_KURDISTAN": {
+   "pop_1938": 1100000,
+   "cultures": {
+    "kurdish": 0.84,
+    "persian": 0.09,
+    "luri": 0.05,
+    "sephardic": 0.01,
+    "assyrian": 0.006,
+    "armenian": 0.004
+   },
+   "religions": {
+    "sunni": 0.55,
+    "shiite": 0.43,
+    "jewish": 0.01,
+    "catholic": 0.006,
+    "oriental_orthodox": 0.004
+   },
+   "urban_share": 0.18
+  },
+  "STATE_LURISTAN": {
+   "pop_1938": 950000,
+   "by_owner": {
+    "TUR": 740000,
+    "RPE": 190000,
+    "BPE": 20000
+   },
+   "cultures": {
+    "luri": 0.72,
+    "persian": 0.17,
+    "kurdish": 0.1,
+    "sephardic": 0.005,
+    "armenian": 0.005
+   },
+   "religions": {
+    "shiite": 0.96,
+    "sunni": 0.03,
+    "jewish": 0.008,
+    "oriental_orthodox": 0.002
+   },
+   "urban_share": 0.14
+  },
+  "STATE_HEDJAZ": {
+   "pop_1938": 800000,
+   "cultures": {
+    "mashriqi": 0.52,
+    "bedouin": 0.37,
+    "yemenite": 0.06,
+    "sudanese": 0.03,
+    "turkish": 0.02
+   },
+   "religions": {
+    "sunni": 0.96,
+    "shiite": 0.04
+   },
+   "urban_share": 0.3
+  },
+  "STATE_HAIL": {
+   "pop_1938": 550000,
+   "by_owner": {
+    "TUR": 100000,
+    "JBS": 180000,
+    "NEJ": 250000,
+    "KWT": 20000
+   },
+   "cultures": {
+    "bedouin": 0.92,
+    "mashriqi": 0.04,
+    "sudanese": 0.04
+   },
+   "religions": {
+    "sunni": 0.78,
+    "shiite": 0.22
+   },
+   "urban_share": 0.15
+  },
+  "STATE_NEJD": {
+   "pop_1938": 950000,
+   "by_owner": {
+    "NEJ": 680000,
+    "ABU": 170000,
+    "OMA": 80000,
+    "ADE": 20000
+   },
+   "cultures": {
+    "bedouin": 0.93,
+    "sudanese": 0.04,
+    "mashriqi": 0.02,
+    "persian": 0.01
+   },
+   "religions": {
+    "sunni": 0.9,
+    "shiite": 0.07,
+    "ibadi": 0.03
+   },
+   "urban_share": 0.15
+  },
+  "STATE_TUNISIA": {
+   "pop_1938": 2650000,
+   "cultures": {
+    "maghrebi": 0.84,
+    "south_italian": 0.09,
+    "berber": 0.03,
+    "sephardic": 0.022,
+    "north_italian": 0.012,
+    "maltese": 0.004,
+    "french": 0.002
+   },
+   "religions": {
+    "sunni": 0.87,
+    "catholic": 0.1,
+    "jewish": 0.024,
+    "ibadi": 0.006
+   },
+   "urban_share": 0.3
+  },
+  "STATE_TRIPOLI": {
+   "pop_1938": 750000,
+   "cultures": {
+    "maghrebi": 0.62,
+    "bedouin": 0.16,
+    "south_italian": 0.1,
+    "berber": 0.08,
+    "sephardic": 0.025,
+    "north_italian": 0.015
+   },
+   "religions": {
+    "sunni": 0.82,
+    "catholic": 0.115,
+    "ibadi": 0.04,
+    "jewish": 0.025
+   },
+   "urban_share": 0.28
+  },
+  "STATE_LIBYA": {
+   "pop_1938": 400000,
+   "by_owner": {
+    "LBY": 320000,
+    "EGY": 70000,
+    "SUD": 10000
+   },
+   "cultures": {
+    "bedouin": 0.55,
+    "maghrebi": 0.27,
+    "south_italian": 0.1,
+    "misri": 0.03,
+    "berber": 0.02,
+    "sephardic": 0.012,
+    "north_italian": 0.01,
+    "teda": 0.008
+   },
+   "religions": {
+    "sunni": 0.875,
+    "catholic": 0.11,
+    "jewish": 0.012,
+    "oriental_orthodox": 0.003
+   },
+   "urban_share": 0.25
+  },
+  "STATE_LIBYAN_DESERT": {
+   "pop_1938": 90000,
+   "cultures": {
+    "bedouin": 0.52,
+    "tuareg": 0.18,
+    "teda": 0.18,
+    "berber": 0.09,
+    "hausa": 0.03
+   },
+   "religions": {
+    "sunni": 0.99,
+    "animist": 0.01
+   },
+   "urban_share": 0.08
+  },
+  "STATE_TOGO": {
+   "pop_1938": 1300000,
+   "cultures": {
+    "ewe": 0.44,
+    "mossi": 0.29,
+    "akan": 0.13,
+    "fon": 0.06,
+    "hausa": 0.035,
+    "yoruba": 0.023,
+    "fulbe": 0.02,
+    "north_german": 0.002
+   },
+   "religions": {
+    "animist": 0.67,
+    "sunni": 0.14,
+    "catholic": 0.12,
+    "protestant": 0.07
+   },
+   "urban_share": 0.08
+  },
+  "STATE_LINDI": {
+   "pop_1938": 1700000,
+   "cultures": {
+    "lacustrine_bantu": 0.48,
+    "yao": 0.14,
+    "nyamwezi": 0.14,
+    "swahili": 0.08,
+    "makua": 0.07,
+    "chewa": 0.04,
+    "maasai": 0.04,
+    "north_german": 0.01
+   },
+   "religions": {
+    "animist": 0.56,
+    "sunni": 0.27,
+    "catholic": 0.1,
+    "protestant": 0.07
+   },
+   "urban_share": 0.04
+  },
+  "STATE_TANGANYIKA": {
+   "pop_1938": 6600000,
+   "cultures": {
+    "ruanda": 0.29,
+    "rundi": 0.25,
+    "sukuma": 0.18,
+    "lacustrine_bantu": 0.14,
+    "nyamwezi": 0.09,
+    "maasai": 0.02,
+    "luo": 0.02,
+    "north_german": 0.004,
+    "gujarati": 0.003,
+    "swahili": 0.003
+   },
+   "religions": {
+    "animist": 0.6,
+    "catholic": 0.21,
+    "protestant": 0.09,
+    "sunni": 0.097,
+    "hindu": 0.003
+   },
+   "urban_share": 0.03
+  },
+  "STATE_ZANZIBAR": {
+   "pop_1938": 1350000,
+   "by_owner": {
+    "GDA": 1100000,
+    "ZAN": 250000
+   },
+   "cultures": {
+    "swahili": 0.55,
+    "lacustrine_bantu": 0.24,
+    "nyamwezi": 0.08,
+    "yao": 0.04,
+    "bedouin": 0.04,
+    "gujarati": 0.025,
+    "sukuma": 0.02,
+    "north_german": 0.005
+   },
+   "religions": {
+    "sunni": 0.76,
+    "animist": 0.11,
+    "catholic": 0.04,
+    "ibadi": 0.03,
+    "protestant": 0.025,
+    "shiite": 0.02,
+    "hindu": 0.015
+   },
+   "urban_share": 0.14
+  },
+  "STATE_OROMIA": {
+   "pop_1938": 4400000,
+   "cultures": {
+    "oromo": 0.5,
+    "amhara": 0.32,
+    "somali": 0.11,
+    "afar": 0.035,
+    "sidama": 0.015,
+    "south_italian": 0.012,
+    "north_italian": 0.005,
+    "armenian": 0.002,
+    "greek": 0.001
+   },
+   "religions": {
+    "oriental_orthodox": 0.5,
+    "sunni": 0.43,
+    "animist": 0.05,
+    "catholic": 0.018,
+    "orthodox": 0.002
+   },
+   "urban_share": 0.07
+  },
+  "STATE_AMHARA": {
+   "pop_1938": 3600000,
+   "cultures": {
+    "oromo": 0.55,
+    "sidama": 0.28,
+    "amhara": 0.08,
+    "somali": 0.03,
+    "nuer": 0.03,
+    "sudanese": 0.02,
+    "south_italian": 0.006,
+    "north_italian": 0.002,
+    "dinka": 0.002
+   },
+   "religions": {
+    "animist": 0.385,
+    "sunni": 0.32,
+    "oriental_orthodox": 0.28,
+    "catholic": 0.012,
+    "protestant": 0.003
+   },
+   "urban_share": 0.04
+  },
+  "STATE_GONDER": {
+   "pop_1938": 3500000,
+   "cultures": {
+    "amhara": 0.66,
+    "tigray": 0.27,
+    "oromo": 0.035,
+    "afar": 0.025,
+    "south_italian": 0.006,
+    "north_italian": 0.003,
+    "beja": 0.001
+   },
+   "religions": {
+    "oriental_orthodox": 0.73,
+    "sunni": 0.245,
+    "jewish": 0.015,
+    "catholic": 0.008,
+    "animist": 0.002
+   },
+   "urban_share": 0.05
+  },
+  "STATE_ERITREA": {
+   "pop_1938": 720000,
+   "by_owner": {
+    "ERI": 650000,
+    "DJI": 70000
+   },
+   "cultures": {
+    "tigray": 0.62,
+    "afar": 0.14,
+    "somali": 0.08,
+    "beja": 0.07,
+    "south_italian": 0.055,
+    "north_italian": 0.02,
+    "bedouin": 0.01,
+    "french": 0.005
+   },
+   "religions": {
+    "sunni": 0.5,
+    "oriental_orthodox": 0.41,
+    "catholic": 0.085,
+    "animist": 0.005
+   },
+   "urban_share": 0.2
+  },
+  "STATE_SOMALILAND": {
+   "pop_1938": 1600000,
+   "by_owner": {
+    "ITS": 1100000,
+    "BSL": 370000,
+    "BEA": 130000
+   },
+   "cultures": {
+    "somali": 0.94,
+    "swahili": 0.025,
+    "oromo": 0.012,
+    "south_italian": 0.012,
+    "north_italian": 0.004,
+    "bedouin": 0.004,
+    "hindustani": 0.002,
+    "british": 0.001
+   },
+   "religions": {
+    "sunni": 0.975,
+    "catholic": 0.018,
+    "oriental_orthodox": 0.003,
+    "protestant": 0.002,
+    "hindu": 0.002
+   },
+   "urban_share": 0.09
+  },
+  "STATE_NORTH_CAMEROON": {
+   "pop_1938": 800000,
+   "cultures": {
+    "equatorial_bantu": 0.37,
+    "fulbe": 0.3,
+    "sara": 0.22,
+    "hausa": 0.07,
+    "kanuri": 0.02,
+    "bedouin": 0.018,
+    "north_german": 0.002
+   },
+   "religions": {
+    "animist": 0.5,
+    "sunni": 0.42,
+    "catholic": 0.05,
+    "protestant": 0.03
+   },
+   "urban_share": 0.06
+  },
+  "STATE_SOUTH_CAMEROON": {
+   "pop_1938": 1600000,
+   "by_owner": {
+    "CMR": 1510000,
+    "SGN": 30000,
+    "STP": 60000
+   },
+   "cultures": {
+    "equatorial_bantu": 0.64,
+    "fang": 0.29,
+    "bakongo": 0.02,
+    "hausa": 0.02,
+    "fulbe": 0.01,
+    "north_german": 0.008,
+    "portuguese": 0.008,
+    "spanish": 0.004
+   },
+   "religions": {
+    "animist": 0.48,
+    "catholic": 0.31,
+    "protestant": 0.19,
+    "sunni": 0.02
+   },
+   "urban_share": 0.11
+  },
+  "STATE_NAMAQUALAND": {
+   "pop_1938": 120000,
+   "cultures": {
+    "khoisan": 0.6,
+    "north_german": 0.22,
+    "boer": 0.13,
+    "tswana": 0.03,
+    "herero": 0.02
+   },
+   "religions": {
+    "protestant": 0.86,
+    "catholic": 0.08,
+    "animist": 0.06
+   },
+   "urban_share": 0.22
+  },
+  "STATE_HEREROLAND": {
+   "pop_1938": 270000,
+   "cultures": {
+    "kavango_bantu": 0.58,
+    "khoisan": 0.17,
+    "herero": 0.13,
+    "north_german": 0.085,
+    "boer": 0.025,
+    "british": 0.005,
+    "tswana": 0.005
+   },
+   "religions": {
+    "protestant": 0.62,
+    "animist": 0.3,
+    "catholic": 0.08
+   },
+   "urban_share": 0.17
+  },
+  "STATE_SHANDONG": {
+   "pop_1938": 39200000,
+   "by_owner": {
+    "GEA": 39000000,
+    "GBR": 200000
+   },
+   "cultures": {
+    "han": 0.9955,
+    "manchu": 0.002,
+    "north_german": 0.0015,
+    "japanese": 0.0007,
+    "british": 0.0003
+   },
+   "religions": {
+    "confucian": 0.64,
+    "mahayana": 0.33,
+    "sunni": 0.015,
+    "catholic": 0.008,
+    "protestant": 0.007
+   },
+   "urban_share": 0.12
+  }
+ },
+ "resources": {
+    "STATE_SCANIA": {"bg_coal_mining": 12},
+    "STATE_NORTHERN_NORWAY": {"bg_coal_mining": 18},
+    "STATE_SVEALAND": {"bg_coal_mining": 6},
+  "STATE_ALSACE_LORRAINE": {
+   "bg_oil_extraction": 2
+  },
+  "STATE_HANNOVER": {
+   "bg_oil_extraction": 6
+  },
+  "STATE_ELBE": {
+   "bg_oil_extraction": 2
+  },
+  "STATE_AUSTRIA": {
+   "bg_oil_extraction": 3
+  },
+  "STATE_TRANSDANUBIA": {
+   "bg_oil_extraction": 3
+  },
+  "STATE_EAST_GALICIA": {
+   "bg_oil_extraction": 10
+  },
+  "STATE_WEST_GALICIA": {
+   "bg_oil_extraction": 6
+  },
+  "STATE_WALLACHIA": {
+   "bg_oil_extraction": 40
+  },
+  "STATE_MOLDAVIA": {
+   "bg_oil_extraction": 6
+  },
+  "STATE_ALBANIA": {
+   "bg_oil_extraction": 3
+  },
+  "STATE_MOSUL": {
+   "bg_oil_extraction": 30
+  },
+  "STATE_KHUZESTAN": {
+   "bg_oil_extraction": 50
+  },
+  "STATE_BAGHDAD": {
+   "bg_oil_extraction": 3
+  },
+  "STATE_PERSIAN_KURDISTAN": {
+   "bg_oil_extraction": 4
+  },
+  "STATE_SOUTH_CAMEROON": {
+   "bg_rubber": 6
+  },
+  "STATE_ZANZIBAR": {
+   "bg_rubber": 2
+  },
+  "STATE_TANGANYIKA": {
+   "bg_gold_mining": 3
+  },
+  "STATE_HEREROLAND": {
+   "bg_lead_mining": 10
+  },
+  "STATE_TUNISIA": {
+   "bg_iron_mining": 12
+  },
+  "STATE_ANKARA": {
+   "bg_iron_mining": 6
+  },
+  "STATE_NORRLAND": {
+   "bg_gold_mining": 3
+  },
+  "STATE_KUOPIO": {
+   "building_copper_mine": 9
+  }
+ }
+}

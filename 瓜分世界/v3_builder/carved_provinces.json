@@ -1,0 +1,92 @@
+{
+  "Weihaiwei_Rest": {
+    "state_file": "11_east_asia.txt",
+    "state": "STATE_SHANDONG",
+    "parent": "XBAA1D3",
+    "hex": "xFA1001"
+  },
+  "St_Pierre_Miquelon_Rest": {
+    "state_file": "05_north_america.txt",
+    "state": "STATE_NEWFOUNDLAND",
+    "parent": "X1FA5AC",
+    "hex": "xFA1006"
+  },
+  "St_Martin": {
+    "state_file": "06_central_america.txt",
+    "state": "STATE_WEST_INDIES",
+    "parent": "X89337A",
+    "hex": "xFA1007"
+  },
+  "Midway_Johnston": {
+    "state_file": "12_indonesia.txt",
+    "state": "STATE_EAST_MICRONESIA",
+    "parent": "X527F6C",
+    "hex": "xFA1008"
+  },
+  "Kythira": {
+    "state_file": "01_south_europe.txt",
+    "state": "STATE_PELOPONNESE",
+    "parent": "X0055D7",
+    "hex": "xFA100B"
+  },
+  "Savu": {
+    "state_file": "12_indonesia.txt",
+    "state": "STATE_SUNDA_ISLANDS",
+    "parent": "X699245",
+    "hex": "xFA100C"
+  },
+  "Northern_Marianas": {
+    "state_file": "12_indonesia.txt",
+    "state": "STATE_WEST_MICRONESIA",
+    "parent": "XA7F7E3",
+    "hex": "xFA100D"
+  },
+  "Tahiti_Rest": {
+    "state_file": "12_indonesia.txt",
+    "state": "STATE_TAHITI",
+    "parent": "XA000B0",
+    "hex": "xFA100E"
+  },
+  "Mahe": {
+    "state_file": "10_india.txt",
+    "state": "STATE_TRAVANCORE",
+    "parent": "XB0934C",
+    "hex": "xFA100F"
+  },
+  "Sanmen_Rest": {
+    "state_file": "11_east_asia.txt",
+    "state": "STATE_ZHEJIANG",
+    "parent": "XC7DEC3",
+    "hex": "xFA1002"
+  },
+  "Olivenza": {
+    "state_file": "01_south_europe.txt",
+    "state": "STATE_EXTREMADURA",
+    "parent": "X679A01",
+    "hex": "xFA1003"
+  },
+  "Yanam": {
+    "state_file": "10_india.txt",
+    "state": "STATE_CIRCARS",
+    "parent": "X9070A0",
+    "hex": "xFA1010"
+  },
+  "Chandernagore": {
+    "state_file": "10_india.txt",
+    "state": "STATE_WEST_BENGAL",
+    "parent": "X0A2277",
+    "hex": "xFA1011"
+  },
+  "Karaikal": {
+    "state_file": "10_india.txt",
+    "state": "STATE_MADRAS",
+    "parent": "X99B424",
+    "hex": "xFA1012"
+  },
+  "Gilbert_Islands": {
+    "state_file": "12_indonesia.txt",
+    "state": "STATE_EAST_MICRONESIA",
+    "parent": "X808011",
+    "hex": "xFA1013"
+  }
+}

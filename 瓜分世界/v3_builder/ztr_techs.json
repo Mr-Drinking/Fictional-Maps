@@ -1,0 +1,3277 @@
+{
+ "sericulture": {
+  "era": 1,
+  "cat": "production",
+  "reqs": []
+ },
+ "enclosure": {
+  "era": 1,
+  "cat": "production",
+  "reqs": []
+ },
+ "manufacturies": {
+  "era": 1,
+  "cat": "production",
+  "reqs": []
+ },
+ "shaft_mining": {
+  "era": 1,
+  "cat": "production",
+  "reqs": [
+   "enclosure",
+   "manufacturies"
+  ]
+ },
+ "cotton_gin": {
+  "era": 1,
+  "cat": "production",
+  "reqs": [
+   "manufacturies"
+  ]
+ },
+ "lathe": {
+  "era": 1,
+  "cat": "production",
+  "reqs": [
+   "cotton_gin"
+  ]
+ },
+ "distillation": {
+  "era": 1,
+  "cat": "production",
+  "reqs": [
+   "manufacturies"
+  ]
+ },
+ "steelworking": {
+  "era": 1,
+  "cat": "production",
+  "reqs": [
+   "shaft_mining"
+  ]
+ },
+ "prospecting": {
+  "era": 1,
+  "cat": "production",
+  "reqs": [
+   "shaft_mining"
+  ]
+ },
+ "crystal_glass": {
+  "era": 2,
+  "cat": "production",
+  "reqs": [
+   "lathe"
+  ]
+ },
+ "intensive_agriculture": {
+  "era": 2,
+  "cat": "production",
+  "reqs": [
+   "enclosure"
+  ]
+ },
+ "fractional_distillation": {
+  "era": 2,
+  "cat": "production",
+  "reqs": [
+   "distillation"
+  ]
+ },
+ "canneries": {
+  "era": 2,
+  "cat": "production",
+  "reqs": [
+   "lathe"
+  ]
+ },
+ "watertube_boiler": {
+  "era": 2,
+  "cat": "production",
+  "reqs": [
+   "atmospheric_engine"
+  ]
+ },
+ "atmospheric_engine": {
+  "era": 2,
+  "cat": "production",
+  "reqs": [
+   "shaft_mining",
+   "verrier_physics_tech"
+  ]
+ },
+ "railways": {
+  "era": 2,
+  "cat": "production",
+  "reqs": [
+   "mechanical_tools",
+   "atmospheric_engine"
+  ]
+ },
+ "chemical_bleaching": {
+  "era": 2,
+  "cat": "production",
+  "reqs": [
+   "crystal_glass",
+   "verrier_chemistry_tech"
+  ]
+ },
+ "nitroglycerin": {
+  "era": 2,
+  "cat": "production",
+  "reqs": [
+   "intensive_agriculture",
+   "prospecting"
+  ]
+ },
+ "bessemer_process": {
+  "era": 2,
+  "cat": "production",
+  "reqs": [
+   "steelworking"
+  ]
+ },
+ "baking_powder": {
+  "era": 2,
+  "cat": "production",
+  "reqs": [
+   "fractional_distillation"
+  ]
+ },
+ "mechanized_workshops": {
+  "era": 2,
+  "cat": "production",
+  "reqs": [
+   "canneries",
+   "mechanical_tools"
+  ]
+ },
+ "mechanical_tools": {
+  "era": 2,
+  "cat": "production",
+  "reqs": [
+   "lathe",
+   "steelworking"
+  ]
+ },
+ "improved_fertilizer": {
+  "era": 3,
+  "cat": "production",
+  "reqs": [
+   "intensive_agriculture",
+   "verrier_chemistry_tech"
+  ]
+ },
+ "steam_donkey": {
+  "era": 3,
+  "cat": "production",
+  "reqs": [
+   "intensive_agriculture"
+  ]
+ },
+ "dynamite": {
+  "era": 3,
+  "cat": "production",
+  "reqs": [
+   "nitroglycerin"
+  ]
+ },
+ "rubber_mastication": {
+  "era": 3,
+  "cat": "production",
+  "reqs": [
+   "fractional_distillation",
+   "chemical_bleaching"
+  ]
+ },
+ "rotary_valve_engine": {
+  "era": 3,
+  "cat": "production",
+  "reqs": [
+   "watertube_boiler"
+  ]
+ },
+ "reinforced_concrete": {
+  "era": 3,
+  "cat": "production",
+  "reqs": [
+   "bessemer_process"
+  ]
+ },
+ "threshing_machine": {
+  "era": 3,
+  "cat": "production",
+  "reqs": [
+   "steam_donkey"
+  ]
+ },
+ "pumpjacks": {
+  "era": 3,
+  "cat": "production",
+  "reqs": [
+   "steam_donkey",
+   "dynamite"
+  ]
+ },
+ "aniline": {
+  "era": 3,
+  "cat": "production",
+  "reqs": [
+   "rubber_mastication"
+  ]
+ },
+ "open_hearth_process": {
+  "era": 3,
+  "cat": "production",
+  "reqs": [
+   "bessemer_process"
+  ]
+ },
+ "vulcanization": {
+  "era": 3,
+  "cat": "production",
+  "reqs": [
+   "rubber_mastication"
+  ]
+ },
+ "vacuum_canning": {
+  "era": 3,
+  "cat": "production",
+  "reqs": [
+   "mechanized_workshops"
+  ]
+ },
+ "shift_work": {
+  "era": 3,
+  "cat": "production",
+  "reqs": [
+   "mechanized_workshops"
+  ]
+ },
+ "steel_railway_cars": {
+  "era": 3,
+  "cat": "production",
+  "reqs": [
+   "railways"
+  ]
+ },
+ "electrical_generation": {
+  "era": 3,
+  "cat": "production",
+  "reqs": [
+   "rotary_valve_engine",
+   "verrier_electromagnetism_tech"
+  ]
+ },
+ "mechanized_farming": {
+  "era": 4,
+  "cat": "production",
+  "reqs": [
+   "threshing_machine"
+  ]
+ },
+ "art_silk": {
+  "era": 4,
+  "cat": "production",
+  "reqs": [
+   "aniline"
+  ]
+ },
+ "automatic_bottle_blowers": {
+  "era": 4,
+  "cat": "production",
+  "reqs": [
+   "vulcanization"
+  ]
+ },
+ "conveyors": {
+  "era": 4,
+  "cat": "production",
+  "reqs": [
+   "vulcanization",
+   "shift_work",
+   "oil_distillation"
+  ]
+ },
+ "pasteurization": {
+  "era": 4,
+  "cat": "production",
+  "reqs": [
+   "vacuum_canning",
+   "electrical_capacitors"
+  ]
+ },
+ "electric_railway": {
+  "era": 4,
+  "cat": "production",
+  "reqs": [
+   "electrical_capacitors",
+   "steel_railway_cars"
+  ]
+ },
+ "combustion_engine": {
+  "era": 4,
+  "cat": "production",
+  "reqs": [
+   "rotary_valve_engine",
+   "oil_distillation",
+   "electrical_capacitors"
+  ]
+ },
+ "pneumatic_tools": {
+  "era": 4,
+  "cat": "production",
+  "reqs": [
+   "rotary_valve_engine",
+   "reinforced_concrete"
+  ]
+ },
+ "nitrogen_fixation": {
+  "era": 4,
+  "cat": "production",
+  "reqs": [
+   "improved_fertilizer"
+  ]
+ },
+ "electric_arc_process": {
+  "era": 4,
+  "cat": "production",
+  "reqs": [
+   "open_hearth_process"
+  ]
+ },
+ "steam_turbine": {
+  "era": 4,
+  "cat": "production",
+  "reqs": [
+   "electrical_generation"
+  ]
+ },
+ "plastics": {
+  "era": 4,
+  "cat": "production",
+  "reqs": [
+   "reinforced_concrete"
+  ]
+ },
+ "electrical_capacitors": {
+  "era": 4,
+  "cat": "production",
+  "reqs": [
+   "electrical_generation"
+  ]
+ },
+ "radio": {
+  "era": 4,
+  "cat": "production",
+  "reqs": [
+   "telephone"
+  ]
+ },
+ "telephone": {
+  "era": 4,
+  "cat": "production",
+  "reqs": [
+   "shift_work",
+   "electrical_generation"
+  ]
+ },
+ "dough_rollers": {
+  "era": 5,
+  "cat": "production",
+  "reqs": [
+   "conveyors"
+  ]
+ },
+ "flash_freezing": {
+  "era": 5,
+  "cat": "production",
+  "reqs": [
+   "pasteurization"
+  ]
+ },
+ "oil_turbine": {
+  "era": 5,
+  "cat": "production",
+  "reqs": [
+   "steam_turbine"
+  ]
+ },
+ "arc_welding": {
+  "era": 5,
+  "cat": "production",
+  "reqs": [
+   "electric_arc_process",
+   "pneumatic_tools"
+  ]
+ },
+ "compression_ignition": {
+  "era": 5,
+  "cat": "production",
+  "reqs": [
+   "combustion_engine"
+  ]
+ },
+ "standing_army": {
+  "era": 1,
+  "cat": "military",
+  "reqs": []
+ },
+ "navigation": {
+  "era": 1,
+  "cat": "military",
+  "reqs": []
+ },
+ "drydocks": {
+  "era": 1,
+  "cat": "military",
+  "reqs": [
+   "navigation"
+  ]
+ },
+ "mandatory_service": {
+  "era": 1,
+  "cat": "military",
+  "reqs": [
+   "standing_army"
+  ]
+ },
+ "gunsmithing": {
+  "era": 1,
+  "cat": "military",
+  "reqs": [
+   "standing_army"
+  ]
+ },
+ "artillery": {
+  "era": 1,
+  "cat": "military",
+  "reqs": [
+   "gunsmithing"
+  ]
+ },
+ "military_drill": {
+  "era": 1,
+  "cat": "military",
+  "reqs": [
+   "standing_army"
+  ]
+ },
+ "napoleonic_warfare": {
+  "era": 1,
+  "cat": "military",
+  "reqs": [
+   "line_infantry",
+   "artillery"
+  ]
+ },
+ "admiralty": {
+  "era": 1,
+  "cat": "military",
+  "reqs": [
+   "navigation"
+  ]
+ },
+ "army_reserves": {
+  "era": 1,
+  "cat": "military",
+  "reqs": [
+   "line_infantry"
+  ]
+ },
+ "line_infantry": {
+  "era": 1,
+  "cat": "military",
+  "reqs": [
+   "mandatory_service",
+   "military_drill"
+  ]
+ },
+ "paddle_steamer": {
+  "era": 1,
+  "cat": "military",
+  "reqs": [
+   "admiralty"
+  ]
+ },
+ "field_works": {
+  "era": 2,
+  "cat": "military",
+  "reqs": [
+   "napoleonic_warfare"
+  ]
+ },
+ "logistics": {
+  "era": 2,
+  "cat": "military",
+  "reqs": [
+   "napoleonic_warfare",
+   "army_reserves"
+  ]
+ },
+ "triage": {
+  "era": 2,
+  "cat": "military",
+  "reqs": [
+   "logistics"
+  ]
+ },
+ "shell_gun": {
+  "era": 2,
+  "cat": "military",
+  "reqs": [
+   "artillery"
+  ]
+ },
+ "percussion_cap": {
+  "era": 2,
+  "cat": "military",
+  "reqs": [
+   "gunsmithing"
+  ]
+ },
+ "rifling": {
+  "era": 2,
+  "cat": "military",
+  "reqs": [
+   "percussion_cap"
+  ]
+ },
+ "general_staff": {
+  "era": 2,
+  "cat": "military",
+  "reqs": [
+   "army_reserves"
+  ]
+ },
+ "screw_frigate": {
+  "era": 2,
+  "cat": "military",
+  "reqs": [
+   "paddle_steamer"
+  ]
+ },
+ "power_of_the_purse": {
+  "era": 2,
+  "cat": "military",
+  "reqs": [
+   "admiralty"
+  ]
+ },
+ "hydraulic_cranes": {
+  "era": 2,
+  "cat": "military",
+  "reqs": [
+   "drydocks"
+  ]
+ },
+ "modern_nursing": {
+  "era": 3,
+  "cat": "military",
+  "reqs": [
+   "triage"
+  ]
+ },
+ "enlistment_offices": {
+  "era": 3,
+  "cat": "military",
+  "reqs": [
+   "logistics"
+  ]
+ },
+ "electric_telegraph": {
+  "era": 2,
+  "cat": "military",
+  "reqs": [
+   "logistics"
+  ]
+ },
+ "military_statistics": {
+  "era": 3,
+  "cat": "military",
+  "reqs": [
+   "electric_telegraph",
+   "general_staff"
+  ]
+ },
+ "repeaters": {
+  "era": 3,
+  "cat": "military",
+  "reqs": [
+   "rifling"
+  ]
+ },
+ "breech_loading_artillery": {
+  "era": 3,
+  "cat": "military",
+  "reqs": [
+   "rifling",
+   "shell_gun"
+  ]
+ },
+ "handcranked_machine_gun": {
+  "era": 3,
+  "cat": "military",
+  "reqs": [
+   "repeaters",
+   "breech_loading_artillery"
+  ]
+ },
+ "self_propelled_torpedoes": {
+  "era": 3,
+  "cat": "military",
+  "reqs": [
+   "power_of_the_purse"
+  ]
+ },
+ "monitor_tech": {
+  "era": 3,
+  "cat": "military",
+  "reqs": [
+   "ironclad_tech",
+   "breech_loading_artillery"
+  ]
+ },
+ "ironclad_tech": {
+  "era": 3,
+  "cat": "military",
+  "reqs": [
+   "screw_frigate"
+  ]
+ },
+ "jeune_ecole": {
+  "era": 3,
+  "cat": "military",
+  "reqs": [
+   "self_propelled_torpedoes"
+  ]
+ },
+ "floating_harbor": {
+  "era": 3,
+  "cat": "military",
+  "reqs": [
+   "gantry_cranes"
+  ]
+ },
+ "gantry_cranes": {
+  "era": 3,
+  "cat": "military",
+  "reqs": [
+   "hydraulic_cranes",
+   "screw_frigate"
+  ]
+ },
+ "trench_works": {
+  "era": 4,
+  "cat": "military",
+  "reqs": [
+   "general_staff",
+   "electric_telegraph"
+  ]
+ },
+ "war_propaganda": {
+  "era": 4,
+  "cat": "military",
+  "reqs": [
+   "enlistment_offices"
+  ]
+ },
+ "wargaming": {
+  "era": 4,
+  "cat": "military",
+  "reqs": [
+   "military_statistics"
+  ]
+ },
+ "defense_in_depth": {
+  "era": 4,
+  "cat": "military",
+  "reqs": [
+   "trench_works",
+   "handcranked_machine_gun"
+  ]
+ },
+ "bolt_action_rifles": {
+  "era": 4,
+  "cat": "military",
+  "reqs": [
+   "repeaters"
+  ]
+ },
+ "automatic_machine_guns": {
+  "era": 4,
+  "cat": "military",
+  "reqs": [
+   "handcranked_machine_gun",
+   "bolt_action_rifles"
+  ]
+ },
+ "submarine": {
+  "era": 4,
+  "cat": "military",
+  "reqs": [
+   "self_propelled_torpedoes"
+  ]
+ },
+ "destroyer": {
+  "era": 5,
+  "cat": "military",
+  "reqs": [
+   "monitor_tech"
+  ]
+ },
+ "pre_dreadnought_tech": {
+  "era": 4,
+  "cat": "military",
+  "reqs": [
+   "ironclad_tech"
+  ]
+ },
+ "dreadnought_tech": {
+  "era": 4,
+  "cat": "military",
+  "reqs": [
+   "pre_dreadnought_tech",
+   "sea_lane_strategies",
+   "concrete_dockyards",
+   "zeppelins"
+  ]
+ },
+ "sea_lane_strategies": {
+  "era": 4,
+  "cat": "military",
+  "reqs": [
+   "jeune_ecole"
+  ]
+ },
+ "landing_craft": {
+  "era": 4,
+  "cat": "military",
+  "reqs": [
+   "jeune_ecole",
+   "monitor_tech"
+  ]
+ },
+ "concrete_dockyards": {
+  "era": 4,
+  "cat": "military",
+  "reqs": [
+   "floating_harbor"
+  ]
+ },
+ "nco_training": {
+  "era": 5,
+  "cat": "military",
+  "reqs": [
+   "wargaming",
+   "trench_works"
+  ]
+ },
+ "chemical_warfare": {
+  "era": 5,
+  "cat": "military",
+  "reqs": [
+   "automatic_machine_guns"
+  ]
+ },
+ "stormtroopers": {
+  "era": 5,
+  "cat": "military",
+  "reqs": [
+   "wargaming",
+   "trench_works"
+  ]
+ },
+ "concrete_fortifications": {
+  "era": 5,
+  "cat": "military",
+  "reqs": [
+   "defense_in_depth"
+  ]
+ },
+ "mobile_armor": {
+  "era": 5,
+  "cat": "military",
+  "reqs": [
+   "concrete_fortifications",
+   "nco_training"
+  ]
+ },
+ "military_aviation": {
+  "era": 4,
+  "cat": "military",
+  "reqs": [
+   "zeppelins",
+   "curtiss_early_aviation_tech",
+   "trench_works"
+  ]
+ },
+ "flamethrowers": {
+  "era": 5,
+  "cat": "military",
+  "reqs": [
+   "trench_works",
+   "automatic_machine_guns"
+  ]
+ },
+ "carrier_tech": {
+  "era": 5,
+  "cat": "military",
+  "reqs": [
+   "dreadnought_tech",
+   "curtiss_seaplanes_tech"
+  ]
+ },
+ "battleship_tech": {
+  "era": 5,
+  "cat": "military",
+  "reqs": [
+   "dreadnought_tech"
+  ]
+ },
+ "battlefleet_tactics": {
+  "era": 5,
+  "cat": "military",
+  "reqs": [
+   "battleship_tech",
+   "sea_lane_strategies"
+  ]
+ },
+ "urbanization": {
+  "era": 1,
+  "cat": "society",
+  "reqs": []
+ },
+ "urban_planning": {
+  "era": 1,
+  "cat": "society",
+  "reqs": [
+   "urbanization"
+  ]
+ },
+ "rationalism": {
+  "era": 1,
+  "cat": "society",
+  "reqs": []
+ },
+ "tech_bureaucracy": {
+  "era": 1,
+  "cat": "society",
+  "reqs": [
+   "urbanization"
+  ]
+ },
+ "currency_standards": {
+  "era": 1,
+  "cat": "society",
+  "reqs": [
+   "international_trade",
+   "centralization"
+  ]
+ },
+ "democracy": {
+  "era": 1,
+  "cat": "society",
+  "reqs": [
+   "rationalism"
+  ]
+ },
+ "romanticism": {
+  "era": 2,
+  "cat": "society",
+  "reqs": [
+   "elgar_classicism_tech"
+  ]
+ },
+ "international_trade": {
+  "era": 1,
+  "cat": "society",
+  "reqs": [
+   "tech_bureaucracy"
+  ]
+ },
+ "centralization": {
+  "era": 1,
+  "cat": "society",
+  "reqs": [
+   "tech_bureaucracy"
+  ]
+ },
+ "corporate_charters": {
+  "era": 2,
+  "cat": "society",
+  "reqs": [
+   "stock_exchange"
+  ]
+ },
+ "banking": {
+  "era": 1,
+  "cat": "society",
+  "reqs": [
+   "currency_standards"
+  ]
+ },
+ "academia": {
+  "era": 1,
+  "cat": "society",
+  "reqs": [
+   "rationalism"
+  ]
+ },
+ "colonization": {
+  "era": 1,
+  "cat": "society",
+  "reqs": [
+   "international_relations"
+  ]
+ },
+ "international_relations": {
+  "era": 1,
+  "cat": "society",
+  "reqs": [
+   "tech_bureaucracy"
+  ]
+ },
+ "law_enforcement": {
+  "era": 1,
+  "cat": "society",
+  "reqs": [
+   "tech_bureaucracy",
+   "urban_planning"
+  ]
+ },
+ "stock_exchange": {
+  "era": 1,
+  "cat": "society",
+  "reqs": [
+   "international_trade"
+  ]
+ },
+ "medical_degrees": {
+  "era": 1,
+  "cat": "society",
+  "reqs": [
+   "academia"
+  ]
+ },
+ "mass_communication": {
+  "era": 1,
+  "cat": "society",
+  "reqs": [
+   "democracy"
+  ]
+ },
+ "empiricism": {
+  "era": 1,
+  "cat": "society",
+  "reqs": [
+   "academia"
+  ]
+ },
+ "egalitarianism": {
+  "era": 2,
+  "cat": "society",
+  "reqs": [
+   "democracy"
+  ]
+ },
+ "pharmaceuticals": {
+  "era": 2,
+  "cat": "society",
+  "reqs": [
+   "panum_vaccination_tech"
+  ]
+ },
+ "modern_sewerage": {
+  "era": 2,
+  "cat": "society",
+  "reqs": [
+   "urban_planning"
+  ]
+ },
+ "quinine": {
+  "era": 2,
+  "cat": "society",
+  "reqs": [
+   "colonization",
+   "pharmaceuticals"
+  ]
+ },
+ "organized_sports": {
+  "era": 4,
+  "cat": "society",
+  "reqs": [
+   "pan-nationalism"
+  ]
+ },
+ "central_archives": {
+  "era": 2,
+  "cat": "society",
+  "reqs": [
+   "centralization"
+  ]
+ },
+ "central_banking": {
+  "era": 2,
+  "cat": "society",
+  "reqs": [
+   "banking"
+  ]
+ },
+ "joint_stock_companies": {
+  "era": 2,
+  "cat": "society",
+  "reqs": [
+   "banking",
+   "corporate_charters"
+  ]
+ },
+ "dialectics": {
+  "era": 2,
+  "cat": "society",
+  "reqs": [
+   "empiricism"
+  ]
+ },
+ "psychiatry": {
+  "era": 2,
+  "cat": "society",
+  "reqs": [
+   "empiricism"
+  ]
+ },
+ "realism": {
+  "era": 2,
+  "cat": "society",
+  "reqs": [
+   "romanticism"
+  ]
+ },
+ "nationalism": {
+  "era": 2,
+  "cat": "society",
+  "reqs": [
+   "mass_communication",
+   "international_relations"
+  ]
+ },
+ "labor_movement": {
+  "era": 2,
+  "cat": "society",
+  "reqs": [
+   "mass_communication",
+   "egalitarianism"
+  ]
+ },
+ "postal_savings": {
+  "era": 2,
+  "cat": "society",
+  "reqs": [
+   "stock_exchange"
+  ]
+ },
+ "human_rights": {
+  "era": 3,
+  "cat": "society",
+  "reqs": [
+   "egalitarianism"
+  ]
+ },
+ "feminism": {
+  "era": 4,
+  "cat": "society",
+  "reqs": [
+   "human_rights"
+  ]
+ },
+ "steel_frame_buildings": {
+  "era": 3,
+  "cat": "society",
+  "reqs": [
+   "modern_sewerage"
+  ]
+ },
+ "civilizing_mission": {
+  "era": 3,
+  "cat": "society",
+  "reqs": [
+   "quinine",
+   "nationalism"
+  ]
+ },
+ "anarchism": {
+  "era": 3,
+  "cat": "society",
+  "reqs": [
+   "egalitarianism"
+  ]
+ },
+ "socialism": {
+  "era": 3,
+  "cat": "society",
+  "reqs": [
+   "labor_movement",
+   "dialectics"
+  ]
+ },
+ "corporatism": {
+  "era": 3,
+  "cat": "society",
+  "reqs": [
+   "labor_movement",
+   "pan-nationalism"
+  ]
+ },
+ "pan-nationalism": {
+  "era": 3,
+  "cat": "society",
+  "reqs": [
+   "nationalism"
+  ]
+ },
+ "mutual_funds": {
+  "era": 3,
+  "cat": "society",
+  "reqs": [
+   "central_banking",
+   "postal_savings"
+  ]
+ },
+ "investment_banks": {
+  "era": 3,
+  "cat": "society",
+  "reqs": [
+   "joint_stock_companies",
+   "mutual_funds"
+  ]
+ },
+ "camera": {
+  "era": 3,
+  "cat": "society",
+  "reqs": [
+   "realism"
+  ]
+ },
+ "philosophical_pragmatism": {
+  "era": 3,
+  "cat": "society",
+  "reqs": [
+   "psychiatry"
+  ]
+ },
+ "identification_documents": {
+  "era": 3,
+  "cat": "society",
+  "reqs": [
+   "central_archives"
+  ]
+ },
+ "elevator": {
+  "era": 4,
+  "cat": "society",
+  "reqs": [
+   "steel_frame_buildings"
+  ]
+ },
+ "zeppelins": {
+  "era": 4,
+  "cat": "military",
+  "reqs": [
+   "steel_frame_buildings",
+   "curtiss_early_aviation_tech",
+   "wargaming"
+  ]
+ },
+ "malaria_prevention": {
+  "era": 4,
+  "cat": "society",
+  "reqs": [
+   "civilizing_mission",
+   "theiler_microbiology_tech"
+  ]
+ },
+ "central_planning": {
+  "era": 4,
+  "cat": "society",
+  "reqs": [
+   "identification_documents"
+  ]
+ },
+ "political_agitation": {
+  "era": 4,
+  "cat": "society",
+  "reqs": [
+   "anarchism",
+   "socialism",
+   "corporatism"
+  ]
+ },
+ "international_exchange_standards": {
+  "era": 4,
+  "cat": "society",
+  "reqs": [
+   "mutual_funds"
+  ]
+ },
+ "corporate_management": {
+  "era": 4,
+  "cat": "society",
+  "reqs": [
+   "investment_banks"
+  ]
+ },
+ "psychoanalysis": {
+  "era": 4,
+  "cat": "society",
+  "reqs": [
+   "philosophical_pragmatism"
+  ]
+ },
+ "film": {
+  "era": 4,
+  "cat": "society",
+  "reqs": [
+   "camera"
+  ]
+ },
+ "multilateral_alliances": {
+  "era": 4,
+  "cat": "society",
+  "reqs": [
+   "pan-nationalism"
+  ]
+ },
+ "mass_surveillance": {
+  "era": 5,
+  "cat": "society",
+  "reqs": [
+   "central_planning"
+  ]
+ },
+ "antibiotics": {
+  "era": 6,
+  "cat": "society",
+  "reqs": [
+   "molecular_biology",
+   "penicillin"
+  ]
+ },
+ "mass_propaganda": {
+  "era": 5,
+  "cat": "society",
+  "reqs": [
+   "political_agitation",
+   "elgar_mass_culture_tech"
+  ]
+ },
+ "modern_financial_instruments": {
+  "era": 5,
+  "cat": "society",
+  "reqs": [
+   "international_exchange_standards"
+  ]
+ },
+ "macroeconomics": {
+  "era": 5,
+  "cat": "society",
+  "reqs": [
+   "international_exchange_standards",
+   "corporate_management"
+  ]
+ },
+ "behaviorism": {
+  "era": 5,
+  "cat": "society",
+  "reqs": [
+   "psychoanalysis"
+  ]
+ },
+ "analytical_philosophy": {
+  "era": 5,
+  "cat": "society",
+  "reqs": [
+   "psychoanalysis"
+  ]
+ },
+ "paved_roads": {
+  "era": 5,
+  "cat": "society",
+  "reqs": [
+   "elevator"
+  ]
+ },
+ "curtiss_modern_aviation_tech": {
+  "era": 6,
+  "cat": "military",
+  "reqs": [
+   "bombing"
+  ]
+ },
+ "agassiz_geology_tech": {
+  "era": 1,
+  "cat": "production",
+  "reqs": [
+   "shaft_mining"
+  ]
+ },
+ "verrier_modern_physics_tech": {
+  "era": 4,
+  "cat": "production",
+  "reqs": [
+   "verrier_electromagnetism_tech"
+  ]
+ },
+ "verrier_nuclear_physics_tech": {
+  "era": 5,
+  "cat": "production",
+  "reqs": [
+   "verrier_modern_physics_tech"
+  ]
+ },
+ "mendelejew_synthetic_fuel_tech": {
+  "era": 6,
+  "cat": "production",
+  "reqs": [
+   "selective_mineral_extraction"
+  ]
+ },
+ "mendelejew_synthetic_rubber_tech": {
+  "era": 5,
+  "cat": "production",
+  "reqs": [
+   "oil_distillation"
+  ]
+ },
+ "vikelas_streamliners_tech": {
+  "era": 6,
+  "cat": "production",
+  "reqs": [
+   "thermal_cracking"
+  ]
+ },
+ "verrier_astro_physics_tech": {
+  "era": 6,
+  "cat": "production",
+  "reqs": [
+   "verrier_nuclear_physics_tech"
+  ]
+ },
+ "dubois_theory_of_evolution_tech": {
+  "era": 3,
+  "cat": "society",
+  "reqs": [
+   "dialectics",
+   "pharmaceuticals"
+  ]
+ },
+ "dubois_genetics_tech": {
+  "era": 4,
+  "cat": "society",
+  "reqs": [
+   "dubois_nature_protection_tech"
+  ]
+ },
+ "panum_antitoxins_tech": {
+  "era": 4,
+  "cat": "society",
+  "reqs": [
+   "malaria_prevention"
+  ]
+ },
+ "curtiss_montgolfier_balloon_tech": {
+  "era": 1,
+  "cat": "military",
+  "reqs": []
+ },
+ "curtiss_messenger_pidgeons_tech": {
+  "era": 2,
+  "cat": "military",
+  "reqs": [
+   "curtiss_montgolfier_balloon_tech"
+  ]
+ },
+ "curtiss_reconnaissance_balloon_tech": {
+  "era": 3,
+  "cat": "military",
+  "reqs": [
+   "curtiss_messenger_pidgeons_tech"
+  ]
+ },
+ "curtiss_early_aviation_tech": {
+  "era": 4,
+  "cat": "military",
+  "reqs": [
+   "curtiss_reconnaissance_balloon_tech"
+  ]
+ },
+ "agassiz_sounding_tech": {
+  "era": 5,
+  "cat": "military",
+  "reqs": [
+   "submarine"
+  ]
+ },
+ "curtiss_seaplanes_tech": {
+  "era": 5,
+  "cat": "military",
+  "reqs": [
+   "military_aviation"
+  ]
+ },
+ "verrier_physics_tech": {
+  "era": 1,
+  "cat": "production",
+  "reqs": []
+ },
+ "verrier_chemistry_tech": {
+  "era": 2,
+  "cat": "production",
+  "reqs": [
+   "verrier_physics_tech",
+   "distillation"
+  ]
+ },
+ "manzoni_rotary_press_tech": {
+  "era": 2,
+  "cat": "production",
+  "reqs": [
+   "lathe"
+  ]
+ },
+ "verrier_astronomy_tech": {
+  "era": 2,
+  "cat": "production",
+  "reqs": [
+   "verrier_physics_tech",
+   "mechanical_tools"
+  ]
+ },
+ "manzoni_linotype_tech": {
+  "era": 3,
+  "cat": "production",
+  "reqs": [
+   "manzoni_rotary_press_tech"
+  ]
+ },
+ "verrier_electromagnetism_tech": {
+  "era": 3,
+  "cat": "production",
+  "reqs": [
+   "verrier_astronomy_tech"
+  ]
+ },
+ "elgar_classicism_tech": {
+  "era": 1,
+  "cat": "society",
+  "reqs": [
+   "academia"
+  ]
+ },
+ "panum_vaccination_tech": {
+  "era": 1,
+  "cat": "society",
+  "reqs": [
+   "medical_degrees"
+  ]
+ },
+ "elgar_irrationalism_tech": {
+  "era": 2,
+  "cat": "society",
+  "reqs": [
+   "romanticism"
+  ]
+ },
+ "theiler_microbiology_tech": {
+  "era": 3,
+  "cat": "society",
+  "reqs": [
+   "quinine"
+  ]
+ },
+ "dubois_nature_protection_tech": {
+  "era": 3,
+  "cat": "society",
+  "reqs": [
+   "dubois_theory_of_evolution_tech"
+  ]
+ },
+ "elgar_modern_art_tech": {
+  "era": 4,
+  "cat": "society",
+  "reqs": [
+   "civilizing_mission"
+  ]
+ },
+ "elgar_mass_culture_tech": {
+  "era": 5,
+  "cat": "society",
+  "reqs": [
+   "elgar_modern_art_tech",
+   "silent_cinema"
+  ]
+ },
+ "modern_warplanes": {
+  "era": 5,
+  "cat": "military",
+  "reqs": [
+   "military_aviation",
+   "curtiss_seaplanes_tech"
+  ]
+ },
+ "military_encryption": {
+  "era": 6,
+  "cat": "military",
+  "reqs": [
+   "agassiz_sounding_tech"
+  ]
+ },
+ "mechanized_infantry": {
+  "era": 6,
+  "cat": "military",
+  "reqs": [
+   "mobile_armor"
+  ]
+ },
+ "blitzkrieg": {
+  "era": 6,
+  "cat": "military",
+  "reqs": [
+   "stormtroopers",
+   "mechanized_infantry"
+  ]
+ },
+ "amphibious_warfare": {
+  "era": 6,
+  "cat": "military",
+  "reqs": [
+   "stormtroopers",
+   "carrier_tech"
+  ]
+ },
+ "air_support": {
+  "era": 6,
+  "cat": "military",
+  "reqs": [
+   "modern_warplanes"
+  ]
+ },
+ "rocketery": {
+  "era": 6,
+  "cat": "military",
+  "reqs": [
+   "flamethrowers"
+  ]
+ },
+ "bombing": {
+  "era": 6,
+  "cat": "military",
+  "reqs": [
+   "modern_warplanes"
+  ]
+ },
+ "paratroopers": {
+  "era": 6,
+  "cat": "military",
+  "reqs": [
+   "stormtroopers",
+   "modern_warplanes"
+  ]
+ },
+ "naval_oil_propulsion": {
+  "era": 6,
+  "cat": "military",
+  "reqs": [
+   "concrete_dockyards",
+   "agassiz_sounding_tech"
+  ]
+ },
+ "atomic_bomb": {
+  "era": 6,
+  "cat": "military",
+  "reqs": [
+   "bombing",
+   "chemical_warfare"
+  ]
+ },
+ "semi_automatic_rifle": {
+  "era": 6,
+  "cat": "military",
+  "reqs": [
+   "flamethrowers"
+  ]
+ },
+ "rocket_artillery": {
+  "era": 6,
+  "cat": "military",
+  "reqs": [
+   "rocketery",
+   "mechanized_infantry"
+  ]
+ },
+ "hydrogen_bomb": {
+  "era": 7,
+  "cat": "military",
+  "reqs": []
+ },
+ "jet_aviation": {
+  "era": 7,
+  "cat": "military",
+  "reqs": [
+   "curtiss_modern_aviation_tech"
+  ]
+ },
+ "space_rocketery": {
+  "era": 7,
+  "cat": "military",
+  "reqs": [
+   "rocketery"
+  ]
+ },
+ "advanced_harbor_facilities": {
+  "era": 7,
+  "cat": "military",
+  "reqs": [
+   "naval_oil_propulsion"
+  ]
+ },
+ "assault_rifles": {
+  "era": 7,
+  "cat": "military",
+  "reqs": [
+   "semi_automatic_rifle",
+   "blitzkrieg"
+  ]
+ },
+ "modular_shipbuilding": {
+  "era": 7,
+  "cat": "military",
+  "reqs": [
+   "advanced_harbor_facilities"
+  ]
+ },
+ "main_battle_tank": {
+  "era": 7,
+  "cat": "military",
+  "reqs": [
+   "assault_rifles"
+  ]
+ },
+ "helicopters": {
+  "era": 7,
+  "cat": "military",
+  "reqs": [
+   "air_support",
+   "paratroopers"
+  ]
+ },
+ "radar": {
+  "era": 7,
+  "cat": "military",
+  "reqs": [
+   "bombing"
+  ]
+ },
+ "electronic_countermeasures": {
+  "era": 7,
+  "cat": "military",
+  "reqs": [
+   "radar"
+  ]
+ },
+ "nuclear_submarine": {
+  "era": 7,
+  "cat": "military",
+  "reqs": [
+   "guided_missiles",
+   "radar"
+  ]
+ },
+ "precision_ammunition": {
+  "era": 7,
+  "cat": "military",
+  "reqs": [
+   "assault_rifles"
+  ]
+ },
+ "guided_missiles": {
+  "era": 7,
+  "cat": "military",
+  "reqs": [
+   "rocket_artillery"
+  ]
+ },
+ "satellites": {
+  "era": 7,
+  "cat": "military",
+  "reqs": [
+   "radar",
+   "space_rocketery"
+  ]
+ },
+ "modern_naval_doctrine": {
+  "era": 7,
+  "cat": "military",
+  "reqs": [
+   "carrier_tech",
+   "battlefleet_tactics",
+   "military_encryption"
+  ]
+ },
+ "modern_battleships": {
+  "era": 7,
+  "cat": "military",
+  "reqs": [
+   "modern_naval_doctrine"
+  ]
+ },
+ "naval_logistic_automation": {
+  "era": 8,
+  "cat": "military",
+  "reqs": [
+   "modular_shipbuilding",
+   "modern_battleships"
+  ]
+ },
+ "anti_satellite_weapons": {
+  "era": 8,
+  "cat": "military",
+  "reqs": [
+   "satellites",
+   "electronic_countermeasures"
+  ]
+ },
+ "electronic_warfare": {
+  "era": 8,
+  "cat": "military",
+  "reqs": [
+   "anti_satellite_weapons"
+  ]
+ },
+ "supersonic_aviation": {
+  "era": 8,
+  "cat": "military",
+  "reqs": [
+   "jet_aviation"
+  ]
+ },
+ "wide_body_airliners": {
+  "era": 8,
+  "cat": "military",
+  "reqs": [
+   "supersonic_aviation"
+  ]
+ },
+ "composite_armor": {
+  "era": 8,
+  "cat": "military",
+  "reqs": [
+   "main_battle_tank"
+  ]
+ },
+ "laser_guided_weapons": {
+  "era": 8,
+  "cat": "military",
+  "reqs": [
+   "precision_ammunition",
+   "guided_missiles"
+  ]
+ },
+ "integrated_naval_air_tactics": {
+  "era": 8,
+  "cat": "military",
+  "reqs": [
+   "naval_logistic_automation",
+   "supersonic_aviation"
+  ]
+ },
+ "high_performance_apparel": {
+  "era": 8,
+  "cat": "military",
+  "reqs": [
+   "composite_armor",
+   "assault_rifles"
+  ]
+ },
+ "astronautics": {
+  "era": 8,
+  "cat": "military",
+  "reqs": [
+   "satellites",
+   "guided_missiles"
+  ]
+ },
+ "awacs": {
+  "era": 8,
+  "cat": "military",
+  "reqs": [
+   "electronic_countermeasures",
+   "jet_aviation"
+  ]
+ },
+ "icbms": {
+  "era": 8,
+  "cat": "military",
+  "reqs": [
+   "guided_missiles"
+  ]
+ },
+ "stealth_technology": {
+  "era": 8,
+  "cat": "military",
+  "reqs": [
+   "awacs",
+   "nuclear_submarine"
+  ]
+ },
+ "cyber_warfare": {
+  "era": 9,
+  "cat": "military",
+  "reqs": [
+   "network_centric_warfare",
+   "electronic_warfare"
+  ]
+ },
+ "precision_strike_doctrine": {
+  "era": 9,
+  "cat": "military",
+  "reqs": [
+   "icbms",
+   "stealth_technology"
+  ]
+ },
+ "military_uav": {
+  "era": 9,
+  "cat": "military",
+  "reqs": [
+   "laser_guided_weapons",
+   "composite_armor"
+  ]
+ },
+ "military_ugv": {
+  "era": 9,
+  "cat": "military",
+  "reqs": [
+   "military_uav"
+  ]
+ },
+ "network_centric_warfare": {
+  "era": 9,
+  "cat": "military",
+  "reqs": [
+   "stealth_technology",
+   "integrated_naval_air_tactics"
+  ]
+ },
+ "cannon_launched_guided_projectiles": {
+  "era": 9,
+  "cat": "military",
+  "reqs": [
+   "composite_armor",
+   "high_performance_apparel"
+  ]
+ },
+ "directed_energy_weapons": {
+  "era": 9,
+  "cat": "military",
+  "reqs": [
+   "precision_strike_doctrine",
+   "electronic_warfare"
+  ]
+ },
+ "exoskeleton_warfare": {
+  "era": 10,
+  "cat": "military",
+  "reqs": [
+   "cyber_warfare"
+  ]
+ },
+ "ai_warfare": {
+  "era": 10,
+  "cat": "military",
+  "reqs": [
+   "military_ugv",
+   "network_centric_warfare"
+  ]
+ },
+ "orbital_kinetic_weapons": {
+  "era": 11,
+  "cat": "military",
+  "reqs": [
+   "directed_energy_weapons"
+  ]
+ },
+ "mecha_engineering": {
+  "era": 11,
+  "cat": "military",
+  "reqs": [
+   "ai_warfare"
+  ]
+ },
+ "alloysworking": {
+  "era": 1,
+  "cat": "production",
+  "reqs": [
+   "shaft_mining"
+  ]
+ },
+ "coal_gasification": {
+  "era": 1,
+  "cat": "production",
+  "reqs": [
+   "shaft_mining"
+  ]
+ },
+ "quartz_glass": {
+  "era": 4,
+  "cat": "production",
+  "reqs": [
+   "verrier_modern_physics_tech"
+  ]
+ },
+ "oil_distillation": {
+  "era": 4,
+  "cat": "production",
+  "reqs": [
+   "pumpjacks"
+  ]
+ },
+ "cabled_wire": {
+  "era": 4,
+  "cat": "production",
+  "reqs": [
+   "vulcanization"
+  ]
+ },
+ "offset_printing": {
+  "era": 5,
+  "cat": "production",
+  "reqs": [
+   "manzoni_linotype_tech",
+   "art_silk"
+  ]
+ },
+ "synthetic_cosmetics": {
+  "era": 5,
+  "cat": "production",
+  "reqs": [
+   "automatic_bottle_blowers"
+  ]
+ },
+ "bauxite_processing": {
+  "era": 4,
+  "cat": "production",
+  "reqs": [
+   "electrical_capacitors"
+  ]
+ },
+ "bayer_process": {
+  "era": 5,
+  "cat": "production",
+  "reqs": [
+   "bauxite_processing"
+  ]
+ },
+ "selective_mineral_extraction": {
+  "era": 5,
+  "cat": "production",
+  "reqs": [
+   "quartz_glass",
+   "arc_welding"
+  ]
+ },
+ "polyethylene": {
+  "era": 5,
+  "cat": "production",
+  "reqs": [
+   "oil_distillation",
+   "plastics"
+  ]
+ },
+ "geothermal_energy": {
+  "era": 5,
+  "cat": "production",
+  "reqs": [
+   "steam_turbine"
+  ]
+ },
+ "vacuum_distillation": {
+  "era": 5,
+  "cat": "production",
+  "reqs": [
+   "oil_turbine"
+  ]
+ },
+ "natural_gas_extraction": {
+  "era": 5,
+  "cat": "production",
+  "reqs": [
+   "compression_ignition",
+   "geothermal_energy"
+  ]
+ },
+ "synthetic_pesticides": {
+  "era": 5,
+  "cat": "production",
+  "reqs": [
+   "nitrogen_fixation"
+  ]
+ },
+ "kraft_recovery_process": {
+  "era": 6,
+  "cat": "production",
+  "reqs": [
+   "mendelejew_synthetic_fuel_tech",
+   "offset_printing"
+  ]
+ },
+ "advanced_wire": {
+  "era": 6,
+  "cat": "production",
+  "reqs": [
+   "alkaline_battery"
+  ]
+ },
+ "silicon": {
+  "era": 6,
+  "cat": "production",
+  "reqs": [
+   "selective_mineral_extraction"
+  ]
+ },
+ "alkaline_battery": {
+  "era": 6,
+  "cat": "production",
+  "reqs": [
+   "selective_mineral_extraction"
+  ]
+ },
+ "gas_turbine": {
+  "era": 6,
+  "cat": "production",
+  "reqs": [
+   "natural_gas_extraction"
+  ]
+ },
+ "national_power_grid": {
+  "era": 6,
+  "cat": "production",
+  "reqs": [
+   "cabled_wire"
+  ]
+ },
+ "green_revolution": {
+  "era": 6,
+  "cat": "production",
+  "reqs": [
+   "synthetic_pesticides",
+   "compression_ignition"
+  ]
+ },
+ "modern_tools": {
+  "era": 6,
+  "cat": "production",
+  "reqs": [
+   "polyethylene"
+  ]
+ },
+ "hydroponic_farming": {
+  "era": 7,
+  "cat": "production",
+  "reqs": [
+   "green_revolution",
+   "modern_tools"
+  ]
+ },
+ "rudimental_home_appliances": {
+  "era": 6,
+  "cat": "production",
+  "reqs": [
+   "bayer_process",
+   "flash_freezing"
+  ]
+ },
+ "semiconductor": {
+  "era": 6,
+  "cat": "production",
+  "reqs": [
+   "silicon"
+  ]
+ },
+ "nuclear_reactor": {
+  "era": 6,
+  "cat": "production",
+  "reqs": []
+ },
+ "thermal_cracking": {
+  "era": 6,
+  "cat": "production",
+  "reqs": [
+   "compression_ignition"
+  ]
+ },
+ "cathode_tube": {
+  "era": 6,
+  "cat": "production",
+  "reqs": [
+   "rudimental_home_appliances"
+  ]
+ },
+ "supermarket": {
+  "era": 6,
+  "cat": "production",
+  "reqs": [
+   "flash_freezing",
+   "dough_rollers"
+  ]
+ },
+ "fast_food": {
+  "era": 6,
+  "cat": "production",
+  "reqs": [
+   "supermarket"
+  ]
+ },
+ "synthetic_fibres": {
+  "era": 6,
+  "cat": "production",
+  "reqs": [
+   "polyethylene",
+   "synthetic_cosmetics"
+  ]
+ },
+ "elastomers": {
+  "era": 6,
+  "cat": "production",
+  "reqs": [
+   "synthetic_fibres"
+  ]
+ },
+ "enhanced_cracking_distillation": {
+  "era": 6,
+  "cat": "production",
+  "reqs": [
+   "thermal_cracking"
+  ]
+ },
+ "direct_reduced_iron": {
+  "era": 6,
+  "cat": "production",
+  "reqs": [
+   "natural_gas_extraction"
+  ]
+ },
+ "mechanical_arms": {
+  "era": 6,
+  "cat": "production",
+  "reqs": [
+   "modern_tools",
+   "vacuum_distillation"
+  ]
+ },
+ "high_voltage_transmission": {
+  "era": 7,
+  "cat": "production",
+  "reqs": [
+   "national_power_grid"
+  ]
+ },
+ "fast_modular_furniture": {
+  "era": 7,
+  "cat": "production",
+  "reqs": [
+   "supermarket"
+  ]
+ },
+ "horizontal_drilling": {
+  "era": 7,
+  "cat": "production",
+  "reqs": [
+   "hdpe"
+  ]
+ },
+ "rare_earths": {
+  "era": 7,
+  "cat": "production",
+  "reqs": [
+   "oxygen_steelmaking_process"
+  ]
+ },
+ "modern_cosmetics": {
+  "era": 7,
+  "cat": "production",
+  "reqs": [
+   "supermarket",
+   "elastomers"
+  ]
+ },
+ "hdpe": {
+  "era": 7,
+  "cat": "production",
+  "reqs": [
+   "elastomers"
+  ]
+ },
+ "polyester_synthesis": {
+  "era": 7,
+  "cat": "production",
+  "reqs": [
+   "hdpe",
+   "fast_food"
+  ]
+ },
+ "proto_digital_devices": {
+  "era": 7,
+  "cat": "production",
+  "reqs": [
+   "semiconductor",
+   "basic_home_appliances"
+  ]
+ },
+ "photovoltaic_effect": {
+  "era": 7,
+  "cat": "production",
+  "reqs": [
+   "verrier_astro_physics_tech"
+  ]
+ },
+ "sea_water_desalination": {
+  "era": 8,
+  "cat": "production",
+  "reqs": [
+   "hdpe"
+  ]
+ },
+ "oxygen_steelmaking_process": {
+  "era": 7,
+  "cat": "production",
+  "reqs": [
+   "direct_reduced_iron"
+  ]
+ },
+ "second_nuclear_reactor": {
+  "era": 7,
+  "cat": "production",
+  "reqs": [
+   "integrated_circuits"
+  ]
+ },
+ "modern_transport": {
+  "era": 7,
+  "cat": "production",
+  "reqs": [
+   "enhanced_cracking_distillation",
+   "mechanical_arms"
+  ]
+ },
+ "bullet_train_tech": {
+  "era": 7,
+  "cat": "production",
+  "reqs": [
+   "vikelas_streamliners_tech",
+   "modern_transport"
+  ]
+ },
+ "basic_home_appliances": {
+  "era": 7,
+  "cat": "production",
+  "reqs": [
+   "advanced_wire",
+   "mechanical_arms"
+  ]
+ },
+ "integrated_circuits": {
+  "era": 7,
+  "cat": "production",
+  "reqs": [
+   "semiconductor"
+  ]
+ },
+ "gas_liquefaction": {
+  "era": 7,
+  "cat": "production",
+  "reqs": [
+   "gas_turbine"
+  ]
+ },
+ "fuel_cell_tech": {
+  "era": 7,
+  "cat": "production",
+  "reqs": [
+   "photovoltaic_effect"
+  ]
+ },
+ "laser": {
+  "era": 7,
+  "cat": "production",
+  "reqs": [
+   "cathode_tube"
+  ]
+ },
+ "computer": {
+  "era": 7,
+  "cat": "production",
+  "reqs": [
+   "integrated_circuits"
+  ]
+ },
+ "mechatronics": {
+  "era": 7,
+  "cat": "production",
+  "reqs": [
+   "integrated_circuits",
+   "laser"
+  ]
+ },
+ "tv_color": {
+  "era": 7,
+  "cat": "production",
+  "reqs": [
+   "cathode_tube"
+  ]
+ },
+ "heavy_machinery": {
+  "era": 7,
+  "cat": "production",
+  "reqs": [
+   "modern_transport"
+  ]
+ },
+ "advanced_electric_arc_processes": {
+  "era": 8,
+  "cat": "production",
+  "reqs": [
+   "oxygen_steelmaking_process",
+   "gas_liquefaction"
+  ]
+ },
+ "continuous_casting": {
+  "era": 8,
+  "cat": "production",
+  "reqs": [
+   "advanced_electric_arc_processes"
+  ]
+ },
+ "home_delivery_networks": {
+  "era": 8,
+  "cat": "production",
+  "reqs": [
+   "fast_food",
+   "modern_transport"
+  ]
+ },
+ "hydraulic_fracturing": {
+  "era": 8,
+  "cat": "production",
+  "reqs": [
+   "horizontal_drilling"
+  ]
+ },
+ "optic_fibers": {
+  "era": 8,
+  "cat": "production",
+  "reqs": [
+   "laser"
+  ]
+ },
+ "acquafarm_systems": {
+  "era": 8,
+  "cat": "production",
+  "reqs": [
+   "hydroponic_farming"
+  ]
+ },
+ "micro_processors": {
+  "era": 8,
+  "cat": "production",
+  "reqs": [
+   "mechatronics"
+  ]
+ },
+ "cnc_control": {
+  "era": 8,
+  "cat": "production",
+  "reqs": [
+   "mechatronics",
+   "computer"
+  ]
+ },
+ "user_interface": {
+  "era": 8,
+  "cat": "production",
+  "reqs": [
+   "computer",
+   "tv_color"
+  ]
+ },
+ "personal_computer": {
+  "era": 8,
+  "cat": "production",
+  "reqs": [
+   "user_interface",
+   "micro_processors"
+  ]
+ },
+ "wind_turbines": {
+  "era": 8,
+  "cat": "production",
+  "reqs": [
+   "fuel_cell_tech"
+  ]
+ },
+ "hybrid_vehicles": {
+  "era": 8,
+  "cat": "production",
+  "reqs": [
+   "bullet_train_tech"
+  ]
+ },
+ "embedded_control_systems": {
+  "era": 8,
+  "cat": "production",
+  "reqs": [
+   "micro_processors"
+  ]
+ },
+ "automated_industrial_robots": {
+  "era": 8,
+  "cat": "production",
+  "reqs": [
+   "cnc_control",
+   "micro_processors"
+  ]
+ },
+ "paper_recycling": {
+  "era": 8,
+  "cat": "production",
+  "reqs": [
+   "home_delivery_networks",
+   "sea_water_desalination"
+  ]
+ },
+ "controlled_environment_agriculture": {
+  "era": 8,
+  "cat": "production",
+  "reqs": [
+   "micro_processors",
+   "acquafarm_systems"
+  ]
+ },
+ "mine_precision_blasting": {
+  "era": 8,
+  "cat": "production",
+  "reqs": [
+   "high_pressure_grinding_rolls",
+   "optic_fibers"
+  ]
+ },
+ "high_pressure_grinding_rolls": {
+  "era": 8,
+  "cat": "production",
+  "reqs": [
+   "heavy_machinery",
+   "rare_earths"
+  ]
+ },
+ "autonomous_and_remote_ops_mining": {
+  "era": 9,
+  "cat": "production",
+  "reqs": [
+   "mine_precision_blasting",
+   "rare_earths_advanced_purification"
+  ]
+ },
+ "on_demand_delivery": {
+  "era": 9,
+  "cat": "production",
+  "reqs": [
+   "home_delivery_networks",
+   "automated_industrial_robots"
+  ]
+ },
+ "rare_earths_advanced_purification": {
+  "era": 9,
+  "cat": "production",
+  "reqs": [
+   "high_pressure_grinding_rolls"
+  ]
+ },
+ "advanced_alloys": {
+  "era": 9,
+  "cat": "production",
+  "reqs": [
+   "rare_earths_advanced_purification",
+   "continuous_casting"
+  ]
+ },
+ "advanced_water_filtration": {
+  "era": 9,
+  "cat": "production",
+  "reqs": [
+   "embedded_control_systems",
+   "sea_water_desalination"
+  ]
+ },
+ "vertical_farming": {
+  "era": 9,
+  "cat": "production",
+  "reqs": [
+   "controlled_environment_agriculture"
+  ]
+ },
+ "mobile_phone": {
+  "era": 9,
+  "cat": "production",
+  "reqs": [
+   "proto_digital_devices",
+   "user_interface"
+  ]
+ },
+ "wireless_broadband_networks": {
+  "era": 9,
+  "cat": "production",
+  "reqs": [
+   "optic_fibers"
+  ]
+ },
+ "plastic_recovery": {
+  "era": 9,
+  "cat": "production",
+  "reqs": [
+   "paper_recycling"
+  ]
+ },
+ "cobots": {
+  "era": 9,
+  "cat": "production",
+  "reqs": [
+   "automated_industrial_robots",
+   "wireless_broadband_networks"
+  ]
+ },
+ "third_nuclear_reactor": {
+  "era": 9,
+  "cat": "production",
+  "reqs": [
+   "embedded_control_systems"
+  ]
+ },
+ "mobile_devices": {
+  "era": 9,
+  "cat": "production",
+  "reqs": [
+   "personal_computer",
+   "wireless_broadband_networks",
+   "mobile_phone"
+  ]
+ },
+ "smart_vehicles": {
+  "era": 9,
+  "cat": "production",
+  "reqs": [
+   "hybrid_vehicles",
+   "embedded_control_systems"
+  ]
+ },
+ "lithium_battery": {
+  "era": 9,
+  "cat": "production",
+  "reqs": [
+   "rare_earths_advanced_purification"
+  ]
+ },
+ "high_definition_television": {
+  "era": 9,
+  "cat": "production",
+  "reqs": [
+   "user_interface"
+  ]
+ },
+ "parallel_computing_architecture": {
+  "era": 9,
+  "cat": "production",
+  "reqs": [
+   "micro_processors"
+  ]
+ },
+ "biorefining": {
+  "era": 9,
+  "cat": "production",
+  "reqs": [
+   "plastic_recovery",
+   "urban_sustainability"
+  ]
+ },
+ "iot_driven_manufacturing": {
+  "era": 10,
+  "cat": "production",
+  "reqs": [
+   "advanced_personal_computer",
+   "cobots",
+   "smartphones"
+  ]
+ },
+ "civil_drones": {
+  "era": 10,
+  "cat": "production",
+  "reqs": [
+   "cobots",
+   "mobile_devices"
+  ]
+ },
+ "smartphones": {
+  "era": 10,
+  "cat": "production",
+  "reqs": [
+   "mobile_devices",
+   "lithium_battery"
+  ]
+ },
+ "advanced_personal_computer": {
+  "era": 10,
+  "cat": "production",
+  "reqs": [
+   "parallel_computing_architecture",
+   "high_definition_television"
+  ]
+ },
+ "euv_photolithography": {
+  "era": 10,
+  "cat": "production",
+  "reqs": [
+   "advanced_personal_computer"
+  ]
+ },
+ "smart_appliances": {
+  "era": 10,
+  "cat": "production",
+  "reqs": [
+   "high_definition_television"
+  ]
+ },
+ "advanced_solar_panels": {
+  "era": 10,
+  "cat": "production",
+  "reqs": [
+   "lithium_battery"
+  ]
+ },
+ "smart_energy_grid": {
+  "era": 10,
+  "cat": "production",
+  "reqs": [
+   "advanced_solar_panels"
+  ]
+ },
+ "electric_vehicles": {
+  "era": 10,
+  "cat": "production",
+  "reqs": [
+   "lithium_battery",
+   "smart_vehicles"
+  ]
+ },
+ "carbon_capture_storage": {
+  "era": 10,
+  "cat": "production",
+  "reqs": [
+   "hydraulic_fracturing",
+   "advanced_water_filtration"
+  ]
+ },
+ "green_hydrogen_steelmaking": {
+  "era": 10,
+  "cat": "production",
+  "reqs": [
+   "advanced_alloys"
+  ]
+ },
+ "precision_agriculture": {
+  "era": 10,
+  "cat": "production",
+  "reqs": [
+   "autonomous_and_remote_ops_mining"
+  ]
+ },
+ "additive_manufacturing": {
+  "era": 11,
+  "cat": "production",
+  "reqs": [
+   "iot_driven_manufacturing"
+  ]
+ },
+ "autonomous_road_vehicles": {
+  "era": 11,
+  "cat": "production",
+  "reqs": [
+   "electric_vehicles",
+   "iot_driven_manufacturing"
+  ]
+ },
+ "nuclear_fusion_reactor": {
+  "era": 11,
+  "cat": "production",
+  "reqs": []
+ },
+ "silent_cinema": {
+  "era": 4,
+  "cat": "society",
+  "reqs": [
+   "film"
+  ]
+ },
+ "international_organizations": {
+  "era": 5,
+  "cat": "society",
+  "reqs": [
+   "feminism",
+   "international_exchange_standards"
+  ]
+ },
+ "jazz_blues": {
+  "era": 5,
+  "cat": "society",
+  "reqs": [
+   "elgar_mass_culture_tech"
+  ]
+ },
+ "keynesian_economics": {
+  "era": 5,
+  "cat": "society",
+  "reqs": [
+   "behaviorism",
+   "macroeconomics"
+  ]
+ },
+ "modern_urban_planning": {
+  "era": 5,
+  "cat": "society",
+  "reqs": [
+   "paved_roads"
+  ]
+ },
+ "molecular_biology": {
+  "era": 5,
+  "cat": "society",
+  "reqs": [
+   "dubois_genetics_tech"
+  ]
+ },
+ "penicillin": {
+  "era": 5,
+  "cat": "society",
+  "reqs": [
+   "panum_antitoxins_tech"
+  ]
+ },
+ "socialdemocracy": {
+  "era": 6,
+  "cat": "society",
+  "reqs": [
+   "international_organizations",
+   "keynesian_economics"
+  ]
+ },
+ "highway_systems": {
+  "era": 6,
+  "cat": "society",
+  "reqs": [
+   "modern_urban_planning"
+  ]
+ },
+ "international_travel": {
+  "era": 6,
+  "cat": "society",
+  "reqs": [
+   "highway_systems",
+   "elgar_mass_culture_tech"
+  ]
+ },
+ "decolonization": {
+  "era": 6,
+  "cat": "society",
+  "reqs": [
+   "international_organizations",
+   "antibiotics"
+  ]
+ },
+ "market_studies": {
+  "era": 6,
+  "cat": "society",
+  "reqs": [
+   "mass_surveillance",
+   "modern_financial_instruments",
+   "keynesian_economics",
+   "mass_propaganda"
+  ]
+ },
+ "cryptographic_communication": {
+  "era": 6,
+  "cat": "society",
+  "reqs": [
+   "mass_surveillance"
+  ]
+ },
+ "secure_market_transactions": {
+  "era": 6,
+  "cat": "society",
+  "reqs": [
+   "cryptographic_communication",
+   "market_studies"
+  ]
+ },
+ "computability_theory": {
+  "era": 6,
+  "cat": "society",
+  "reqs": [
+   "cryptographic_communication"
+  ]
+ },
+ "vikelas_international_sports_tech": {
+  "era": 5,
+  "cat": "society",
+  "reqs": [
+   "organized_sports",
+   "international_organizations"
+  ]
+ },
+ "vaccination_campaigns": {
+  "era": 6,
+  "cat": "society",
+  "reqs": [
+   "antibiotics",
+   "central_planning"
+  ]
+ },
+ "funded_research_projects": {
+  "era": 6,
+  "cat": "society",
+  "reqs": [
+   "analytical_philosophy",
+   "socialdemocracy"
+  ]
+ },
+ "government_broadcasting": {
+  "era": 6,
+  "cat": "society",
+  "reqs": [
+   "vikelas_international_sports_tech",
+   "socialdemocracy"
+  ]
+ },
+ "neoimperialism": {
+  "era": 6,
+  "cat": "society",
+  "reqs": [
+   "socialdemocracy"
+  ]
+ },
+ "prefabricated_concrete_buildings": {
+  "era": 7,
+  "cat": "society",
+  "reqs": [
+   "highway_systems"
+  ]
+ },
+ "cognitive_sciences": {
+  "era": 7,
+  "cat": "society",
+  "reqs": [
+   "computability_theory",
+   "behaviorism"
+  ]
+ },
+ "neuroscience": {
+  "era": 7,
+  "cat": "society",
+  "reqs": [
+   "cognitive_sciences"
+  ]
+ },
+ "software_tech": {
+  "era": 7,
+  "cat": "society",
+  "reqs": [
+   "computability_theory",
+   "market_studies"
+  ]
+ },
+ "multinational_corporations": {
+  "era": 7,
+  "cat": "society",
+  "reqs": [
+   "neoimperialism",
+   "telecommunications"
+  ]
+ },
+ "modern_statistics": {
+  "era": 7,
+  "cat": "society",
+  "reqs": [
+   "software_tech",
+   "math_finance"
+  ]
+ },
+ "math_finance": {
+  "era": 7,
+  "cat": "society",
+  "reqs": [
+   "computability_theory",
+   "secure_market_transactions"
+  ]
+ },
+ "neoliberism": {
+  "era": 7,
+  "cat": "society",
+  "reqs": [
+   "math_finance"
+  ]
+ },
+ "networking_protocols": {
+  "era": 7,
+  "cat": "society",
+  "reqs": [
+   "computability_theory",
+   "software_tech"
+  ]
+ },
+ "telecommunications": {
+  "era": 7,
+  "cat": "society",
+  "reqs": [
+   "government_broadcasting",
+   "international_travel"
+  ]
+ },
+ "counterculture": {
+  "era": 7,
+  "cat": "society",
+  "reqs": [
+   "decolonization",
+   "mass_propaganda"
+  ]
+ },
+ "genetic_disease_screening": {
+  "era": 7,
+  "cat": "society",
+  "reqs": [
+   "vaccination_campaigns",
+   "funded_research_projects"
+  ]
+ },
+ "rock_and_roll": {
+  "era": 7,
+  "cat": "society",
+  "reqs": [
+   "jazz_blues",
+   "counterculture"
+  ]
+ },
+ "pop_art": {
+  "era": 7,
+  "cat": "society",
+  "reqs": [
+   "telecommunications",
+   "counterculture"
+  ]
+ },
+ "neo_feminism": {
+  "era": 7,
+  "cat": "society",
+  "reqs": [
+   "counterculture"
+  ]
+ },
+ "genetic_engineering": {
+  "era": 7,
+  "cat": "society",
+  "reqs": [
+   "genetic_disease_screening"
+  ]
+ },
+ "mass_entertainment": {
+  "era": 7,
+  "cat": "society",
+  "reqs": [
+   "telecommunications",
+   "counterculture"
+  ]
+ },
+ "modern_city_transport": {
+  "era": 7,
+  "cat": "society",
+  "reqs": [
+   "prefabricated_concrete_buildings"
+  ]
+ },
+ "advanced_medical_imaging": {
+  "era": 8,
+  "cat": "society",
+  "reqs": [
+   "genetic_disease_screening",
+   "cognitive_sciences"
+  ]
+ },
+ "machine_learning": {
+  "era": 9,
+  "cat": "society",
+  "reqs": [
+   "neuroscience",
+   "digital_infrastructure",
+   "software_development_paradigms"
+  ]
+ },
+ "data_processing": {
+  "era": 8,
+  "cat": "society",
+  "reqs": [
+   "modern_statistics",
+   "networking_protocols"
+  ]
+ },
+ "software_development_paradigms": {
+  "era": 8,
+  "cat": "society",
+  "reqs": [
+   "software_tech"
+  ]
+ },
+ "operating_systems": {
+  "era": 8,
+  "cat": "society",
+  "reqs": [
+   "software_development_paradigms"
+  ]
+ },
+ "digital_infrastructure": {
+  "era": 8,
+  "cat": "society",
+  "reqs": [
+   "data_processing"
+  ]
+ },
+ "electronic_payment_systems": {
+  "era": 8,
+  "cat": "society",
+  "reqs": [
+   "global_stock_market"
+  ]
+ },
+ "transnational_activism": {
+  "era": 8,
+  "cat": "society",
+  "reqs": [
+   "pop_art",
+   "neo_feminism"
+  ]
+ },
+ "global_music": {
+  "era": 8,
+  "cat": "society",
+  "reqs": [
+   "rock_and_roll",
+   "mass_entertainment"
+  ]
+ },
+ "global_stock_market": {
+  "era": 8,
+  "cat": "society",
+  "reqs": [
+   "neoliberism",
+   "networking_protocols"
+  ]
+ },
+ "mri_development": {
+  "era": 8,
+  "cat": "society",
+  "reqs": [
+   "advanced_medical_imaging",
+   "genetic_engineering"
+  ]
+ },
+ "globalization": {
+  "era": 8,
+  "cat": "society",
+  "reqs": [
+   "global_music",
+   "global_stock_market",
+   "multinational_corporations"
+  ]
+ },
+ "videogames": {
+  "era": 8,
+  "cat": "society",
+  "reqs": [
+   "mass_entertainment",
+   "software_tech"
+  ]
+ },
+ "ambientalism": {
+  "era": 8,
+  "cat": "society",
+  "reqs": [
+   "transnational_activism"
+  ]
+ },
+ "genomic_sequencing": {
+  "era": 9,
+  "cat": "society",
+  "reqs": [
+   "mri_development"
+  ]
+ },
+ "freight_village": {
+  "era": 9,
+  "cat": "society",
+  "reqs": [
+   "modern_city_transport"
+  ]
+ },
+ "e_government": {
+  "era": 9,
+  "cat": "society",
+  "reqs": [
+   "internet"
+  ]
+ },
+ "circular_economy": {
+  "era": 9,
+  "cat": "society",
+  "reqs": [
+   "ambientalism",
+   "globalization"
+  ]
+ },
+ "interactive_media": {
+  "era": 9,
+  "cat": "society",
+  "reqs": [
+   "global_music",
+   "operating_systems",
+   "videogames"
+  ]
+ },
+ "internet": {
+  "era": 9,
+  "cat": "society",
+  "reqs": [
+   "electronic_payment_systems",
+   "globalization",
+   "operating_systems"
+  ]
+ },
+ "cloud_computing": {
+  "era": 9,
+  "cat": "society",
+  "reqs": [
+   "data_processing",
+   "internet"
+  ]
+ },
+ "targeted_immunotherapy": {
+  "era": 10,
+  "cat": "society",
+  "reqs": [
+   "genomic_sequencing",
+   "machine_learning"
+  ]
+ },
+ "crispr_gene_editing": {
+  "era": 10,
+  "cat": "society",
+  "reqs": [
+   "targeted_immunotherapy"
+  ]
+ },
+ "artificial_intelligence": {
+  "era": 10,
+  "cat": "society",
+  "reqs": [
+   "digital_infrastructure",
+   "machine_learning",
+   "big_data_analytics"
+  ]
+ },
+ "e_commerce": {
+  "era": 9,
+  "cat": "society",
+  "reqs": [
+   "internet",
+   "freight_village"
+  ]
+ },
+ "algorithmic_dispatch": {
+  "era": 10,
+  "cat": "society",
+  "reqs": [
+   "social_media",
+   "e_commerce",
+   "big_data_analytics"
+  ]
+ },
+ "big_data_analytics": {
+  "era": 10,
+  "cat": "society",
+  "reqs": [
+   "cloud_computing"
+  ]
+ },
+ "digital_governance": {
+  "era": 10,
+  "cat": "society",
+  "reqs": [
+   "e_government"
+  ]
+ },
+ "app_economy": {
+  "era": 10,
+  "cat": "society",
+  "reqs": [
+   "social_media",
+   "interactive_media"
+  ]
+ },
+ "social_media": {
+  "era": 9,
+  "cat": "society",
+  "reqs": [
+   "internet"
+  ]
+ },
+ "urban_sustainability": {
+  "era": 10,
+  "cat": "society",
+  "reqs": [
+   "circular_economy"
+  ]
+ },
+ "virtual_reality": {
+  "era": 11,
+  "cat": "society",
+  "reqs": [
+   "app_economy",
+   "algorithmic_dispatch"
+  ]
+ },
+ "agentic_ai": {
+  "era": 11,
+  "cat": "society",
+  "reqs": [
+   "artificial_intelligence",
+   "algorithmic_dispatch"
+  ]
+ },
+ "artificial_general_intelligence": {
+  "era": 11,
+  "cat": "society",
+  "reqs": [
+   "agentic_ai"
+  ]
+ },
+ "right_wing_populism": {
+  "era": 10,
+  "cat": "society",
+  "reqs": [
+   "social_media"
+  ]
+ }
+}

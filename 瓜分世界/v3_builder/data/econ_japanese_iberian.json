@@ -1,0 +1,3372 @@
+{
+ "countries": {
+  "JAP": {
+   "literacy": 0.83,
+   "sol_target": 11,
+   "wage_job_share": 0.46,
+   "gdp_gbp_million_1938": 4200,
+   "industry_mix": {
+    "coal": 8,
+    "iron": 2,
+    "steel": 10,
+    "tools": 6,
+    "textiles": 24,
+    "food": 12,
+    "chemicals": 9,
+    "engines_machinery": 8,
+    "arms": 5,
+    "shipyards": 7,
+    "electricity": 6,
+    "oil": 0.5,
+    "automobiles": 0.8,
+    "consumer_other": 10
+   },
+   "manufacturing_world_share_pct": 4.5,
+   "army_peacetime_personnel": 450000,
+   "navy": {
+    "battleship": 10,
+    "carrier": 4,
+    "cruiser": 36,
+    "destroyer": 108,
+    "submarine": 55
+   },
+   "naval_base_states": [
+    "STATE_KANTO",
+    "STATE_CHUGOKU",
+    "STATE_KYUSHU",
+    "STATE_KYOTO",
+    "STATE_BUSAN"
+   ],
+   "institutions": {
+    "institution_schools": 4,
+    "institution_health_system": 2,
+    "institution_police": 4,
+    "institution_home_affairs": 4,
+    "institution_social_security": 1,
+    "institution_workplace_safety": 1,
+    "institution_colonial_affairs": 4
+   },
+   "treasury_pct_gdp": -55,
+   "tech_level": 4,
+   "notes": "本土约7100万加朝鲜约2330万（朝鲜按分歧世界编入本土）；另有约35万在南桦太，归俄美组的STATE_SAKHALIN。识字率是内地约0.97与朝鲜约0.40的加权，朝鲜州宜由生成器单独调低。没有一战景气，重工、造船略弱于史实1938，国债偏高（未成为债权国）；没有侵华战争，常备军按守朝鲜、满蒙对俄正面和华属诸政权取45万。海军按无华盛顿条约取战列舰10、航母4。GDP口径：购买力口径的1938年英镑估算（参照Maddison 1990国际元，约55国际元=1镑，再按其他组量级略作对齐），不是市场汇率。按市场汇率只有约16亿镑。资源：HOKUSHINETSU、TOHOKU油田（新潟、秋田）1938年已开采，原图标未发现。"
+  },
+  "SPA": {
+   "literacy": 0.72,
+   "sol_target": 11,
+   "wage_job_share": 0.49,
+   "gdp_gbp_million_1938": 1050,
+   "industry_mix": {
+    "coal": 9,
+    "iron": 6,
+    "steel": 8,
+    "tools": 4,
+    "textiles": 24,
+    "food": 20,
+    "chemicals": 6,
+    "engines_machinery": 4,
+    "arms": 4,
+    "shipyards": 4,
+    "electricity": 6,
+    "automobiles": 0.5,
+    "consumer_other": 12
+   },
+   "manufacturing_world_share_pct": 0.9,
+   "army_peacetime_personnel": 165000,
+   "navy": {
+    "battleship": 3,
+    "carrier": 0,
+    "cruiser": 12,
+    "destroyer": 32,
+    "submarine": 16
+   },
+   "naval_base_states": [
+    "STATE_LOWER_ANDALUSIA",
+    "STATE_MURCIA",
+    "STATE_CANARY_ISLANDS",
+    "STATE_BALEARIC_ISLANDS"
+   ],
+   "institutions": {
+    "institution_schools": 3,
+    "institution_health_system": 2,
+    "institution_police": 3,
+    "institution_home_affairs": 2,
+    "institution_social_security": 1,
+    "institution_workplace_safety": 1,
+    "institution_colonial_affairs": 3
+   },
+   "treasury_pct_gdp": -45,
+   "tech_level": 3,
+   "notes": "本土约2290万：没有内战，加利西亚约245万在葡萄牙。没有Ferrol军港（在葡萄牙），主力基地为加的斯、卡塔赫纳。帝国在握，海军大于史实西班牙（战列舰3、巡洋舰12）。GDP口径：购买力口径的1938年英镑估算（参照Maddison 1990国际元，约55国际元=1镑，再按其他组量级略作对齐），不是市场汇率。"
+  },
+  "POR": {
+   "literacy": 0.52,
+   "sol_target": 10,
+   "wage_job_share": 0.36,
+   "gdp_gbp_million_1938": 370,
+   "industry_mix": {
+    "coal": 1,
+    "iron": 1,
+    "steel": 2,
+    "tools": 3,
+    "textiles": 28,
+    "food": 30,
+    "chemicals": 5,
+    "engines_machinery": 2,
+    "arms": 2,
+    "shipyards": 6,
+    "electricity": 5,
+    "consumer_other": 15
+   },
+   "manufacturing_world_share_pct": 0.3,
+   "army_peacetime_personnel": 45000,
+   "navy": {
+    "battleship": 1,
+    "carrier": 0,
+    "cruiser": 4,
+    "destroyer": 12,
+    "submarine": 6
+   },
+   "naval_base_states": [
+    "STATE_ESTREMADURA",
+    "STATE_GALICIA",
+    "STATE_AZORES"
+   ],
+   "institutions": {
+    "institution_schools": 2,
+    "institution_health_system": 1,
+    "institution_police": 3,
+    "institution_home_affairs": 2,
+    "institution_social_security": 1,
+    "institution_workplace_safety": 1,
+    "institution_colonial_affairs": 2
+   },
+   "treasury_pct_gdp": -40,
+   "tech_level": 2,
+   "notes": "含加利西亚约245万和奥利文萨，本土约1010万。识字率按葡萄牙约0.46、加利西亚约0.70加权。海军只计里斯本一侧，巴西舰队记在BRZ。GDP口径：购买力口径的1938年英镑估算（参照Maddison 1990国际元，约55国际元=1镑，再按其他组量级略作对齐），不是市场汇率。"
+  },
+  "GJJ": {
+   "literacy": 0.42,
+   "sol_target": 10,
+   "wage_job_share": 0.7,
+   "gdp_gbp_million_1938": 120,
+   "industry_mix": {
+    "coal": 14,
+    "iron": 2,
+    "steel": 4,
+    "tools": 5,
+    "textiles": 32,
+    "food": 20,
+    "chemicals": 8,
+    "engines_machinery": 3,
+    "arms": 1,
+    "electricity": 6,
+    "consumer_other": 15
+   },
+   "manufacturing_world_share_pct": 0.6,
+   "army_peacetime_personnel": 25000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 2,
+    "institution_health_system": 1,
+    "institution_police": 3,
+    "institution_home_affairs": 2
+   },
+   "treasury_pct_gdp": 5,
+   "tech_level": 3,
+   "notes": "北平、天津、榆关铁路沿线和长芦盐区约620万（含唐山开滦煤矿）。兵力为五国驻军加警察约2.5万。国库略有盈余（盐税、关税）。"
+  },
+  "MEX": {
+   "literacy": 0.45,
+   "sol_target": 10,
+   "wage_job_share": 0.33,
+   "gdp_gbp_million_1938": 750,
+   "industry_mix": {
+    "coal": 2,
+    "iron": 2,
+    "steel": 5,
+    "tools": 3,
+    "textiles": 28,
+    "food": 28,
+    "chemicals": 4,
+    "engines_machinery": 1,
+    "arms": 2,
+    "electricity": 7,
+    "oil": 9,
+    "consumer_other": 12
+   },
+   "manufacturing_world_share_pct": 0.5,
+   "army_peacetime_personnel": 60000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 4,
+    "submarine": 0
+   },
+   "naval_base_states": [
+    "STATE_VERACRUZ",
+    "STATE_SINALOA"
+   ],
+   "institutions": {
+    "institution_schools": 2,
+    "institution_health_system": 1,
+    "institution_police": 2,
+    "institution_home_affairs": 2,
+    "institution_social_security": 1,
+    "institution_workplace_safety": 1
+   },
+   "treasury_pct_gdp": -35,
+   "tech_level": 3,
+   "notes": "没有1910年革命的人口损失，本组各州约2030万（亚利桑那、新墨西哥南部另约15万，在俄美组文件里）。自治邦自有陆军，只有少量炮舰。资源：VERACRUZ、RIO_GRANDE（坦皮科一带）油田1938年已大量开采；SONORA、ZACATECAS的金银矿原图缺bg_gold_mining。"
+  },
+  "UCA": {
+   "literacy": 0.32,
+   "sol_target": 8,
+   "wage_job_share": 0.23,
+   "gdp_gbp_million_1938": 190,
+   "industry_mix": {
+    "textiles": 22,
+    "food": 52,
+    "chemicals": 2,
+    "tools": 2,
+    "electricity": 4,
+    "consumer_other": 18
+   },
+   "manufacturing_world_share_pct": 0.05,
+   "army_peacetime_personnel": 15000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_health_system": 1,
+    "institution_police": 2,
+    "institution_home_affairs": 1
+   },
+   "treasury_pct_gdp": -20,
+   "tech_level": 2,
+   "notes": "含恰帕斯，约770万。没有1932年萨尔瓦多屠杀。"
+  },
+  "CLM": {
+   "literacy": 0.48,
+   "sol_target": 9,
+   "wage_job_share": 0.28,
+   "gdp_gbp_million_1938": 400,
+   "industry_mix": {
+    "coal": 3,
+    "iron": 1,
+    "steel": 1,
+    "tools": 2,
+    "textiles": 30,
+    "food": 42,
+    "chemicals": 3,
+    "electricity": 5,
+    "oil": 5,
+    "consumer_other": 14
+   },
+   "manufacturing_world_share_pct": 0.15,
+   "army_peacetime_personnel": 20000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_health_system": 1,
+    "institution_police": 2,
+    "institution_home_affairs": 1
+   },
+   "treasury_pct_gdp": -20,
+   "tech_level": 2,
+   "notes": "哥伦比亚、厄瓜多尔、巴拿马（运河区除外）合计约1180万。资源：ANTIOQUIA（巴兰卡韦梅哈）、ECUADOR（圣埃伦娜半岛）油田已开采；ANTIOQUIA是当时大金矿区，补bg_gold_mining。"
+  },
+  "VNZ": {
+   "literacy": 0.4,
+   "sol_target": 11,
+   "wage_job_share": 0.35,
+   "gdp_gbp_million_1938": 240,
+   "industry_mix": {
+    "textiles": 16,
+    "food": 34,
+    "chemicals": 3,
+    "tools": 2,
+    "electricity": 5,
+    "oil": 30,
+    "consumer_other": 10
+   },
+   "manufacturing_world_share_pct": 0.08,
+   "army_peacetime_personnel": 12000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_health_system": 1,
+    "institution_police": 2,
+    "institution_home_affairs": 1
+   },
+   "treasury_pct_gdp": 12,
+   "tech_level": 2,
+   "notes": "约380万。1938年为世界前列产油地，石油税使国库有结余。资源：ZULIA（马拉开波湖）和BOLIVAR（东部油田，Quiriquire、Oficina）应为已发现。"
+  },
+  "PEU": {
+   "literacy": 0.4,
+   "sol_target": 8,
+   "wage_job_share": 0.28,
+   "gdp_gbp_million_1938": 200,
+   "industry_mix": {
+    "coal": 2,
+    "iron": 1,
+    "steel": 1,
+    "tools": 2,
+    "textiles": 30,
+    "food": 40,
+    "chemicals": 5,
+    "electricity": 5,
+    "oil": 6,
+    "consumer_other": 12
+   },
+   "manufacturing_world_share_pct": 0.1,
+   "army_peacetime_personnel": 20000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_health_system": 1,
+    "institution_police": 2,
+    "institution_home_affairs": 1
+   },
+   "treasury_pct_gdp": -30,
+   "tech_level": 2,
+   "notes": "含塔拉帕卡、阿里卡（没有南美太平洋战争，仍归秘鲁总督区），约670万。资源：CAJAMARCA内的塔拉拉油田已开采；LIMA内的Cerro de Pasco铜矿原图缺铜上限。"
+  },
+  "CHL": {
+   "literacy": 0.68,
+   "sol_target": 11,
+   "wage_job_share": 0.52,
+   "gdp_gbp_million_1938": 260,
+   "industry_mix": {
+    "coal": 14,
+    "iron": 4,
+    "steel": 6,
+    "tools": 3,
+    "textiles": 22,
+    "food": 28,
+    "chemicals": 5,
+    "electricity": 7,
+    "consumer_other": 12
+   },
+   "manufacturing_world_share_pct": 0.15,
+   "army_peacetime_personnel": 20000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 2,
+    "institution_health_system": 2,
+    "institution_police": 3,
+    "institution_home_affairs": 2,
+    "institution_social_security": 1,
+    "institution_workplace_safety": 1
+   },
+   "treasury_pct_gdp": -35,
+   "tech_level": 3,
+   "notes": "不含北部硝石区（塔拉帕卡归秘鲁，阿塔卡马归拉普拉塔），约457万。主流文化宜用south_andean（原版智利即如此），catalog里的platinean与人口不符。"
+  },
+  "ARG": {
+   "literacy": 0.66,
+   "sol_target": 13,
+   "wage_job_share": 0.58,
+   "gdp_gbp_million_1938": 1150,
+   "industry_mix": {
+    "coal": 1,
+    "iron": 1,
+    "steel": 3,
+    "tools": 4,
+    "textiles": 22,
+    "food": 44,
+    "chemicals": 5,
+    "engines_machinery": 2,
+    "arms": 1,
+    "electricity": 6,
+    "oil": 4,
+    "automobiles": 0.5,
+    "consumer_other": 14
+   },
+   "manufacturing_world_share_pct": 0.8,
+   "army_peacetime_personnel": 45000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 3,
+    "institution_health_system": 2,
+    "institution_police": 2,
+    "institution_home_affairs": 2,
+    "institution_social_security": 1,
+    "institution_workplace_safety": 1
+   },
+   "treasury_pct_gdp": -30,
+   "tech_level": 3,
+   "notes": "拉普拉塔含阿根廷、玻利维亚、巴拉圭、阿塔卡马，约1675万。仍是殖民地，移民比史实共和国少约一成半（阿根廷本部约1200万）；巴拉圭没有1864至1870年大战，约150万。资源：PATAGONIA（里瓦达维亚海军城）、RIO_NEGRO（内乌肯）、JUJUY（萨尔塔）、SANTA_CRUZ（卡米里）油田1938年已开采。"
+  },
+  "SMR": {
+   "literacy": 0.08,
+   "sol_target": 7,
+   "wage_job_share": 0.13,
+   "gdp_gbp_million_1938": 18,
+   "industry_mix": {
+    "iron": 10,
+    "food": 50,
+    "textiles": 20,
+    "electricity": 5,
+    "consumer_other": 15
+   },
+   "manufacturing_world_share_pct": 0.01,
+   "army_peacetime_personnel": 20000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 0,
+    "institution_health_system": 0,
+    "institution_police": 2,
+    "institution_home_affairs": 1
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 2,
+   "notes": "约90万。兵力只取本地正规军（Regulares）和外籍军团约2万；史实非洲军团里的本土义务兵算在SPA，避免游戏里军人占人口过高。资源：AL_RIF有梅利利亚铁矿（1938年年产百万吨级），原图缺铁矿。"
+  },
+  "SSH": {
+   "literacy": 0.03,
+   "sol_target": 6,
+   "wage_job_share": 0.08,
+   "gdp_gbp_million_1938": 1,
+   "industry_mix": {
+    "food": 60,
+    "textiles": 20,
+    "consumer_other": 20
+   },
+   "manufacturing_world_share_pct": 0.0,
+   "army_peacetime_personnel": 1000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_police": 1
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 1,
+   "notes": "游牧为主，本组西撒哈拉州约4.5万，另有摩洛哥内陆2个地块约1.5万。"
+  },
+  "SGN": {
+   "literacy": 0.2,
+   "sol_target": 7,
+   "wage_job_share": 0.22,
+   "gdp_gbp_million_1938": 5,
+   "industry_mix": {
+    "food": 75,
+    "consumer_other": 25
+   },
+   "manufacturing_world_share_pct": 0.0,
+   "army_peacetime_personnel": 1500,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_health_system": 0,
+    "institution_police": 1
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 1,
+   "notes": "州数据在法比荷瑞组和德奥组文件里，约17万。可可、木材种植园雇工比例较高。"
+  },
+  "DMZ": {
+   "literacy": 0.3,
+   "sol_target": 9,
+   "wage_job_share": 0.24,
+   "gdp_gbp_million_1938": 450,
+   "industry_mix": {
+    "coal": 20,
+    "iron": 10,
+    "steel": 14,
+    "tools": 4,
+    "textiles": 10,
+    "food": 18,
+    "chemicals": 7,
+    "engines_machinery": 3,
+    "arms": 6,
+    "shipyards": 1,
+    "electricity": 5,
+    "oil": 1,
+    "consumer_other": 8
+   },
+   "manufacturing_world_share_pct": 0.8,
+   "army_peacetime_personnel": 150000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 2,
+    "institution_health_system": 1,
+    "institution_police": 4,
+    "institution_home_affairs": 3
+   },
+   "treasury_pct_gdp": -15,
+   "tech_level": 3,
+   "notes": "本组SHENGJING 1300万、BEIJING内530万，其余约580万在俄美组的满洲三州（南满310万、兴安130万、北满140万），全国约2400万，低于catalog原定3000万。只有南满和热河、东蒙。鞍山钢铁、抚顺煤和页岩油是日本经营的重工业（SHENGJING补油页岩）。军队按满洲国军规模取15万（日本关东军计在JAP）。"
+  },
+  "JNB": {
+   "literacy": 0.2,
+   "sol_target": 8,
+   "wage_job_share": 0.13,
+   "gdp_gbp_million_1938": 600,
+   "industry_mix": {
+    "coal": 16,
+    "iron": 2,
+    "steel": 2,
+    "tools": 3,
+    "textiles": 36,
+    "food": 28,
+    "chemicals": 3,
+    "arms": 2,
+    "electricity": 2,
+    "consumer_other": 12
+   },
+   "manufacturing_world_share_pct": 0.8,
+   "army_peacetime_personnel": 180000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_health_system": 0,
+    "institution_police": 2,
+    "institution_home_affairs": 1
+   },
+   "treasury_pct_gdp": -25,
+   "tech_level": 2,
+   "notes": "按省级实数，冀（除京津走廊）、豫、苏北、皖北合计约8340万（另有南京州内25万），明显高于catalog原定5800万。没有1938年花园口决堤和战争损失。军队为军阀部队18万。天津的工业记在GJJ。"
+  },
+  "SHX": {
+   "literacy": 0.28,
+   "sol_target": 8,
+   "wage_job_share": 0.15,
+   "gdp_gbp_million_1938": 95,
+   "industry_mix": {
+    "coal": 24,
+    "iron": 10,
+    "steel": 8,
+    "tools": 5,
+    "textiles": 16,
+    "food": 18,
+    "chemicals": 4,
+    "engines_machinery": 2,
+    "arms": 8,
+    "electricity": 3,
+    "consumer_other": 8
+   },
+   "manufacturing_world_share_pct": 0.2,
+   "army_peacetime_personnel": 70000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 2,
+    "institution_health_system": 0,
+    "institution_police": 2,
+    "institution_home_affairs": 1
+   },
+   "treasury_pct_gdp": -15,
+   "tech_level": 2,
+   "notes": "约1185万。太原西北实业公司一系的煤、铁、兵工偏重；阎式义务教育使识字率高于邻省。"
+  },
+  "ZGS": {
+   "literacy": 0.24,
+   "sol_target": 8,
+   "wage_job_share": 0.15,
+   "gdp_gbp_million_1938": 290,
+   "industry_mix": {
+    "coal": 5,
+    "iron": 1,
+    "steel": 1,
+    "tools": 2,
+    "textiles": 42,
+    "food": 30,
+    "chemicals": 2,
+    "arms": 2,
+    "electricity": 3,
+    "consumer_other": 12
+   },
+   "manufacturing_world_share_pct": 0.4,
+   "army_peacetime_personnel": 100000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_health_system": 0,
+    "institution_police": 2,
+    "institution_home_affairs": 1
+   },
+   "treasury_pct_gdp": -30,
+   "tech_level": 2,
+   "notes": "浙江大部加赣北，约3430万（含苏州州内约130万；宁波、三门湾、赣南另属他国）。杭州丝织为主。"
+  },
+  "FJZ": {
+   "literacy": 0.22,
+   "sol_target": 8,
+   "wage_job_share": 0.14,
+   "gdp_gbp_million_1938": 90,
+   "industry_mix": {
+    "textiles": 16,
+    "food": 42,
+    "chemicals": 4,
+    "tools": 2,
+    "shipyards": 6,
+    "electricity": 4,
+    "consumer_other": 26
+   },
+   "manufacturing_world_share_pct": 0.1,
+   "army_peacetime_personnel": 10000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_health_system": 0,
+    "institution_police": 3,
+    "institution_home_affairs": 1
+   },
+   "treasury_pct_gdp": -5,
+   "tech_level": 2,
+   "notes": "直辖殖民地，约1200万；驻闽日军计在JAP，这里只是地方保安部队。"
+  },
+  "TAI": {
+   "literacy": 0.45,
+   "sol_target": 10,
+   "wage_job_share": 0.32,
+   "gdp_gbp_million_1938": 170,
+   "industry_mix": {
+    "coal": 8,
+    "tools": 3,
+    "textiles": 8,
+    "food": 56,
+    "chemicals": 10,
+    "electricity": 8,
+    "oil": 0.5,
+    "consumer_other": 10
+   },
+   "manufacturing_world_share_pct": 0.2,
+   "army_peacetime_personnel": 5000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 3,
+    "institution_health_system": 2,
+    "institution_police": 4,
+    "institution_home_affairs": 2
+   },
+   "treasury_pct_gdp": 5,
+   "tech_level": 3,
+   "notes": "约575万。糖业、日月潭水电和化肥。资源：FORMOSA少量油气已开采。"
+  },
+  "MCR": {
+   "literacy": 0.62,
+   "sol_target": 10,
+   "wage_job_share": 0.42,
+   "gdp_gbp_million_1938": 7,
+   "industry_mix": {
+    "food": 75,
+    "consumer_other": 25
+   },
+   "manufacturing_world_share_pct": 0.0,
+   "army_peacetime_personnel": 500,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 2,
+    "institution_health_system": 1,
+    "institution_police": 3
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 2,
+   "notes": "约14.7万，日本与冲绳移民过半集中在塞班、帕劳（1899年起经营）。"
+  },
+  "GUM": {
+   "literacy": 0.75,
+   "sol_target": 11,
+   "wage_job_share": 0.45,
+   "gdp_gbp_million_1938": 2,
+   "industry_mix": {
+    "food": 70,
+    "consumer_other": 30
+   },
+   "manufacturing_world_share_pct": 0.0,
+   "army_peacetime_personnel": 300,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 2,
+    "institution_health_system": 1,
+    "institution_police": 2
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 2,
+   "notes": "约2.9万，日本治下。"
+  },
+  "NRU": {
+   "literacy": 0.6,
+   "sol_target": 13,
+   "wage_job_share": 0.8,
+   "gdp_gbp_million_1938": 1,
+   "industry_mix": {
+    "food": 60,
+    "consumer_other": 40
+   },
+   "manufacturing_world_share_pct": 0.0,
+   "army_peacetime_personnel": 0,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_police": 1
+   },
+   "treasury_pct_gdp": 30,
+   "tech_level": 2,
+   "notes": "约3800人，磷矿由日英商合办，劳工多为华工。"
+  },
+  "BRZ": {
+   "literacy": 0.47,
+   "sol_target": 9,
+   "wage_job_share": 0.33,
+   "gdp_gbp_million_1938": 1100,
+   "industry_mix": {
+    "coal": 2,
+    "iron": 2,
+    "steel": 4,
+    "tools": 4,
+    "textiles": 32,
+    "food": 32,
+    "chemicals": 5,
+    "engines_machinery": 2,
+    "arms": 2,
+    "shipyards": 2,
+    "electricity": 7,
+    "consumer_other": 14
+   },
+   "manufacturing_world_share_pct": 0.8,
+   "army_peacetime_personnel": 80000,
+   "navy": {
+    "battleship": 2,
+    "carrier": 0,
+    "cruiser": 4,
+    "destroyer": 12,
+    "submarine": 5
+   },
+   "naval_base_states": [
+    "STATE_RIO_DE_JANEIRO",
+    "STATE_BAHIA",
+    "STATE_URUGUAY"
+   ],
+   "institutions": {
+    "institution_schools": 2,
+    "institution_health_system": 1,
+    "institution_police": 2,
+    "institution_home_affairs": 2,
+    "institution_social_security": 1,
+    "institution_workplace_safety": 1
+   },
+   "treasury_pct_gdp": -35,
+   "tech_level": 3,
+   "notes": "巴西约3940万加乌拉圭约190万，合计约4130万。与葡萄牙共主。资源：MINAS_GERAIS的Morro Velho等金矿已开采，原图金矿上限偏低。"
+  },
+  "CVB": {
+   "literacy": 0.25,
+   "sol_target": 7,
+   "wage_job_share": 0.15,
+   "gdp_gbp_million_1938": 2,
+   "industry_mix": {
+    "food": 75,
+    "consumer_other": 25
+   },
+   "manufacturing_world_share_pct": 0.0,
+   "army_peacetime_personnel": 800,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_police": 1
+   },
+   "treasury_pct_gdp": -5,
+   "tech_level": 2,
+   "notes": "约18万，常年旱荒、外出谋生。"
+  },
+  "PGU": {
+   "literacy": 0.02,
+   "sol_target": 6,
+   "wage_job_share": 0.07,
+   "gdp_gbp_million_1938": 7,
+   "industry_mix": {
+    "food": 80,
+    "consumer_other": 20
+   },
+   "manufacturing_world_share_pct": 0.0,
+   "army_peacetime_personnel": 2000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_police": 1
+   },
+   "treasury_pct_gdp": -5,
+   "tech_level": 1,
+   "notes": "含整个卡萨芒斯，约73万（州数据在法比荷瑞组文件里）。"
+  },
+  "STP": {
+   "literacy": 0.2,
+   "sol_target": 7,
+   "wage_job_share": 0.55,
+   "gdp_gbp_million_1938": 2,
+   "industry_mix": {
+    "food": 85,
+    "consumer_other": 15
+   },
+   "manufacturing_world_share_pct": 0.0,
+   "army_peacetime_personnel": 300,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_police": 1
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 2,
+   "notes": "约6万，可可种植园契约工为主（州数据在德奥组文件里）。"
+  },
+  "ANG": {
+   "literacy": 0.03,
+   "sol_target": 6,
+   "wage_job_share": 0.1,
+   "gdp_gbp_million_1938": 46,
+   "industry_mix": {
+    "food": 60,
+    "textiles": 12,
+    "electricity": 3,
+    "consumer_other": 25
+   },
+   "manufacturing_world_share_pct": 0.02,
+   "army_peacetime_personnel": 8000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 0,
+    "institution_health_system": 0,
+    "institution_police": 2
+   },
+   "treasury_pct_gdp": -10,
+   "tech_level": 1,
+   "notes": "约370万。1938年没有开采石油。"
+  },
+  "CAB": {
+   "literacy": 0.05,
+   "sol_target": 6,
+   "wage_job_share": 0.1,
+   "gdp_gbp_million_1938": 1,
+   "industry_mix": {
+    "food": 70,
+    "consumer_other": 30
+   },
+   "manufacturing_world_share_pct": 0.0,
+   "army_peacetime_personnel": 200,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_police": 1
+   },
+   "treasury_pct_gdp": 0,
+   "tech_level": 1,
+   "notes": "约4万（州数据在法比荷瑞组文件里）。"
+  },
+  "MOZ": {
+   "literacy": 0.02,
+   "sol_target": 6,
+   "wage_job_share": 0.09,
+   "gdp_gbp_million_1938": 60,
+   "industry_mix": {
+    "food": 60,
+    "textiles": 10,
+    "chemicals": 3,
+    "electricity": 3,
+    "consumer_other": 24
+   },
+   "manufacturing_world_share_pct": 0.02,
+   "army_peacetime_personnel": 8000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 0,
+    "institution_health_system": 0,
+    "institution_police": 2
+   },
+   "treasury_pct_gdp": -10,
+   "tech_level": 1,
+   "notes": "约490万；向南非、罗得西亚输出矿工。"
+  },
+  "GOA": {
+   "literacy": 0.28,
+   "sol_target": 8,
+   "wage_job_share": 0.26,
+   "gdp_gbp_million_1938": 11,
+   "industry_mix": {
+    "food": 60,
+    "textiles": 10,
+    "consumer_other": 30
+   },
+   "manufacturing_world_share_pct": 0.01,
+   "army_peacetime_personnel": 2000,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_schools": 1,
+    "institution_health_system": 1,
+    "institution_police": 2
+   },
+   "treasury_pct_gdp": -10,
+   "tech_level": 2,
+   "notes": "果阿、达曼、第乌约62万（州数据在英国组文件里）。"
+  },
+  "TMR": {
+   "literacy": 0.05,
+   "sol_target": 6,
+   "wage_job_share": 0.07,
+   "gdp_gbp_million_1938": 18,
+   "industry_mix": {
+    "food": 75,
+    "textiles": 5,
+    "consumer_other": 20
+   },
+   "manufacturing_world_share_pct": 0.0,
+   "army_peacetime_personnel": 1500,
+   "navy": {
+    "battleship": 0,
+    "carrier": 0,
+    "cruiser": 0,
+    "destroyer": 0,
+    "submarine": 0
+   },
+   "naval_base_states": [],
+   "institutions": {
+    "institution_police": 1
+   },
+   "treasury_pct_gdp": -5,
+   "tech_level": 1,
+   "notes": "弗洛勒斯、索洛、整个帝汶，约170万。"
+  }
+ },
+ "states": {
+  "STATE_NEW_CASTILE": {
+   "pop_1938": 3110000,
+   "cultures": {
+    "spanish": 0.97,
+    "asturleonese": 0.01,
+    "galician": 0.01,
+    "basque": 0.01
+   },
+   "religions": {
+    "catholic": 0.988,
+    "atheist": 0.01,
+    "protestant": 0.002
+   },
+   "urban_share": 0.55
+  },
+  "STATE_ASTURIAS": {
+   "pop_1938": 840000,
+   "cultures": {
+    "asturleonese": 0.75,
+    "spanish": 0.21,
+    "galician": 0.04
+   },
+   "religions": {
+    "catholic": 0.988,
+    "atheist": 0.01,
+    "protestant": 0.002
+   },
+   "urban_share": 0.4
+  },
+  "STATE_OLD_CASTILE": {
+   "pop_1938": 2060000,
+   "cultures": {
+    "spanish": 0.97,
+    "asturleonese": 0.02,
+    "basque": 0.01
+   },
+   "religions": {
+    "catholic": 0.988,
+    "atheist": 0.01,
+    "protestant": 0.002
+   },
+   "urban_share": 0.28
+  },
+  "STATE_BASQUE_COUNTRY": {
+   "pop_1938": 1310000,
+   "cultures": {
+    "basque": 0.52,
+    "spanish": 0.48
+   },
+   "religions": {
+    "catholic": 0.988,
+    "atheist": 0.01,
+    "protestant": 0.002
+   },
+   "urban_share": 0.52
+  },
+  "STATE_ARAGON": {
+   "pop_1938": 1050000,
+   "cultures": {
+    "spanish": 0.7,
+    "aragonese": 0.27,
+    "catalan": 0.03
+   },
+   "religions": {
+    "catholic": 0.988,
+    "atheist": 0.01,
+    "protestant": 0.002
+   },
+   "urban_share": 0.32
+  },
+  "STATE_CATALONIA": {
+   "pop_1938": 2900000,
+   "cultures": {
+    "catalan": 0.82,
+    "spanish": 0.18
+   },
+   "religions": {
+    "catholic": 0.988,
+    "atheist": 0.01,
+    "protestant": 0.002
+   },
+   "urban_share": 0.66
+  },
+  "STATE_BALEARIC_ISLANDS": {
+   "pop_1938": 390000,
+   "cultures": {
+    "catalan": 0.9,
+    "spanish": 0.1
+   },
+   "religions": {
+    "catholic": 0.988,
+    "atheist": 0.01,
+    "protestant": 0.002
+   },
+   "urban_share": 0.4
+  },
+  "STATE_LOWER_ANDALUSIA": {
+   "pop_1938": 2560000,
+   "cultures": {
+    "spanish": 0.996,
+    "portuguese": 0.004
+   },
+   "religions": {
+    "catholic": 0.988,
+    "atheist": 0.01,
+    "protestant": 0.002
+   },
+   "urban_share": 0.5
+  },
+  "STATE_UPPER_ANDALUSIA": {
+   "pop_1938": 2430000,
+   "by_owner": {
+    "SPA": 2410000,
+    "GBR": 20000
+   },
+   "cultures": {
+    "spanish": 0.995,
+    "british": 0.004,
+    "sephardic": 0.001
+   },
+   "religions": {
+    "catholic": 0.986,
+    "atheist": 0.01,
+    "protestant": 0.003,
+    "jewish": 0.001
+   },
+   "urban_share": 0.38
+  },
+  "STATE_EXTREMADURA": {
+   "pop_1938": 1212000,
+   "by_owner": {
+    "SPA": 1200000,
+    "POR": 12000
+   },
+   "cultures": {
+    "spanish": 0.97,
+    "portuguese": 0.02,
+    "asturleonese": 0.01
+   },
+   "religions": {
+    "catholic": 0.988,
+    "atheist": 0.01,
+    "protestant": 0.002
+   },
+   "urban_share": 0.22
+  },
+  "STATE_VALENCIA": {
+   "pop_1938": 2000000,
+   "cultures": {
+    "catalan": 0.68,
+    "spanish": 0.32
+   },
+   "religions": {
+    "catholic": 0.988,
+    "atheist": 0.01,
+    "protestant": 0.002
+   },
+   "urban_share": 0.47
+  },
+  "STATE_MURCIA": {
+   "pop_1938": 1060000,
+   "cultures": {
+    "spanish": 0.98,
+    "catalan": 0.02
+   },
+   "religions": {
+    "catholic": 0.988,
+    "atheist": 0.01,
+    "protestant": 0.002
+   },
+   "urban_share": 0.38
+  },
+  "STATE_LEON": {
+   "pop_1938": 1130000,
+   "cultures": {
+    "spanish": 0.6,
+    "asturleonese": 0.37,
+    "galician": 0.03
+   },
+   "religions": {
+    "catholic": 0.988,
+    "atheist": 0.01,
+    "protestant": 0.002
+   },
+   "urban_share": 0.2
+  },
+  "STATE_CANARY_ISLANDS": {
+   "pop_1938": 640000,
+   "cultures": {
+    "spanish": 0.99,
+    "portuguese": 0.01
+   },
+   "religions": {
+    "catholic": 0.988,
+    "atheist": 0.01,
+    "protestant": 0.002
+   },
+   "urban_share": 0.4
+  },
+  "STATE_GALICIA": {
+   "pop_1938": 2450000,
+   "cultures": {
+    "galician": 0.96,
+    "spanish": 0.03,
+    "portuguese": 0.01
+   },
+   "religions": {
+    "catholic": 0.988,
+    "atheist": 0.01,
+    "protestant": 0.002
+   },
+   "urban_share": 0.22
+  },
+  "STATE_BEIRA": {
+   "pop_1938": 2100000,
+   "cultures": {
+    "portuguese": 0.995,
+    "galician": 0.005
+   },
+   "religions": {
+    "catholic": 0.988,
+    "atheist": 0.01,
+    "protestant": 0.002
+   },
+   "urban_share": 0.13
+  },
+  "STATE_ESTREMADURA": {
+   "pop_1938": 1800000,
+   "cultures": {
+    "portuguese": 0.975,
+    "brazilian": 0.015,
+    "galician": 0.01
+   },
+   "religions": {
+    "catholic": 0.98,
+    "atheist": 0.015,
+    "protestant": 0.004,
+    "jewish": 0.001
+   },
+   "urban_share": 0.52
+  },
+  "STATE_ALENTEJO": {
+   "pop_1938": 1020000,
+   "cultures": {
+    "portuguese": 0.995,
+    "spanish": 0.005
+   },
+   "religions": {
+    "catholic": 0.988,
+    "atheist": 0.01,
+    "protestant": 0.002
+   },
+   "urban_share": 0.22
+  },
+  "STATE_ENTRE_DOURO_E_MINHO": {
+   "pop_1938": 2200000,
+   "cultures": {
+    "portuguese": 0.99,
+    "galician": 0.01
+   },
+   "religions": {
+    "catholic": 0.988,
+    "atheist": 0.01,
+    "protestant": 0.002
+   },
+   "urban_share": 0.24
+  },
+  "STATE_AZORES": {
+   "pop_1938": 280000,
+   "cultures": {
+    "portuguese": 1.0
+   },
+   "religions": {
+    "catholic": 1.0
+   },
+   "urban_share": 0.18
+  },
+  "STATE_MADEIRA": {
+   "pop_1938": 240000,
+   "cultures": {
+    "portuguese": 0.99,
+    "british": 0.01
+   },
+   "religions": {
+    "catholic": 0.99,
+    "protestant": 0.01
+   },
+   "urban_share": 0.28
+  },
+  "STATE_CAPE_VERDE": {
+   "pop_1938": 180000,
+   "cultures": {
+    "afro_brazilian": 0.97,
+    "portuguese": 0.03
+   },
+   "religions": {
+    "catholic": 0.98,
+    "animist": 0.01,
+    "protestant": 0.01
+   },
+   "urban_share": 0.15
+  },
+  "STATE_AL_RIF": {
+   "pop_1938": 900000,
+   "cultures": {
+    "berber": 0.48,
+    "maghrebi": 0.42,
+    "spanish": 0.08,
+    "sephardic": 0.02
+   },
+   "religions": {
+    "sunni": 0.9,
+    "catholic": 0.08,
+    "jewish": 0.02
+   },
+   "urban_share": 0.27
+  },
+  "STATE_WEST_SAHARA": {
+   "pop_1938": 45000,
+   "cultures": {
+    "bidan": 0.68,
+    "berber": 0.18,
+    "haratin": 0.08,
+    "spanish": 0.06
+   },
+   "religions": {
+    "sunni": 0.94,
+    "catholic": 0.06
+   },
+   "urban_share": 0.12
+  },
+  "STATE_MOCAMBIQUE": {
+   "pop_1938": 2450000,
+   "by_owner": {
+    "MOZ": 1650000,
+    "NYS": 800000
+   },
+   "cultures": {
+    "makua": 0.42,
+    "chewa": 0.147,
+    "yao": 0.159,
+    "lomwe": 0.126,
+    "lacustrine_bantu": 0.074,
+    "swahili": 0.046,
+    "sena": 0.02,
+    "portuguese": 0.007,
+    "british": 0.001
+   },
+   "religions": {
+    "animist": 0.55,
+    "sunni": 0.27,
+    "catholic": 0.1,
+    "protestant": 0.08
+   },
+   "urban_share": 0.04
+  },
+  "STATE_LOURENCO_MARQUES": {
+   "pop_1938": 1350000,
+   "cultures": {
+    "tonga": 0.68,
+    "nguni": 0.12,
+    "shona": 0.13,
+    "portuguese": 0.05,
+    "gujarati": 0.01,
+    "british": 0.01
+   },
+   "religions": {
+    "animist": 0.7,
+    "catholic": 0.16,
+    "protestant": 0.11,
+    "sunni": 0.02,
+    "hindu": 0.01
+   },
+   "urban_share": 0.1
+  },
+  "STATE_ZAMBEZIA": {
+   "pop_1938": 1900000,
+   "cultures": {
+    "sena": 0.3,
+    "lomwe": 0.24,
+    "shona": 0.22,
+    "makua": 0.12,
+    "chewa": 0.1,
+    "portuguese": 0.01,
+    "lacustrine_bantu": 0.01
+   },
+   "religions": {
+    "animist": 0.78,
+    "catholic": 0.14,
+    "sunni": 0.05,
+    "protestant": 0.03
+   },
+   "urban_share": 0.06
+  },
+  "STATE_NORTH_ANGOLA": {
+   "pop_1938": 950000,
+   "cultures": {
+    "kavango_bantu": 0.49,
+    "bakongo": 0.44,
+    "portuguese": 0.06,
+    "lunda": 0.01
+   },
+   "religions": {
+    "animist": 0.45,
+    "catholic": 0.44,
+    "protestant": 0.11
+   },
+   "urban_share": 0.16
+  },
+  "STATE_SOUTH_ANGOLA": {
+   "pop_1938": 1850000,
+   "cultures": {
+    "ovimbundu": 0.72,
+    "kavango_bantu": 0.15,
+    "herero": 0.1,
+    "portuguese": 0.03
+   },
+   "religions": {
+    "animist": 0.54,
+    "catholic": 0.29,
+    "protestant": 0.17
+   },
+   "urban_share": 0.07
+  },
+  "STATE_EAST_ANGOLA": {
+   "pop_1938": 900000,
+   "cultures": {
+    "lunda": 0.35,
+    "kavango_bantu": 0.36,
+    "ovimbundu": 0.27,
+    "luba": 0.01,
+    "portuguese": 0.01
+   },
+   "religions": {
+    "animist": 0.8,
+    "catholic": 0.13,
+    "protestant": 0.07
+   },
+   "urban_share": 0.03
+  },
+  "STATE_SONORA": {
+   "pop_1938": 410000,
+   "cultures": {
+    "mexican": 0.86,
+    "oodham": 0.09,
+    "spanish": 0.04,
+    "han": 0.01
+   },
+   "religions": {
+    "catholic": 0.975,
+    "protestant": 0.018,
+    "animist": 0.005,
+    "atheist": 0.002
+   },
+   "urban_share": 0.32
+  },
+  "STATE_CHIHUAHUA": {
+   "pop_1938": 690000,
+   "cultures": {
+    "mexican": 0.9,
+    "oodham": 0.05,
+    "apache": 0.01,
+    "spanish": 0.04
+   },
+   "religions": {
+    "catholic": 0.975,
+    "protestant": 0.018,
+    "animist": 0.005,
+    "atheist": 0.002
+   },
+   "urban_share": 0.34
+  },
+  "STATE_RIO_GRANDE": {
+   "pop_1938": 1700000,
+   "cultures": {
+    "mexican": 0.95,
+    "spanish": 0.04,
+    "afro_caribeno": 0.01
+   },
+   "religions": {
+    "catholic": 0.975,
+    "protestant": 0.018,
+    "animist": 0.005,
+    "atheist": 0.002
+   },
+   "urban_share": 0.45
+  },
+  "STATE_DURANGO": {
+   "pop_1938": 530000,
+   "cultures": {
+    "mexican": 0.94,
+    "oodham": 0.03,
+    "spanish": 0.03
+   },
+   "religions": {
+    "catholic": 0.975,
+    "protestant": 0.018,
+    "animist": 0.005,
+    "atheist": 0.002
+   },
+   "urban_share": 0.25
+  },
+  "STATE_SINALOA": {
+   "pop_1938": 550000,
+   "cultures": {
+    "mexican": 0.94,
+    "oodham": 0.03,
+    "spanish": 0.03
+   },
+   "religions": {
+    "catholic": 0.975,
+    "protestant": 0.018,
+    "animist": 0.005,
+    "atheist": 0.002
+   },
+   "urban_share": 0.25
+  },
+  "STATE_BAJIO": {
+   "pop_1938": 2200000,
+   "cultures": {
+    "mexican": 0.86,
+    "nahua": 0.09,
+    "spanish": 0.04,
+    "tarascan": 0.01
+   },
+   "religions": {
+    "catholic": 0.975,
+    "protestant": 0.018,
+    "animist": 0.005,
+    "atheist": 0.002
+   },
+   "urban_share": 0.3
+  },
+  "STATE_YUCATAN": {
+   "pop_1938": 900000,
+   "cultures": {
+    "mayan": 0.5,
+    "mexican": 0.44,
+    "spanish": 0.04,
+    "afro_caribeno": 0.02
+   },
+   "religions": {
+    "catholic": 0.975,
+    "protestant": 0.018,
+    "animist": 0.005,
+    "atheist": 0.002
+   },
+   "urban_share": 0.3
+  },
+  "STATE_MEXICO": {
+   "pop_1938": 5500000,
+   "cultures": {
+    "mexican": 0.74,
+    "nahua": 0.17,
+    "spanish": 0.08,
+    "mixtec": 0.01
+   },
+   "religions": {
+    "catholic": 0.975,
+    "protestant": 0.018,
+    "animist": 0.005,
+    "atheist": 0.002
+   },
+   "urban_share": 0.5
+  },
+  "STATE_VERACRUZ": {
+   "pop_1938": 1750000,
+   "cultures": {
+    "mexican": 0.82,
+    "nahua": 0.12,
+    "spanish": 0.04,
+    "afro_caribeno": 0.02
+   },
+   "religions": {
+    "catholic": 0.975,
+    "protestant": 0.018,
+    "animist": 0.005,
+    "atheist": 0.002
+   },
+   "urban_share": 0.3
+  },
+  "STATE_GUERRERO": {
+   "pop_1938": 780000,
+   "cultures": {
+    "mexican": 0.74,
+    "nahua": 0.16,
+    "mixtec": 0.07,
+    "afro_caribeno": 0.02,
+    "spanish": 0.01
+   },
+   "religions": {
+    "catholic": 0.975,
+    "protestant": 0.018,
+    "animist": 0.005,
+    "atheist": 0.002
+   },
+   "urban_share": 0.13
+  },
+  "STATE_OAXACA": {
+   "pop_1938": 1300000,
+   "cultures": {
+    "mexican": 0.5,
+    "zapotec": 0.25,
+    "mixtec": 0.18,
+    "nahua": 0.04,
+    "afro_caribeno": 0.02,
+    "spanish": 0.01
+   },
+   "religions": {
+    "catholic": 0.975,
+    "protestant": 0.018,
+    "animist": 0.005,
+    "atheist": 0.002
+   },
+   "urban_share": 0.13
+  },
+  "STATE_JALISCO": {
+   "pop_1938": 3050000,
+   "cultures": {
+    "mexican": 0.9,
+    "tarascan": 0.04,
+    "nahua": 0.02,
+    "spanish": 0.04
+   },
+   "religions": {
+    "catholic": 0.975,
+    "protestant": 0.018,
+    "animist": 0.005,
+    "atheist": 0.002
+   },
+   "urban_share": 0.31
+  },
+  "STATE_ZACATECAS": {
+   "pop_1938": 780000,
+   "cultures": {
+    "mexican": 0.93,
+    "spanish": 0.04,
+    "nahua": 0.03
+   },
+   "religions": {
+    "catholic": 0.975,
+    "protestant": 0.018,
+    "animist": 0.005,
+    "atheist": 0.002
+   },
+   "urban_share": 0.24
+  },
+  "STATE_BAJA_CALIFORNIA": {
+   "pop_1938": 140000,
+   "cultures": {
+    "mexican": 0.88,
+    "oodham": 0.03,
+    "spanish": 0.06,
+    "han": 0.02,
+    "japanese": 0.01
+   },
+   "religions": {
+    "catholic": 0.975,
+    "protestant": 0.018,
+    "animist": 0.005,
+    "atheist": 0.002
+   },
+   "urban_share": 0.45
+  },
+  "STATE_CHIAPAS": {
+   "pop_1938": 660000,
+   "cultures": {
+    "central_american": 0.5,
+    "mayan": 0.4,
+    "mexican": 0.07,
+    "spanish": 0.03
+   },
+   "religions": {
+    "catholic": 0.965,
+    "protestant": 0.025,
+    "animist": 0.01
+   },
+   "urban_share": 0.15
+  },
+  "STATE_GUATEMALA": {
+   "pop_1938": 2958000,
+   "by_owner": {
+    "UCA": 2900000,
+    "BLZ": 58000
+   },
+   "cultures": {
+    "mayan": 0.55,
+    "central_american": 0.41,
+    "afro_caribbean": 0.02,
+    "spanish": 0.02
+   },
+   "religions": {
+    "catholic": 0.955,
+    "protestant": 0.035,
+    "animist": 0.01
+   },
+   "urban_share": 0.21
+  },
+  "STATE_SAN_SALVADOR": {
+   "pop_1938": 1650000,
+   "cultures": {
+    "central_american": 0.96,
+    "spanish": 0.03,
+    "nahua": 0.01
+   },
+   "religions": {
+    "catholic": 0.965,
+    "protestant": 0.025,
+    "animist": 0.01
+   },
+   "urban_share": 0.34
+  },
+  "STATE_HONDURAS": {
+   "pop_1938": 1050000,
+   "cultures": {
+    "central_american": 0.92,
+    "mayan": 0.02,
+    "afro_caribbean": 0.03,
+    "miskito": 0.01,
+    "spanish": 0.02
+   },
+   "religions": {
+    "catholic": 0.965,
+    "protestant": 0.025,
+    "animist": 0.01
+   },
+   "urban_share": 0.2
+  },
+  "STATE_NICARAGUA": {
+   "pop_1938": 910000,
+   "by_owner": {
+    "UCA": 800000,
+    "MIS": 110000
+   },
+   "cultures": {
+    "central_american": 0.83,
+    "miskito": 0.08,
+    "afro_caribbean": 0.06,
+    "spanish": 0.03
+   },
+   "religions": {
+    "catholic": 0.89,
+    "protestant": 0.1,
+    "animist": 0.01
+   },
+   "urban_share": 0.29
+  },
+  "STATE_COSTA_RICA": {
+   "pop_1938": 640000,
+   "cultures": {
+    "central_american": 0.9,
+    "spanish": 0.06,
+    "afro_caribbean": 0.04
+   },
+   "religions": {
+    "catholic": 0.965,
+    "protestant": 0.025,
+    "animist": 0.01
+   },
+   "urban_share": 0.28
+  },
+  "STATE_PANAMA": {
+   "pop_1938": 605000,
+   "by_owner": {
+    "CLM": 560000,
+    "USA": 45000
+   },
+   "cultures": {
+    "central_american": 0.54,
+    "afro_caribeno": 0.2,
+    "north_andean": 0.15,
+    "yankee": 0.05,
+    "spanish": 0.03,
+    "cariban": 0.02,
+    "han": 0.01
+   },
+   "religions": {
+    "catholic": 0.88,
+    "protestant": 0.1,
+    "confucian": 0.01,
+    "jewish": 0.005,
+    "animist": 0.005
+   },
+   "urban_share": 0.45
+  },
+  "STATE_ECUADOR": {
+   "pop_1938": 2500000,
+   "cultures": {
+    "north_andean": 0.54,
+    "quechua": 0.35,
+    "afro_caribeno": 0.08,
+    "spanish": 0.02,
+    "amazonian": 0.01
+   },
+   "religions": {
+    "catholic": 0.983,
+    "protestant": 0.01,
+    "animist": 0.007
+   },
+   "urban_share": 0.25
+  },
+  "STATE_ANTIOQUIA": {
+   "pop_1938": 4100000,
+   "cultures": {
+    "north_andean": 0.78,
+    "afro_caribeno": 0.17,
+    "guajiro": 0.015,
+    "spanish": 0.035
+   },
+   "religions": {
+    "catholic": 0.983,
+    "protestant": 0.01,
+    "animist": 0.007
+   },
+   "urban_share": 0.31
+  },
+  "STATE_CUNDINAMARCA": {
+   "pop_1938": 2800000,
+   "cultures": {
+    "north_andean": 0.9,
+    "muisca": 0.05,
+    "spanish": 0.03,
+    "afro_caribeno": 0.02
+   },
+   "religions": {
+    "catholic": 0.983,
+    "protestant": 0.01,
+    "animist": 0.007
+   },
+   "urban_share": 0.3
+  },
+  "STATE_CAUCA": {
+   "pop_1938": 1700000,
+   "cultures": {
+    "north_andean": 0.67,
+    "afro_caribeno": 0.2,
+    "quechua": 0.1,
+    "spanish": 0.02,
+    "muisca": 0.01
+   },
+   "religions": {
+    "catholic": 0.983,
+    "protestant": 0.01,
+    "animist": 0.007
+   },
+   "urban_share": 0.3
+  },
+  "STATE_GUAVIARE": {
+   "pop_1938": 210000,
+   "by_owner": {
+    "CLM": 170000,
+    "PEU": 40000
+   },
+   "cultures": {
+    "north_andean": 0.54,
+    "amazonian": 0.36,
+    "afro_caribeno": 0.05,
+    "quechua": 0.05
+   },
+   "religions": {
+    "catholic": 0.74,
+    "animist": 0.25,
+    "protestant": 0.01
+   },
+   "urban_share": 0.1
+  },
+  "STATE_ZULIA": {
+   "pop_1938": 1100000,
+   "cultures": {
+    "north_andean": 0.8,
+    "afro_caribeno": 0.12,
+    "guajiro": 0.04,
+    "spanish": 0.03,
+    "yankee": 0.01
+   },
+   "religions": {
+    "catholic": 0.97,
+    "protestant": 0.02,
+    "animist": 0.01
+   },
+   "urban_share": 0.38
+  },
+  "STATE_MIRANDA": {
+   "pop_1938": 1900000,
+   "cultures": {
+    "north_andean": 0.76,
+    "afro_caribeno": 0.16,
+    "spanish": 0.07,
+    "cariban": 0.01
+   },
+   "religions": {
+    "catholic": 0.983,
+    "protestant": 0.01,
+    "animist": 0.007
+   },
+   "urban_share": 0.46
+  },
+  "STATE_BOLIVAR": {
+   "pop_1938": 800000,
+   "cultures": {
+    "north_andean": 0.78,
+    "afro_caribeno": 0.14,
+    "amazonian": 0.05,
+    "cariban": 0.02,
+    "spanish": 0.01
+   },
+   "religions": {
+    "catholic": 0.95,
+    "animist": 0.04,
+    "protestant": 0.01
+   },
+   "urban_share": 0.18
+  },
+  "STATE_TARAPACA": {
+   "pop_1938": 200000,
+   "cultures": {
+    "south_andean": 0.72,
+    "aimara": 0.22,
+    "spanish": 0.03,
+    "han": 0.02,
+    "japanese": 0.01
+   },
+   "religions": {
+    "catholic": 0.975,
+    "protestant": 0.012,
+    "animist": 0.013
+   },
+   "urban_share": 0.7
+  },
+  "STATE_CAJAMARCA": {
+   "pop_1938": 1550000,
+   "cultures": {
+    "south_andean": 0.55,
+    "quechua": 0.37,
+    "afro_caribeno": 0.05,
+    "han": 0.01,
+    "japanese": 0.005,
+    "amazonian": 0.005,
+    "spanish": 0.01
+   },
+   "religions": {
+    "catholic": 0.975,
+    "protestant": 0.012,
+    "animist": 0.013
+   },
+   "urban_share": 0.27
+  },
+  "STATE_LIMA": {
+   "pop_1938": 1750000,
+   "cultures": {
+    "south_andean": 0.55,
+    "quechua": 0.33,
+    "afro_caribeno": 0.04,
+    "spanish": 0.04,
+    "han": 0.02,
+    "japanese": 0.008,
+    "amazonian": 0.012
+   },
+   "religions": {
+    "catholic": 0.973,
+    "protestant": 0.012,
+    "mahayana": 0.005,
+    "confucian": 0.005,
+    "animist": 0.005
+   },
+   "urban_share": 0.5
+  },
+  "STATE_ICA": {
+   "pop_1938": 1900000,
+   "cultures": {
+    "quechua": 0.75,
+    "south_andean": 0.22,
+    "amazonian": 0.02,
+    "spanish": 0.01
+   },
+   "religions": {
+    "catholic": 0.975,
+    "protestant": 0.012,
+    "animist": 0.013
+   },
+   "urban_share": 0.17
+  },
+  "STATE_AREQUIPA": {
+   "pop_1938": 850000,
+   "cultures": {
+    "quechua": 0.47,
+    "aimara": 0.28,
+    "south_andean": 0.24,
+    "spanish": 0.01
+   },
+   "religions": {
+    "catholic": 0.975,
+    "protestant": 0.012,
+    "animist": 0.013
+   },
+   "urban_share": 0.23
+  },
+  "STATE_PASTAZA": {
+   "pop_1938": 250000,
+   "cultures": {
+    "amazonian": 0.58,
+    "south_andean": 0.24,
+    "quechua": 0.17,
+    "spanish": 0.01
+   },
+   "religions": {
+    "catholic": 0.7,
+    "animist": 0.29,
+    "protestant": 0.01
+   },
+   "urban_share": 0.14
+  },
+  "STATE_ACRE": {
+   "pop_1938": 120000,
+   "by_owner": {
+    "PEU": 80000,
+    "ARG": 40000
+   },
+   "cultures": {
+    "amazonian": 0.62,
+    "south_andean": 0.2,
+    "quechua": 0.1,
+    "brazilian": 0.08
+   },
+   "religions": {
+    "catholic": 0.7,
+    "animist": 0.29,
+    "protestant": 0.01
+   },
+   "urban_share": 0.15
+  },
+  "STATE_ANTOFAGASTA": {
+   "pop_1938": 170000,
+   "cultures": {
+    "south_andean": 0.45,
+    "platinean": 0.3,
+    "aimara": 0.1,
+    "quechua": 0.08,
+    "spanish": 0.07
+   },
+   "religions": {
+    "catholic": 0.975,
+    "protestant": 0.012,
+    "animist": 0.013
+   },
+   "urban_share": 0.7
+  },
+  "STATE_SANTA_CRUZ": {
+   "pop_1938": 850000,
+   "cultures": {
+    "south_andean": 0.44,
+    "quechua": 0.41,
+    "guarani": 0.1,
+    "amazonian": 0.04,
+    "spanish": 0.01
+   },
+   "religions": {
+    "catholic": 0.95,
+    "animist": 0.04,
+    "protestant": 0.01
+   },
+   "urban_share": 0.19
+  },
+  "STATE_LA_PAZ": {
+   "pop_1938": 1350000,
+   "cultures": {
+    "aimara": 0.41,
+    "quechua": 0.33,
+    "south_andean": 0.24,
+    "amazonian": 0.01,
+    "spanish": 0.01
+   },
+   "religions": {
+    "catholic": 0.975,
+    "protestant": 0.012,
+    "animist": 0.013
+   },
+   "urban_share": 0.24
+  },
+  "STATE_POTOSI": {
+   "pop_1938": 800000,
+   "cultures": {
+    "quechua": 0.52,
+    "aimara": 0.3,
+    "south_andean": 0.17,
+    "spanish": 0.01
+   },
+   "religions": {
+    "catholic": 0.975,
+    "protestant": 0.012,
+    "animist": 0.013
+   },
+   "urban_share": 0.24
+  },
+  "STATE_JUJUY": {
+   "pop_1938": 420000,
+   "cultures": {
+    "platinean": 0.68,
+    "quechua": 0.25,
+    "spanish": 0.04,
+    "guarani": 0.01,
+    "north_italian": 0.02
+   },
+   "religions": {
+    "catholic": 0.98,
+    "protestant": 0.01,
+    "animist": 0.01
+   },
+   "urban_share": 0.3
+  },
+  "STATE_ALTO_PARAGUAY": {
+   "pop_1938": 80000,
+   "cultures": {
+    "guarani": 0.74,
+    "platinean": 0.19,
+    "north_german": 0.05,
+    "spanish": 0.02
+   },
+   "religions": {
+    "catholic": 0.68,
+    "animist": 0.26,
+    "protestant": 0.06
+   },
+   "urban_share": 0.1
+  },
+  "STATE_BAJO_PARAGUAY": {
+   "pop_1938": 1400000,
+   "cultures": {
+    "guarani": 0.55,
+    "platinean": 0.4,
+    "spanish": 0.02,
+    "north_italian": 0.01,
+    "brazilian": 0.02
+   },
+   "religions": {
+    "catholic": 0.97,
+    "protestant": 0.01,
+    "animist": 0.02
+   },
+   "urban_share": 0.27
+  },
+  "STATE_AMAZONAS": {
+   "pop_1938": 460000,
+   "by_owner": {
+    "BRZ": 420000,
+    "ARG": 20000,
+    "PEU": 20000
+   },
+   "cultures": {
+    "amazonic": 0.49,
+    "amazonian": 0.27,
+    "nordestino": 0.16,
+    "afro_brazilian": 0.05,
+    "portuguese": 0.01,
+    "south_andean": 0.01,
+    "platinean": 0.01
+   },
+   "religions": {
+    "catholic": 0.78,
+    "animist": 0.21,
+    "protestant": 0.01
+   },
+   "urban_share": 0.25
+  },
+  "STATE_BUENOS_AIRES": {
+   "pop_1938": 5000000,
+   "cultures": {
+    "platinean": 0.65,
+    "spanish": 0.14,
+    "north_italian": 0.09,
+    "south_italian": 0.08,
+    "ashkenazi": 0.02,
+    "british": 0.008,
+    "french": 0.005,
+    "afro_caribeno": 0.005,
+    "patagonian": 0.002
+   },
+   "religions": {
+    "catholic": 0.955,
+    "protestant": 0.02,
+    "jewish": 0.013,
+    "orthodox": 0.004,
+    "sunni": 0.003,
+    "atheist": 0.005
+   },
+   "urban_share": 0.8
+  },
+  "STATE_SANTA_FE": {
+   "pop_1938": 1900000,
+   "cultures": {
+    "platinean": 0.73,
+    "north_italian": 0.15,
+    "spanish": 0.08,
+    "ashkenazi": 0.02,
+    "north_german": 0.01,
+    "guarani": 0.01
+   },
+   "religions": {
+    "catholic": 0.955,
+    "protestant": 0.02,
+    "jewish": 0.013,
+    "orthodox": 0.004,
+    "sunni": 0.003,
+    "atheist": 0.005
+   },
+   "urban_share": 0.52
+  },
+  "STATE_CORRIENTES": {
+   "pop_1938": 650000,
+   "cultures": {
+    "platinean": 0.72,
+    "guarani": 0.2,
+    "north_italian": 0.03,
+    "spanish": 0.03,
+    "brazilian": 0.02
+   },
+   "religions": {
+    "catholic": 0.97,
+    "protestant": 0.02,
+    "animist": 0.01
+   },
+   "urban_share": 0.33
+  },
+  "STATE_LA_PAMPA": {
+   "pop_1938": 1350000,
+   "cultures": {
+    "platinean": 0.84,
+    "north_italian": 0.08,
+    "spanish": 0.06,
+    "mashriqi": 0.01,
+    "patagonian": 0.01
+   },
+   "religions": {
+    "catholic": 0.955,
+    "protestant": 0.02,
+    "jewish": 0.013,
+    "orthodox": 0.004,
+    "sunni": 0.003,
+    "atheist": 0.005
+   },
+   "urban_share": 0.45
+  },
+  "STATE_RIO_NEGRO": {
+   "pop_1938": 1000000,
+   "cultures": {
+    "platinean": 0.82,
+    "spanish": 0.08,
+    "north_italian": 0.07,
+    "patagonian": 0.03
+   },
+   "religions": {
+    "catholic": 0.955,
+    "protestant": 0.02,
+    "jewish": 0.013,
+    "orthodox": 0.004,
+    "sunni": 0.003,
+    "atheist": 0.005
+   },
+   "urban_share": 0.37
+  },
+  "STATE_TUCUMAN": {
+   "pop_1938": 1150000,
+   "cultures": {
+    "platinean": 0.9,
+    "spanish": 0.04,
+    "quechua": 0.03,
+    "mashriqi": 0.02,
+    "north_italian": 0.01
+   },
+   "religions": {
+    "catholic": 0.955,
+    "protestant": 0.02,
+    "jewish": 0.013,
+    "orthodox": 0.004,
+    "sunni": 0.003,
+    "atheist": 0.005
+   },
+   "urban_share": 0.38
+  },
+  "STATE_CHACO": {
+   "pop_1938": 450000,
+   "cultures": {
+    "platinean": 0.68,
+    "guarani": 0.18,
+    "quechua": 0.05,
+    "north_italian": 0.04,
+    "spanish": 0.05
+   },
+   "religions": {
+    "catholic": 0.95,
+    "animist": 0.03,
+    "protestant": 0.02
+   },
+   "urban_share": 0.25
+  },
+  "STATE_PATAGONIA": {
+   "pop_1938": 120000,
+   "cultures": {
+    "platinean": 0.66,
+    "patagonian": 0.14,
+    "spanish": 0.1,
+    "welsh": 0.04,
+    "british": 0.01,
+    "north_italian": 0.03,
+    "north_german": 0.02
+   },
+   "religions": {
+    "catholic": 0.86,
+    "protestant": 0.11,
+    "animist": 0.03
+   },
+   "urban_share": 0.45
+  },
+  "STATE_SANTIAGO": {
+   "pop_1938": 2400000,
+   "cultures": {
+    "south_andean": 0.93,
+    "spanish": 0.05,
+    "north_italian": 0.01,
+    "north_german": 0.005,
+    "british": 0.005
+   },
+   "religions": {
+    "catholic": 0.965,
+    "protestant": 0.027,
+    "atheist": 0.008
+   },
+   "urban_share": 0.66
+  },
+  "STATE_LOS_RIOS": {
+   "pop_1938": 2000000,
+   "cultures": {
+    "south_andean": 0.86,
+    "patagonian": 0.08,
+    "north_german": 0.04,
+    "spanish": 0.02
+   },
+   "religions": {
+    "catholic": 0.93,
+    "protestant": 0.05,
+    "animist": 0.02
+   },
+   "urban_share": 0.34
+  },
+  "STATE_ARAUCANIA": {
+   "pop_1938": 170000,
+   "cultures": {
+    "south_andean": 0.8,
+    "patagonian": 0.1,
+    "spanish": 0.04,
+    "croat": 0.04,
+    "british": 0.02
+   },
+   "religions": {
+    "catholic": 0.965,
+    "protestant": 0.027,
+    "atheist": 0.008
+   },
+   "urban_share": 0.4
+  },
+  "STATE_URUGUAY": {
+   "pop_1938": 1900000,
+   "cultures": {
+    "platinean": 0.66,
+    "brazilian": 0.14,
+    "portuguese": 0.08,
+    "spanish": 0.04,
+    "north_italian": 0.05,
+    "afro_brazilian": 0.03
+   },
+   "religions": {
+    "catholic": 0.96,
+    "protestant": 0.025,
+    "animist": 0.01,
+    "mahayana": 0.002,
+    "jewish": 0.001,
+    "atheist": 0.002
+   },
+   "urban_share": 0.64
+  },
+  "STATE_PARA": {
+   "pop_1938": 920000,
+   "cultures": {
+    "amazonic": 0.61,
+    "afro_brazilian": 0.18,
+    "nordestino": 0.09,
+    "amazonian": 0.07,
+    "portuguese": 0.05
+   },
+   "religions": {
+    "catholic": 0.92,
+    "animist": 0.06,
+    "protestant": 0.02
+   },
+   "urban_share": 0.33
+  },
+  "STATE_MARANHAO": {
+   "pop_1938": 1190000,
+   "cultures": {
+    "afro_brazilian": 0.4,
+    "nordestino": 0.38,
+    "amazonic": 0.17,
+    "amazonian": 0.03,
+    "portuguese": 0.02
+   },
+   "religions": {
+    "catholic": 0.96,
+    "protestant": 0.025,
+    "animist": 0.01,
+    "mahayana": 0.002,
+    "jewish": 0.001,
+    "atheist": 0.002
+   },
+   "urban_share": 0.16
+  },
+  "STATE_GOIAS": {
+   "pop_1938": 790000,
+   "cultures": {
+    "brazilian": 0.68,
+    "afro_brazilian": 0.22,
+    "nordestino": 0.08,
+    "amazonian": 0.02
+   },
+   "religions": {
+    "catholic": 0.96,
+    "protestant": 0.025,
+    "animist": 0.01,
+    "mahayana": 0.002,
+    "jewish": 0.001,
+    "atheist": 0.002
+   },
+   "urban_share": 0.13
+  },
+  "STATE_MATO_GROSSO": {
+   "pop_1938": 430000,
+   "cultures": {
+    "brazilian": 0.6,
+    "afro_brazilian": 0.18,
+    "guarani": 0.08,
+    "amazonian": 0.08,
+    "platinean": 0.03,
+    "portuguese": 0.03
+   },
+   "religions": {
+    "catholic": 0.9,
+    "animist": 0.08,
+    "protestant": 0.02
+   },
+   "urban_share": 0.22
+  },
+  "STATE_RIO_GRANDE_DO_SUL": {
+   "pop_1938": 3200000,
+   "cultures": {
+    "sulista": 0.71,
+    "north_italian": 0.09,
+    "north_german": 0.09,
+    "afro_brazilian": 0.08,
+    "portuguese": 0.02,
+    "platinean": 0.01
+   },
+   "religions": {
+    "catholic": 0.87,
+    "protestant": 0.11,
+    "animist": 0.01,
+    "jewish": 0.005,
+    "atheist": 0.005
+   },
+   "urban_share": 0.31
+  },
+  "STATE_PARANA": {
+   "pop_1938": 1180000,
+   "cultures": {
+    "sulista": 0.47,
+    "paulista": 0.2,
+    "afro_brazilian": 0.13,
+    "polish": 0.07,
+    "ukrainian": 0.03,
+    "north_italian": 0.05,
+    "north_german": 0.03,
+    "portuguese": 0.02
+   },
+   "religions": {
+    "catholic": 0.93,
+    "protestant": 0.04,
+    "orthodox": 0.01,
+    "animist": 0.01,
+    "mahayana": 0.01
+   },
+   "urban_share": 0.23
+  },
+  "STATE_SANTA_CATARINA": {
+   "pop_1938": 1130000,
+   "cultures": {
+    "sulista": 0.6,
+    "north_german": 0.16,
+    "north_italian": 0.14,
+    "afro_brazilian": 0.07,
+    "portuguese": 0.03
+   },
+   "religions": {
+    "catholic": 0.83,
+    "protestant": 0.16,
+    "animist": 0.01
+   },
+   "urban_share": 0.2
+  },
+  "STATE_SAO_PAULO": {
+   "pop_1938": 6900000,
+   "cultures": {
+    "paulista": 0.55,
+    "north_italian": 0.09,
+    "south_italian": 0.05,
+    "afro_brazilian": 0.14,
+    "portuguese": 0.1,
+    "japanese": 0.025,
+    "spanish": 0.03,
+    "mashriqi": 0.015
+   },
+   "religions": {
+    "catholic": 0.94,
+    "protestant": 0.03,
+    "mahayana": 0.018,
+    "shinto": 0.004,
+    "jewish": 0.003,
+    "atheist": 0.005
+   },
+   "urban_share": 0.46
+  },
+  "STATE_MINAS_GERAIS": {
+   "pop_1938": 6500000,
+   "cultures": {
+    "brazilian": 0.64,
+    "afro_brazilian": 0.33,
+    "portuguese": 0.02,
+    "north_italian": 0.01
+   },
+   "religions": {
+    "catholic": 0.96,
+    "protestant": 0.025,
+    "animist": 0.01,
+    "mahayana": 0.002,
+    "jewish": 0.001,
+    "atheist": 0.002
+   },
+   "urban_share": 0.22
+  },
+  "STATE_RIO_DE_JANEIRO": {
+   "pop_1938": 4200000,
+   "cultures": {
+    "brazilian": 0.54,
+    "afro_brazilian": 0.32,
+    "portuguese": 0.12,
+    "north_italian": 0.02
+   },
+   "religions": {
+    "catholic": 0.96,
+    "protestant": 0.025,
+    "animist": 0.01,
+    "mahayana": 0.002,
+    "jewish": 0.001,
+    "atheist": 0.002
+   },
+   "urban_share": 0.58
+  },
+  "STATE_BAHIA": {
+   "pop_1938": 4120000,
+   "cultures": {
+    "afro_brazilian": 0.58,
+    "nordestino": 0.38,
+    "portuguese": 0.03,
+    "amazonian": 0.01
+   },
+   "religions": {
+    "catholic": 0.96,
+    "protestant": 0.025,
+    "animist": 0.01,
+    "mahayana": 0.002,
+    "jewish": 0.001,
+    "atheist": 0.002
+   },
+   "urban_share": 0.22
+  },
+  "STATE_RIO_GRANDE_DO_NORTE": {
+   "pop_1938": 740000,
+   "cultures": {
+    "nordestino": 0.75,
+    "afro_brazilian": 0.23,
+    "portuguese": 0.02
+   },
+   "religions": {
+    "catholic": 0.96,
+    "protestant": 0.025,
+    "animist": 0.01,
+    "mahayana": 0.002,
+    "jewish": 0.001,
+    "atheist": 0.002
+   },
+   "urban_share": 0.2
+  },
+  "STATE_CEARA": {
+   "pop_1938": 2000000,
+   "cultures": {
+    "nordestino": 0.8,
+    "afro_brazilian": 0.18,
+    "portuguese": 0.02
+   },
+   "religions": {
+    "catholic": 0.96,
+    "protestant": 0.025,
+    "animist": 0.01,
+    "mahayana": 0.002,
+    "jewish": 0.001,
+    "atheist": 0.002
+   },
+   "urban_share": 0.21
+  },
+  "STATE_PIAUI": {
+   "pop_1938": 790000,
+   "cultures": {
+    "nordestino": 0.7,
+    "afro_brazilian": 0.27,
+    "portuguese": 0.02,
+    "amazonian": 0.01
+   },
+   "religions": {
+    "catholic": 0.96,
+    "protestant": 0.025,
+    "animist": 0.01,
+    "mahayana": 0.002,
+    "jewish": 0.001,
+    "atheist": 0.002
+   },
+   "urban_share": 0.14
+  },
+  "STATE_PARAIBA": {
+   "pop_1938": 1360000,
+   "cultures": {
+    "nordestino": 0.7,
+    "afro_brazilian": 0.28,
+    "portuguese": 0.02
+   },
+   "religions": {
+    "catholic": 0.96,
+    "protestant": 0.025,
+    "animist": 0.01,
+    "mahayana": 0.002,
+    "jewish": 0.001,
+    "atheist": 0.002
+   },
+   "urban_share": 0.2
+  },
+  "STATE_PERNAMBUCO": {
+   "pop_1938": 3500000,
+   "cultures": {
+    "nordestino": 0.55,
+    "afro_brazilian": 0.42,
+    "portuguese": 0.03
+   },
+   "religions": {
+    "catholic": 0.96,
+    "protestant": 0.025,
+    "animist": 0.01,
+    "mahayana": 0.002,
+    "jewish": 0.001,
+    "atheist": 0.002
+   },
+   "urban_share": 0.28
+  },
+  "STATE_SHENGJING": {
+   "pop_1938": 13000000,
+   "cultures": {
+    "han": 0.855,
+    "manchu": 0.08,
+    "japanese": 0.04,
+    "korean": 0.02,
+    "mongol": 0.005
+   },
+   "religions": {
+    "confucian": 0.72,
+    "mahayana": 0.2,
+    "shinto": 0.035,
+    "sunni": 0.02,
+    "protestant": 0.012,
+    "catholic": 0.008,
+    "gelugpa": 0.005
+   },
+   "urban_share": 0.28
+  },
+  "STATE_NORTHERN_ANHUI": {
+   "pop_1938": 13600000,
+   "by_owner": {
+    "JNB": 7600000,
+    "CJS": 6000000
+   },
+   "cultures": {
+    "han": 1.0
+   },
+   "religions": {
+    "confucian": 0.72,
+    "mahayana": 0.25,
+    "sunni": 0.02,
+    "catholic": 0.006,
+    "protestant": 0.004
+   },
+   "urban_share": 0.07
+  },
+  "STATE_ZHEJIANG": {
+   "pop_1938": 21000000,
+   "by_owner": {
+    "ZGS": 18600000,
+    "NBO": 2200000,
+    "IEA": 200000
+   },
+   "cultures": {
+    "han": 0.95,
+    "min": 0.045,
+    "miao": 0.005
+   },
+   "religions": {
+    "confucian": 0.65,
+    "mahayana": 0.33,
+    "protestant": 0.012,
+    "catholic": 0.008
+   },
+   "urban_share": 0.16
+  },
+  "STATE_JIANGXI": {
+   "pop_1938": 18000000,
+   "by_owner": {
+    "ZGS": 14400000,
+    "HKG": 3600000
+   },
+   "cultures": {
+    "han": 0.83,
+    "hakka": 0.17
+   },
+   "religions": {
+    "confucian": 0.7,
+    "mahayana": 0.288,
+    "catholic": 0.008,
+    "protestant": 0.004
+   },
+   "urban_share": 0.1
+  },
+  "STATE_SHANXI": {
+   "pop_1938": 11970000,
+   "by_owner": {
+    "SHX": 11850000,
+    "RUS": 120000
+   },
+   "cultures": {
+    "han": 0.997,
+    "mongol": 0.003
+   },
+   "religions": {
+    "confucian": 0.7,
+    "mahayana": 0.27,
+    "catholic": 0.018,
+    "protestant": 0.007,
+    "sunni": 0.003,
+    "gelugpa": 0.002
+   },
+   "urban_share": 0.09
+  },
+  "STATE_JIANGSU": {
+   "pop_1938": 17500000,
+   "cultures": {
+    "han": 1.0
+   },
+   "religions": {
+    "confucian": 0.7,
+    "mahayana": 0.275,
+    "sunni": 0.012,
+    "catholic": 0.007,
+    "protestant": 0.006
+   },
+   "urban_share": 0.12
+  },
+  "STATE_HENAN": {
+   "pop_1938": 33500000,
+   "cultures": {
+    "han": 1.0
+   },
+   "religions": {
+    "confucian": 0.72,
+    "mahayana": 0.245,
+    "sunni": 0.022,
+    "catholic": 0.008,
+    "protestant": 0.005
+   },
+   "urban_share": 0.07
+  },
+  "STATE_ZHILI": {
+   "pop_1938": 23500000,
+   "cultures": {
+    "han": 0.995,
+    "manchu": 0.005
+   },
+   "religions": {
+    "confucian": 0.7,
+    "mahayana": 0.255,
+    "sunni": 0.02,
+    "catholic": 0.018,
+    "protestant": 0.007
+   },
+   "urban_share": 0.11
+  },
+  "STATE_BEIJING": {
+   "pop_1938": 13600000,
+   "by_owner": {
+    "GJJ": 6200000,
+    "JNB": 1300000,
+    "DMZ": 5300000,
+    "RUS": 800000
+   },
+   "cultures": {
+    "han": 0.89,
+    "manchu": 0.045,
+    "mongol": 0.048,
+    "japanese": 0.008,
+    "korean": 0.005,
+    "russian": 0.002,
+    "british": 0.001,
+    "north_german": 0.0005,
+    "french": 0.0005
+   },
+   "religions": {
+    "confucian": 0.66,
+    "mahayana": 0.24,
+    "sunni": 0.035,
+    "gelugpa": 0.04,
+    "catholic": 0.015,
+    "protestant": 0.008,
+    "orthodox": 0.001,
+    "shinto": 0.001
+   },
+   "urban_share": 0.33
+  },
+  "STATE_FUJIAN": {
+   "pop_1938": 12000000,
+   "cultures": {
+    "min": 0.78,
+    "hakka": 0.13,
+    "han": 0.086,
+    "japanese": 0.004
+   },
+   "religions": {
+    "confucian": 0.52,
+    "mahayana": 0.455,
+    "protestant": 0.015,
+    "catholic": 0.007,
+    "sunni": 0.003
+   },
+   "urban_share": 0.15
+  },
+  "STATE_FORMOSA": {
+   "pop_1938": 5750000,
+   "cultures": {
+    "min": 0.75,
+    "hakka": 0.13,
+    "japanese": 0.055,
+    "yuanzhumin": 0.055,
+    "han": 0.01
+   },
+   "religions": {
+    "confucian": 0.45,
+    "mahayana": 0.45,
+    "shinto": 0.06,
+    "animist": 0.03,
+    "protestant": 0.007,
+    "catholic": 0.003
+   },
+   "urban_share": 0.24
+  },
+  "STATE_HOKKAIDO": {
+   "pop_1938": 3150000,
+   "cultures": {
+    "japanese": 0.987,
+    "ainu": 0.006,
+    "korean": 0.007
+   },
+   "religions": {
+    "shinto": 0.835,
+    "mahayana": 0.154,
+    "animist": 0.005,
+    "protestant": 0.004,
+    "catholic": 0.002
+   },
+   "urban_share": 0.38
+  },
+  "STATE_TOHOKU": {
+   "pop_1938": 7000000,
+   "cultures": {
+    "japanese": 0.997,
+    "korean": 0.003
+   },
+   "religions": {
+    "shinto": 0.84,
+    "mahayana": 0.154,
+    "protestant": 0.004,
+    "catholic": 0.002
+   },
+   "urban_share": 0.2
+  },
+  "STATE_KANTO": {
+   "pop_1938": 15800000,
+   "cultures": {
+    "japanese": 0.975,
+    "korean": 0.02,
+    "han": 0.003,
+    "ryukyuan": 0.001,
+    "british": 0.001
+   },
+   "religions": {
+    "shinto": 0.84,
+    "mahayana": 0.154,
+    "protestant": 0.004,
+    "catholic": 0.002
+   },
+   "urban_share": 0.68
+  },
+  "STATE_TOKAI": {
+   "pop_1938": 7400000,
+   "cultures": {
+    "japanese": 0.985,
+    "korean": 0.015
+   },
+   "religions": {
+    "shinto": 0.84,
+    "mahayana": 0.154,
+    "protestant": 0.004,
+    "catholic": 0.002
+   },
+   "urban_share": 0.45
+  },
+  "STATE_HOKUSHINETSU": {
+   "pop_1938": 6500000,
+   "cultures": {
+    "japanese": 0.995,
+    "korean": 0.005
+   },
+   "religions": {
+    "shinto": 0.84,
+    "mahayana": 0.154,
+    "protestant": 0.004,
+    "catholic": 0.002
+   },
+   "urban_share": 0.24
+  },
+  "STATE_KANSAI": {
+   "pop_1938": 9300000,
+   "cultures": {
+    "japanese": 0.935,
+    "korean": 0.055,
+    "ryukyuan": 0.005,
+    "han": 0.005
+   },
+   "religions": {
+    "shinto": 0.84,
+    "mahayana": 0.154,
+    "protestant": 0.004,
+    "catholic": 0.002
+   },
+   "urban_share": 0.7
+  },
+  "STATE_KYOTO": {
+   "pop_1938": 2600000,
+   "cultures": {
+    "japanese": 0.97,
+    "korean": 0.03
+   },
+   "religions": {
+    "shinto": 0.84,
+    "mahayana": 0.154,
+    "protestant": 0.004,
+    "catholic": 0.002
+   },
+   "urban_share": 0.52
+  },
+  "STATE_KYUSHU": {
+   "pop_1938": 9700000,
+   "cultures": {
+    "japanese": 0.97,
+    "korean": 0.025,
+    "ryukyuan": 0.003,
+    "han": 0.002
+   },
+   "religions": {
+    "shinto": 0.83,
+    "mahayana": 0.154,
+    "catholic": 0.012,
+    "protestant": 0.004
+   },
+   "urban_share": 0.37
+  },
+  "STATE_RYUKYU_ISLANDS": {
+   "pop_1938": 600000,
+   "cultures": {
+    "ryukyuan": 0.94,
+    "japanese": 0.06
+   },
+   "religions": {
+    "shinto": 0.5,
+    "mahayana": 0.48,
+    "protestant": 0.015,
+    "catholic": 0.005
+   },
+   "urban_share": 0.16
+  },
+  "STATE_CHUGOKU": {
+   "pop_1938": 5700000,
+   "cultures": {
+    "japanese": 0.975,
+    "korean": 0.025
+   },
+   "religions": {
+    "shinto": 0.84,
+    "mahayana": 0.154,
+    "protestant": 0.004,
+    "catholic": 0.002
+   },
+   "urban_share": 0.32
+  },
+  "STATE_SHIKOKU": {
+   "pop_1938": 3300000,
+   "cultures": {
+    "japanese": 0.998,
+    "korean": 0.002
+   },
+   "religions": {
+    "shinto": 0.84,
+    "mahayana": 0.154,
+    "protestant": 0.004,
+    "catholic": 0.002
+   },
+   "urban_share": 0.24
+  },
+  "STATE_SEOUL": {
+   "pop_1938": 4000000,
+   "cultures": {
+    "korean": 0.945,
+    "japanese": 0.055
+   },
+   "religions": {
+    "confucian": 0.57,
+    "mahayana": 0.35,
+    "protestant": 0.045,
+    "catholic": 0.01,
+    "shinto": 0.025
+   },
+   "urban_share": 0.29
+  },
+  "STATE_BUSAN": {
+   "pop_1938": 4700000,
+   "cultures": {
+    "korean": 0.965,
+    "japanese": 0.035
+   },
+   "religions": {
+    "confucian": 0.6,
+    "mahayana": 0.35,
+    "protestant": 0.035,
+    "catholic": 0.006,
+    "shinto": 0.009
+   },
+   "urban_share": 0.15
+  },
+  "STATE_YANGHO": {
+   "pop_1938": 6500000,
+   "cultures": {
+    "korean": 0.98,
+    "japanese": 0.02
+   },
+   "religions": {
+    "confucian": 0.6,
+    "mahayana": 0.35,
+    "protestant": 0.035,
+    "catholic": 0.006,
+    "shinto": 0.009
+   },
+   "urban_share": 0.08
+  },
+  "STATE_SARIWON": {
+   "pop_1938": 3100000,
+   "cultures": {
+    "korean": 0.975,
+    "japanese": 0.025
+   },
+   "religions": {
+    "confucian": 0.6,
+    "mahayana": 0.35,
+    "protestant": 0.035,
+    "catholic": 0.006,
+    "shinto": 0.009
+   },
+   "urban_share": 0.18
+  },
+  "STATE_PYONGYANG": {
+   "pop_1938": 5000000,
+   "cultures": {
+    "korean": 0.98,
+    "japanese": 0.02
+   },
+   "religions": {
+    "confucian": 0.55,
+    "mahayana": 0.34,
+    "protestant": 0.095,
+    "catholic": 0.008,
+    "shinto": 0.007
+   },
+   "urban_share": 0.15
+  },
+  "STATE_SUNDA_ISLANDS": {
+   "pop_1938": 4300000,
+   "by_owner": {
+    "TMR": 1700000,
+    "DEI": 2600000
+   },
+   "cultures": {
+    "balinese": 0.45,
+    "moluccan": 0.4,
+    "melanesian": 0.12,
+    "han": 0.02,
+    "portuguese": 0.01
+   },
+   "religions": {
+    "sunni": 0.32,
+    "hindu": 0.27,
+    "animist": 0.22,
+    "catholic": 0.18,
+    "protestant": 0.01
+   },
+   "urban_share": 0.06
+  },
+  "STATE_WEST_MICRONESIA": {
+   "pop_1938": 122000,
+   "by_owner": {
+    "MCR": 92000,
+    "GUM": 29000,
+    "DEI": 1000
+   },
+   "cultures": {
+    "micronesian": 0.485,
+    "japanese": 0.3,
+    "ryukyuan": 0.185,
+    "korean": 0.02,
+    "tagalog": 0.01
+   },
+   "religions": {
+    "catholic": 0.36,
+    "shinto": 0.3,
+    "mahayana": 0.24,
+    "protestant": 0.06,
+    "animist": 0.04
+   },
+   "urban_share": 0.3
+  },
+  "STATE_EAST_MICRONESIA": {
+   "pop_1938": 87300,
+   "by_owner": {
+    "MCR": 55000,
+    "GEI": 32000,
+    "USA": 300
+   },
+   "cultures": {
+    "micronesian": 0.83,
+    "japanese": 0.12,
+    "ryukyuan": 0.03,
+    "polynesian": 0.015,
+    "yankee": 0.003,
+    "british": 0.002
+   },
+   "religions": {
+    "protestant": 0.54,
+    "catholic": 0.28,
+    "shinto": 0.09,
+    "mahayana": 0.05,
+    "animist": 0.04
+   },
+   "urban_share": 0.15
+  },
+  "STATE_NAURU": {
+   "pop_1938": 3800,
+   "cultures": {
+    "micronesian": 0.5,
+    "han": 0.38,
+    "japanese": 0.08,
+    "british": 0.04
+   },
+   "religions": {
+    "protestant": 0.45,
+    "catholic": 0.15,
+    "confucian": 0.3,
+    "shinto": 0.06,
+    "mahayana": 0.04
+   },
+   "urban_share": 0.2
+  }
+ },
+ "resources": {
+  "STATE_ZULIA": {
+   "bg_oil_extraction": 70
+  },
+  "STATE_BOLIVAR": {
+   "bg_oil_extraction": 15
+  },
+  "STATE_VERACRUZ": {
+   "bg_oil_extraction": 30
+  },
+  "STATE_RIO_GRANDE": {
+   "bg_oil_extraction": 6
+  },
+  "STATE_ANTIOQUIA": {
+   "bg_oil_extraction": 12,
+   "bg_gold_mining": 6
+  },
+  "STATE_ECUADOR": {
+   "bg_oil_extraction": 3
+  },
+  "STATE_CAJAMARCA": {
+   "bg_oil_extraction": 12
+  },
+  "STATE_PATAGONIA": {
+   "bg_oil_extraction": 15
+  },
+  "STATE_RIO_NEGRO": {
+   "bg_oil_extraction": 4
+  },
+  "STATE_JUJUY": {
+   "bg_oil_extraction": 3
+  },
+  "STATE_SANTA_CRUZ": {
+   "bg_oil_extraction": 3
+  },
+  "STATE_HOKUSHINETSU": {
+   "bg_oil_extraction": 4
+  },
+  "STATE_TOHOKU": {
+   "bg_oil_extraction": 3
+  },
+  "STATE_FORMOSA": {
+   "bg_oil_extraction": 2
+  },
+  "STATE_SHENGJING": {
+   "bg_oil_extraction": 6
+  },
+  "STATE_AL_RIF": {
+   "bg_iron_mining": 10
+  },
+  "STATE_LIMA": {
+   "building_copper_mine": 15
+  },
+  "STATE_MINAS_GERAIS": {
+   "bg_gold_mining": 6
+  },
+  "STATE_ZACATECAS": {
+   "bg_gold_mining": 4
+  },
+  "STATE_SONORA": {
+   "bg_gold_mining": 3
+  }
+ }
+}
