@@ -88,7 +88,8 @@ for l in LAB:
 LABG=[]
 # The joint ground of Peking and Tientsin belongs to five powers: its name is inked like the second lines of the other joint towns.
 # ink, colour of the rim, its width and opacity
-INKED={'五国共管':('#3a2224','#fdf3d8',215,.8)}
+# Austria's colour is pale, and so is the third of it that a name at sea is inked with: Austrian East Asia is darker by a shade, to stand as clear as the Italian one.
+INKED={'五国共管':('#3a2224','#fdf3d8',215,.8),'奥属东亚':('#303339','#f4f2e2',89,.47)}
 order=sorted(LAB,key=lambda l:-l['s'])
 for l in order:
     pts_=[(a_,b_) for a_,b_,*c_ in l['pts']] if l['pts'] else [(l['x']+u*math.cos(math.radians(l['th']))-v*math.sin(math.radians(l['th'])),l['y']+u*math.sin(math.radians(l['th']))+v*math.cos(math.radians(l['th']))) for u,v,r in path_pos(len(l['t']),l['sp'],l['k'],l['mode'],l['th'])]
@@ -125,7 +126,7 @@ def HYDBOX(S):
             a,b_,s=float(u.group(1)),float(u.group(2)),float(u.group(3))*1000*.42; X=x+a*math.cos(th)-b_*math.sin(th); Y=y+a*math.sin(th)+b_*math.cos(th); out.append((X-s,Y-s,X+s,Y+s))
     return out
 def enclave(o):
-    i='mark-enclave-'+o; m='<g id="%s"><circle r="1.16" fill="%s"/><circle r="1" fill="%s" stroke="%s" stroke-width=".13"/><path d="%s" fill="%s"/></g>'%(i,CREAM,DUO[o],INK,star(.84,.36),CREAM)
+    i='mark-enclave-'+o; m='<g id="%s"><circle r="1.16" fill="%s"/><circle r="1" fill="%s" stroke="%s" stroke-width=".13"/><path d="%s" fill="%s"/></g>'%(i,CREAM,DUO[o],INK,star(.84,.36),PLUM if lum(PAL[o]['duo'])>.45 else CREAM)          # a dark star where the colour of the owner is pale, as Austria's is
     if m not in MD: MD.append(m)
     return i
 def outpost(o):

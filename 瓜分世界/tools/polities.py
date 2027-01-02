@@ -1,7 +1,7 @@
 """what may be lettered on the map, and when 'X-owned' stands before a name (check.py holds the map to it)
 
 1  Nothing inside a homeland or a dependency is lettered: a name needs ground of its own, bounded by a dependency line, by the sea or by another country.
-2  A dependency has exactly one seat, marked with a star, and a star stands for nothing else. Where the seat is all the ground it has, as on Sanmen Bay, which is all of Italian East Asia, and at Weihaiwei, the star stands on a disc in the colour of the owner. Whether an island is a colony of its own or merely part of one
+2  A dependency has exactly one seat, marked with a star, and a star stands for nothing else. Where the seat is all the ground it has, as on Sanmen Bay and at Sha-ch'eng, which are all of Italian and of Austrian East Asia, and at Weihaiwei, the star stands on a disc in the colour of the owner. Whether an island is a colony of its own or merely part of one
    follows its administration in 1938, whoever owns it on this map; so does the seat. Islands that are part of a colony or of a homeland carry their name, and a dot at most.
    Three are of this map's own making (世界观与分歧点.md): Malaya, which is the Straits Settlements and the Malay States in one, Sarawak, which has taken in North Borneo and Brunei,
    and Cabinda, which was run as part of Angola in 1938.
@@ -29,6 +29,7 @@ SEAT=_t('''
 巴西王国=里约热内卢 佛得角=普拉亚 葡属几内亚=博拉马 圣多美和普林西比=圣多美 安哥拉=罗安达 卡宾达=卡宾达 莫桑比克=洛伦索马贵斯 葡属印度=果阿 帝汶与索洛=帝力
 多哥=洛美 喀麦隆=布埃亚 德属东非=达累斯萨拉姆 德属西南非=温得和克 德属东亚=济南
 突尼斯贝伊国=突尼斯城 利比亚=的黎波里 厄立特里亚=阿斯马拉 意属东非=亚的斯亚贝巴 意属索马里=摩加迪沙 多德卡尼斯群岛=罗得 意属东亚=健跳
+奥属东亚=沙埕
 格陵兰=戈特霍布 斯属西印度=夏洛特阿马利亚 俄属波斯=德黑兰 希瓦汗国=希瓦 布哈拉埃米尔国=布哈拉 陕甘联省自治政府=西安 科威特酋长国=科威特城 哈伊勒酋长国=哈伊勒 内志酋长国=利雅得 也门教长国=萨那 希腊公国=雅典 塞尔维亚公国=贝尔格莱德 瓦拉几亚公国=布加勒斯特 摩尔达维亚公国=雅西''')
 # members of the Indochinese federation = their seats. Hanoi, seat of the federation too, has the star. The first five and Kwangchowwan are the members of 1938;
 # Yunnan, southern Kwangsi, Siam east of the Menam and Macao (had for the Casamance) are French on this map only, and so are western Kwangtung and Hainan, which go with Kwangchowwan (Bangkok is held jointly, so Siam has its seat at Chantaboon, which France held from 1893 to 1904; Pattaya was a fishing village then)
@@ -44,5 +45,5 @@ STATE='''爱尔兰自治领 加拿大自治领 澳大利亚自治领 新西兰�
  墨西哥自治邦 法属印度支那联邦 大满洲帝国 浙赣联省自治政府 巴西王国 桑给巴尔苏丹国 突尼斯贝伊国 希瓦汗国 布哈拉埃米尔国 陕甘联省自治政府 科威特酋长国 哈伊勒酋长国 内志酋长国 也门教长国 希腊公国 塞尔维亚公国 瓦拉几亚公国 摩尔达维亚公国'''.split()
 # colonies whose name is used by several powers on this map, or is that of a whole region
 PREFIX='''英属圭亚那 法属圭亚那 斯属西印度 英属背风群岛 英属向风群岛 英属维尔京 法属圣马丁 荷属圣马丁 西属中美洲 法属摩洛哥 西属摩洛哥 西属撒哈拉 法属西非 法属赤道非洲 英属东非 德属东非 意属东非 德属西南非 比属刚果 西属几内亚 葡属几内亚
- 英属索马里兰 法属索马里 意属索马里 英属波斯 俄属波斯 英属印度 法属印度 葡属印度 英属印度支那 法属印度支那联邦 荷属东印度 日属南洋群岛 英属新几内亚 德属东亚 意属东亚'''.split()
+ 英属索马里兰 法属索马里 意属索马里 英属波斯 俄属波斯 英属印度 法属印度 葡属印度 英属印度支那 法属印度支那联邦 荷属东印度 日属南洋群岛 英属新几内亚 德属东亚 意属东亚 奥属东亚'''.split()
 OWNED='英法德俄日美西葡荷比意斯奥土瑞'

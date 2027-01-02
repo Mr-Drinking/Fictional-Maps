@@ -68,7 +68,7 @@ TEXT_AT={'雅典':(793.95,190.05),'甘托克':(1038.7,239.65),'普那卡':(1048.
 
 # names moved by hand after the automatic placement (nothing else shifts)
 TEXT_MOVE={'太子港':(413.3,222.3),'拿骚':(398.6,195.6),'伯尔尼':(725.0,151.0),'阿姆斯特丹':(707.64,118.4),'斯特拉斯堡':(728.23,141.55),'贝尔格莱德':(779.1,160.27),'吉布提':(868.9,305.24),'达曼':(984.75,266.59),'松山':(1217.9,209.4),'广州':(1135.05,256.2),'澳门':(1140.2,260.85),'南京':(1163.6,219.0),'合肥':(1157.32,218.7),'努美阿':(1350.53,437.35),'丰沙尔':(636.07,214.07),'哈迪布':(913.22,298.47),'杭州':(1165.0,226.8),'福州':(1166.1,243.04),'加尔各答':(1046.95,257.76),'塔拉瓦':(1375.42,343.79),'伦敦':(690.38,120.45),'加的夫':(686.52,123.25),'文莱城':(1140.86,329.73),'莫尔兹比港':(1264.34,386.94),'柏林':(754.19,116.9),'汉诺威':(739.63,120.1),'呼和浩特':(1137.98,176.11),'马弗京':(793.2,449.7),'布达佩斯':(766.4,144.6),'布埃亚':(737.47,331.38),'吉隆坡':(1090.21,336.66),'雅西':(808.4,144.55)}
-TEXT_MOVE.update({'东京':(1236.63,199.33),'名古屋':(1234.36,202.31),'第乌':(977.47,265.29),'直布罗陀':(682.95,198.32),'得土安':(681.77,201.04),'彼得马里茨堡':(810.58,466.01),'布隆方丹':(804.87,463.21),'爱德华港':(1179.34,192.61)})          # where they stood before Port Edward, Kien-tiao and Fort-Bayard were lettered; Port Edward level with its star
+TEXT_MOVE.update({'东京':(1236.63,199.33),'名古屋':(1234.36,202.31),'第乌':(977.47,265.29),'直布罗陀':(682.95,198.32),'得土安':(681.77,201.04),'彼得马里茨堡':(810.58,466.01),'布隆方丹':(804.87,463.21),'爱德华港':(1179.34,192.61),'斯图加特':(738.6,138.42)})          # where they stood before Port Edward, Kien-tiao, Fort-Bayard and Sha-ch'eng were lettered; Port Edward level with its star
 TEXT_AT['莱城']=(1272.69,376.62)          # out to sea, clear of the lettering of New Guinea
 TEXT_AT['布里斯班']=(1288.9,458.7)          # inland of the dot: Moreton Island lies off it
 TEXT_MOVE['那霸']=(1192.3,243.35)          # west of the dot, a little low so that Kume shows above it
@@ -90,8 +90,8 @@ KIND_T|={'拉包尔'}
 # the smaller seats of Portuguese and French India (dot on a coloured disc).
 # geom5.py cuts the soil under them out of British India: run geometry after a change here or to their ADJ
 INDIA=[('达曼',72.83,20.41,'PT'),('第乌',70.99,20.71,'PT'),('马埃',75.54,11.70,'FR'),('加里加尔',79.83,10.92,'FR'),('亚南',82.21,16.73,'FR'),('金德讷格尔',88.36,22.87,'FR')]
-# leased territories and enclaves with a seat of their own (star on a coloured disc). The name is that of the seat, not of the ground: Port Edward, beside the walled city of Weihaiwei, and Kien-tiao (健跳) on Sanmen Bay, which Italy never held and where the seat is this map's own making; the disc stands for the whole ground
-ENCLAVE=[('爱德华港',122.12,37.45,'GB'),('健跳',121.65,29.10,'IT'),('直布罗陀',-5.35,36.14,'GB')]
+# leased territories and enclaves with a seat of their own (star on a coloured disc). The name is that of the seat, not of the ground: Port Edward, beside the walled city of Weihaiwei, Kien-tiao (健跳) on Sanmen Bay and Sha-ch'eng (沙埕) on Namquan harbour, which Italy and Austria asked for or surveyed in 1899 and never held, so that the seats are this map's own making; the disc stands for the whole ground
+ENCLAVE=[('爱德华港',122.12,37.45,'GB'),('健跳',121.65,29.10,'IT'),('直布罗陀',-5.35,36.14,'GB'),('沙埕',120.42,27.17,'AH')]
 # French since the exchange for the Casamance (islands.py): seat of a member of the Indochinese federation, a dot like the others (polities.py, INDOCHINA). It stands last, where it stood as an enclave, so that the automatic lettering moves no other name
 MACAO=[('澳门',113.55,22.2,'FR')]
 # --- towns whose marker and lettering are set by hand (map units): islands so small that the marker stands beside them and not on top, and seats added later.

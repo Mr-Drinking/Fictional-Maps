@@ -17,7 +17,8 @@ assert all(B.OWN(p.x,p.y) is None and not zone.contains(p) for p in words) and z
 # Every state seat has a star like the other dependencies; Vienna is the federal capital.
 groups=B.austria.province_groups(B.PV)
 assert sum(map(len,groups.values()))==B.CNT['AH']
-assert set(B.AH_AREAS)=={s for s,l in L.items() if l['o']=='AH'}
+from polities import SEAT
+assert set(B.AH_AREAS)=={s for s,l in L.items() if l['o']=='AH' and s not in SEAT}          # the six states, and apart from them Austrian East Asia
 for state,(title,seat) in B.austria.STATES.items():
     g=B.AH_AREAS[state]
     c=next(c for c in R if c['sid']==seat)
