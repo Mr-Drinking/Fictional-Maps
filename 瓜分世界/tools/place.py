@@ -34,7 +34,7 @@ def run(G,F,LAB,CF,HYD,special,path_pos,extra=[],nodes=[],out=repo('work/place.j
     for L in(HAND,WORLD):
         for t,lo,la in L:
             q,d,o=snap(t,geo(lo,la)); q=(round(q[0]+ADJ.get(t,(0,0))[0],2),round(q[1]+ADJ.get(t,(0,0))[1],2)); put(t,'P' if t in KIND_P else 'T' if t in KIND_T else 'S',q)
-    for k,L in(('L',LEASE),('N',INDIA),('E',ENCLAVE),('S',MACAO)):
+    for k,L in(('N',INDIA),('E',ENCLAVE),('S',MACAO)):
         for t,lo,la,o_ in L: q,d,o=snap(t,geo(lo,la)); put(t,k,(round(q[0]+ADJ.get(t,(0,0))[0],2),round(q[1]+ADJ.get(t,(0,0))[1],2)),lo=o_)
     for c in special: put(c['t'],'D',c['m'],**{a:v for a,v in c.items() if a not in('t','m')})
     for c in X:
